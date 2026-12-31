@@ -1,0 +1,24 @@
+{
+  "name": "local-1password-login-mcp",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "mkdir -p bin && swiftc -module-cache-path bin/swift-cache vault.swift -o bin/approve",
+    "start": "node server.mjs",
+    "test": "npm run test:scope && node --test test/*.test.mjs",
+    "test:liveview": "node test/liveview.mjs",
+    "vault:setup": "./bin/approve setup",
+    "vault:verify": "./bin/approve verify",
+    "test:scope": "mkdir -p bin && swiftc -D TEST_SCOPE -module-cache-path bin/swift-cache vault.swift -o bin/scope-test && ./bin/scope-test",
+    "vault:provision": "./bin/approve provision"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "playwright-core": "1.66.1",
+    "zod": "4.4.3"
+  }
+}
