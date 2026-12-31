@@ -1,16 +1,17 @@
 <main class="mx-auto w-full max-w-3xl p-4" id="forums">
   <nav class="flex flex-wrap gap-2 text-sm" aria-label={l("Forums")}>
-    <a class="btn btn-sm btn-ghost" href="/forums">{l("Discussions")}</a>
-    <a class="btn btn-sm btn-ghost" href="/forums/explore">{l("Explore & Search")}</a>
-    <a :if={@signed_in} class="btn btn-sm btn-ghost" href="/groups/joined">{l("Joined")}</a>
-    <a :if={@signed_in} class="btn btn-sm btn-ghost" href="/groups/discover">{l("Manage or create groups")}</a>
+    <a class="btn btn-sm btn-ghost" href="/forums">{l("所有討論")}</a>
+    <a class="btn btn-sm btn-ghost" href="/forums/explore">{l("探索論壇")}</a>
+    <a :if={!@signed_in} class="btn btn-sm btn-primary" href="/login">{l("登入後收藏與追蹤")}</a>
+    <a :if={@signed_in} class="btn btn-sm btn-ghost" href="/groups/joined">{l("已加入")}</a>
+    <a :if={@signed_in} class="btn btn-sm btn-ghost" href="/groups/discover">{l("管理論壇")}</a>
   </nav>
-  <h1 class="my-4 text-2xl font-bold">{@page_title}</h1>
+  <h1 class="my-4 text-2xl font-bold">{if @live_action == :feed, do: l("論壇"), else: @page_title}</h1>
   {#if @live_action == :explore}
     <form action="/forums/explore" method="get" class="flex gap-2">
       <input name="q" type="search" value={@term} maxlength="120" class="input input-bordered min-w-0 flex-1"
         placeholder={l("Forum name or handle")} aria-label={l("Forum name or handle")} />
-      <button class="btn btn-primary">{l("Search")}</button>
+      <button class="btn btn-primary">{l("搜尋")}</button>
     </form>
     <h2 class="mt-6 font-semibold">{l("Known forums")}</h2>
     <p :if={@groups == []}>{l("No matching forums here.")}</p>
@@ -48,50 +49,81 @@
   {#else}
     {#if @group}
       <div class="mb-4 flex flex-wrap gap-2">
-        <a class="btn btn-primary btn-sm" href={"/group/#{@group.id}"}>{l("Join or post")}</a>
+        <a class="btn btn-primary btn-sm" href={"/group/#{@group.id}"}>{l("加入或發文")}</a>
         {#if @moderator}
-          <a class="btn btn-sm" href={"/group/#{@group.id}/submitted"}>{l("Review submissions")}</a>
-          <a class="btn btn-sm" href={"/group/#{@group.id}/members"}>{l("Members")}</a>
-          <a class="btn btn-sm" href={"/group/#{@group.id}/settings"}>{l("Moderation settings")}</a>
+          <a class="btn btn-sm" href={"/group/#{@group.id}/submitted"}>{l("審核投稿")}</a>
+          <a class="btn btn-sm" href={"/group/#{@group.id}/members"}>{l("成員")}</a>
+          <a class="btn btn-sm" href={"/group/#{@group.id}/settings"}>{l("管理設定")}</a>
         {/if}
       </div>
     {/if}
     <form action={@base} method="get" class="my-3 flex gap-2">
+      <input type="hidden" name="view" value={@view} />
       <input type="hidden" name="sort" value={@sort} />
       <input :if={@joined} type="hidden" name="joined" value="1" />
       <input :if={@unread} type="hidden" name="unread" value="1" />
       <input name="q" type="search" value={@term} maxlength="120" class="input input-bordered min-w-0 flex-1"
-        placeholder={if @group, do: l("Search this forum"), else: l("Search discussions")}
+        placeholder={if @group, do: l("搜尋這個論壇"), else: l("搜尋文章與回覆")}
         aria-label={l("Search titles and posts")} />
-      <button class="btn btn-primary">{l("Search")}</button>
+      <button class="btn btn-primary">{l("搜尋")}</button>
     </form>
-    <nav class="my-3 flex flex-wrap gap-2" aria-label={l("Reading filters")}>
-      <a :if={@signed_in && !@group} class={"btn btn-sm", "btn-primary": @joined}
-        href={Reading.url(@base, @sort, @term, @unread, !@joined)}>{l("My groups")}</a>
-      <a :if={@signed_in} class={"btn btn-sm", "btn-primary": @unread}
-        href={Reading.url(@base, @sort, @term, !@unread, @joined)}>{l("Unread")}</a>
-      <a :if={@rows != nil || @joined} class="btn btn-sm btn-ghost" href={@base}>{l("Clear filters")}</a>
+    <nav class="my-3 flex flex-wrap items-center gap-2" aria-label={l("閱讀篩選")}>
+      <a :if={!@signed_in && @view != "list"} class="btn btn-sm" href={Reading.url(@base,@sort,@term,false,false,nil,"list")}>{l("最新討論")}</a>
+      {#if @signed_in}
+        {#for {key, label} <- [{"list", l("最新討論")}, {"saved", l("我的收藏")}, {"following", l("追蹤中")}]}
+          <a class={"btn btn-sm", "btn-primary": @view == key} href={Reading.url(@base, @sort, @term, @unread, @joined, nil, key)}
+            aria-current={if @view == key, do: "page"}>{label}</a>
+        {/for}
+        <a :if={!@group} class={"btn btn-sm", "btn-primary": @joined}
+          href={Reading.url(@base, @sort, @term, @unread, !@joined,nil,@view)}>{l("我的群組")}</a>
+        <a class={"btn btn-sm", "btn-primary": @unread}
+          href={Reading.url(@base, @sort, @term, !@unread, @joined,nil,@view)}>{l("只看未讀")}</a>
+      {/if}
+      <a :if={@term != "" || @unread || @joined} class="btn btn-sm btn-ghost" href={@base}>{l("清除篩選")}</a>
     </nav>
     {#if @rows != nil}
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="font-semibold">{l("Posts and replies · newest first")}</h2>
-        <button :if={@unread && @rows != []} class="btn btn-sm" phx-click="mark-forum-read" phx-value-row="page">{l("Mark page as read")}</button>
+        <h2 class="font-semibold">
+          {#if @view == "saved"}{l("收藏的文章與回覆")}
+          {#elseif @view == "following"}{l("追蹤中的討論與回覆")}
+          {#else}{l("文章與回覆")}{/if}
+        </h2>
+        <a class="btn btn-sm btn-ghost" href={Reading.url(@base,"hot","",false,@joined)}>{l("熱門與活躍動態 →")}</a>
+        <button :if={@unread && @rows != []} class="btn btn-sm" phx-click="mark-forum-read" phx-value-row="page">{l("本頁標為已讀")}</button>
       </div>
-      <p :if={@unread && !@before_id} class="text-sm opacity-70">{l("Checks for new activity every 45 seconds.")}</p>
-      <p :if={@rows == []} class="my-4">{l("No matching discussions.")}</p>
+      <p :if={(@unread || @view == "following") && !@before_id} class="my-2 text-sm opacity-70">{l("每 45 秒檢查本站收到的新活動。")}</p>
+      <p :if={@problem} role="alert" class="text-error">{@problem}</p>
+      <p :if={@rows == []} class="my-4">{l("這裡還沒有符合條件的討論。")}</p>
       {#for row <- @rows}
-        <article class="flex items-center gap-2 border-b border-base-300 py-4">
-          <a class="min-w-0 flex-1 break-words hover:underline" href={"/discussion/#{row.object}"}>
+        <article id={"forum-row-#{row.id}"} class="border-b border-base-300 py-4">
+          <div class="mb-1 flex items-center gap-2 text-xs opacity-75">
+            <span>{if row.root == row.object, do: l("主題"), else: l("回覆")}</span>
+            <a :if={row.trackable && row.root != row.object} class="hover:underline" href={"/discussion/#{row.root}"}>{l("查看整串")}</a>
+            <a :if={Library.source(row)} class="hover:underline" href={row.uri} target="_blank" rel="noopener noreferrer">{Library.source(row)} ↗</a>
+          </div>
+          <a class="block break-words text-lg font-semibold hover:underline" href={"/discussion/#{row.object}"}>
             {case Reading.label(row) do
-              "" -> l("Open discussion")
+              "" -> l("閱讀討論")
               label -> label
             end}
           </a>
-          <button :if={@unread} class="btn btn-sm btn-ghost" phx-click="mark-forum-read" phx-value-row={row.id}>{l("Mark read")}</button>
+          <div :if={@signed_in} class="mt-2 flex flex-wrap items-center gap-2">
+            <button class={"btn btn-sm", "btn-soft": row.saved, "btn-primary": row.saved, "btn-ghost": !row.saved}
+              phx-click="forum-library" phx-value-id={row.id} phx-value-action={if row.saved, do: "unsave", else: "save"}
+              aria-pressed={to_string(row.saved)} title={if row.saved, do: l("取消收藏"), else: l("只有你看得到收藏")}>
+              {if row.saved, do: l("★ 已收藏"), else: l("☆ 收藏")}
+            </button>
+            <button :if={row.trackable} class={"btn btn-sm", "btn-outline": row.following, "btn-ghost": !row.following}
+              phx-click="forum-library" phx-value-id={row.id} phx-value-action={if row.following, do: "unwatch", else: "watch"}
+              aria-pressed={to_string(row.following)} title={if row.following, do: l("停止追蹤整串討論"), else: l("收到這串討論的新回覆通知")}>
+              {if row.following, do: l("✓ 追蹤中"), else: l("＋ 追蹤討論串")}
+            </button>
+            <button :if={@unread} class="btn btn-sm btn-ghost" phx-click="mark-forum-read" phx-value-row={row.id}>{l("標為已讀")}</button>
+          </div>
         </article>
       {/for}
-      <a :if={@next} class="btn my-3" href={Reading.url(@base, @sort, @term, @unread, @joined, @next)}>{l("Older posts")}</a>
-      <a :if={@before_id} class="btn my-3" href={Reading.url(@base, @sort, @term, @unread, @joined)}>{l("Newest posts")}</a>
+      <a :if={@next} class="btn my-3" href={Reading.url(@base, @sort, @term, @unread, @joined, @next, @view)}>{l("較早的討論")}</a>
+      <a :if={@before_id} class="btn my-3" href={Reading.url(@base, @sort, @term, @unread, @joined, nil,@view)}>{l("回到最新")}</a>
     {#else}
     <nav class="flex gap-2" aria-label={l("Discussion order")}>
       {#for {key, label} <- [{"hot", l("Hot")}, {"active", l("Active")}, {"new", l("New")}]}

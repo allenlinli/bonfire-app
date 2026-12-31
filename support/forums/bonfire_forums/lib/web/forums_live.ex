@@ -2,7 +2,7 @@ defmodule Bonfire.Forums.Web.ForumsLive do
   use Bonfire.UI.Common.Web, :surface_live_view
   @guest_allowed_events ~w(catalog local-next)
   alias Bonfire.Forums
-  alias Bonfire.Forums.{Catalog, Reading}
+  alias Bonfire.Forums.{Catalog, Reading, Library}
 
   declare_extension(l("Forums"),
     icon: "ph:chats",
@@ -28,6 +28,7 @@ defmodule Bonfire.Forums.Web.ForumsLive do
   data(busy, :boolean)
   data(problem, :string)
 
+  data(view, :string)
   data(joined, :boolean)
   data(unread, :boolean)
   data(rows, :any)
@@ -35,11 +36,14 @@ defmodule Bonfire.Forums.Web.ForumsLive do
 
   def mount(params, _, socket) do
     sort = Forums.sort(params["sort"])
+    signed_in = not is_nil(current_user(socket))
+    default_view = if signed_in and !params["sort"], do: "list", else: "feed"
 
     socket =
       assign(socket,
         page: "forums",
-        signed_in: not is_nil(current_user(socket)),
+        signed_in: signed_in,
+        view: Library.view(params["view"] || default_view, signed_in),
         page_title: l("Forums"),
         group: nil,
         moderator: false,
@@ -94,14 +98,16 @@ defmodule Bonfire.Forums.Web.ForumsLive do
     end
   end
 
-  defp reading(socket) do
+  defp reading(socket, schedule \\ true) do
     a = socket.assigns
 
-    if a.term != "" or a.unread do
-      {rows, next} = Reading.page(current_user(socket), a.scope, a.term, a.unread, a.before_id)
+    if a.term != "" or a.unread or a.view != "feed" do
+      {rows, next} =
+        Reading.page(current_user(socket), a.scope, a.term, a.unread, a.before_id, a.view)
 
-      if a.unread and is_nil(a.before_id) and Phoenix.LiveView.connected?(socket),
-        do: Process.send_after(self(), :refresh_forums, 45_000)
+      if schedule and (a.unread or a.view == "following") and is_nil(a.before_id) and
+           Phoenix.LiveView.connected?(socket),
+         do: Process.send_after(self(), :refresh_forums, 45_000)
 
       assign(socket, rows: rows, next: next)
     else
@@ -119,7 +125,7 @@ defmodule Bonfire.Forums.Web.ForumsLive do
     a = socket.assigns
     user = current_user(socket)
 
-    if a.unread and authorized?(user, a) do
+    if (a.unread or a.view == "following") and authorized?(user, a) do
       {:noreply, reading(socket)}
     else
       {:noreply, Phoenix.LiveView.redirect(socket, to: "/forums/explore")}
@@ -129,6 +135,18 @@ defmodule Bonfire.Forums.Web.ForumsLive do
   defp local_page(socket, cursor) do
     {groups, next} = Forums.discover(current_user(socket), socket.assigns.term, cursor)
     assign(socket, groups: groups, cursor: next)
+  end
+
+  def handle_event("forum-library", %{"id" => id, "action" => action}, socket) do
+    a = socket.assigns
+    user = current_user(socket)
+
+    with true <- a.signed_in and is_list(a.rows) and authorized?(user, a),
+         :ok <- Library.change(user, a.rows, id, action) do
+      {:noreply, reading(assign(socket, problem: nil), false)}
+    else
+      _ -> {:noreply, assign(socket, problem: l("無法更新，請重新載入並確認閱讀權限。"))}
+    end
   end
 
   def handle_event("mark-forum-read", params, socket) do
@@ -141,7 +159,7 @@ defmodule Bonfire.Forums.Web.ForumsLive do
 
       {:noreply,
        Phoenix.LiveView.redirect(socket,
-         to: Reading.url(a.base, a.sort, a.term, true, a.joined, a.before_id)
+         to: Reading.url(a.base, a.sort, a.term, true, a.joined, a.before_id, a.view)
        )}
     else
       {:noreply, socket}
