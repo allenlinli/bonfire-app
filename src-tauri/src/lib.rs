@@ -334,7 +334,33 @@ pub fn run() {
                 );
                 #[cfg(target_os = "android")]
                 {
+                    // The published client metadata registers this callback for Android.
+                    // Keep the exchange in the initiating WebView so PKCE state survives.
+                    let handle = app.handle().clone();
                     wb = wb
+                        .on_navigation(move |url| {
+                            if url.scheme() != "bonfireapp" {
+                                return true;
+                            }
+                            if url.host_str() == Some("oauth-callback")
+                                && url.path().is_empty()
+                                && url.port().is_none()
+                                && url.username().is_empty()
+                                && url.password().is_none()
+                            {
+                                let mut target = url::Url::parse(
+                                    "http://tauri.localhost/pick-instance.html"
+                                ).unwrap();
+                                target.set_query(url.query());
+                                let app = handle.clone();
+                                let _ = handle.run_on_main_thread(move || {
+                                    if let Some(window) = app.get_webview_window("main") {
+                                        let _ = window.navigate(target);
+                                    }
+                                });
+                            }
+                            false
+                        })
                         .initialization_script("window.__BONFIRE_PLATFORM__ = 'android';")
                         .initialization_script(include_str!(
                             "../../extensions/bonfire_ui_common/assets/static/tauri/mobile-nav.js"

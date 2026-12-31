@@ -1,0 +1,258 @@
+diff --git a/assets/static/tauri/assets/auth/auth.js b/assets/static/tauri/assets/auth/auth.js
+index 4b66c80..1bf67f0 100644
+--- a/assets/static/tauri/assets/auth/auth.js
++++ b/assets/static/tauri/assets/auth/auth.js
+@@ -20,10 +20,10 @@ export async function handleLogin({ clientId, redirectUri, successUri } = {}) {
+     redirectUri = redirectUri || this?.redirectUri
+     successUri = successUri || this?.successUri
+
+-    const origin_url = localStorage.getItem('actor_id') || localStorage.getItem('appUrl')
++    const origin_url = localStorage.getItem('actor_id') || localStorage.getItem('authorization_endpoint')
+
+     const authorizationServer = {
+-        issuer: URL.parse(origin_url)?.origin || origin_url,
++        issuer: new URL(origin_url).origin,
+         authorization_endpoint: localStorage.getItem('authorization_endpoint'),
+         token_endpoint: localStorage.getItem('token_endpoint'),
+         code_challenge_methods_supported: ['S256'],
+@@ -38,15 +38,7 @@ export async function handleLogin({ clientId, redirectUri, successUri } = {}) {
+
+     const state = sessionStorage.getItem('state')
+     const codeVerifier = sessionStorage.getItem('code_verifier')
+-    const paramsObj = Object.fromEntries(new URLSearchParams(window.location.search).entries());
+-    console.log('[handleLogin] Starting token exchange with:', {
+-        client_id: clientId,
+-        redirect_uri: redirectUri,
+-        state,
+-        codeVerifier,
+-        params: paramsObj,
+-        authorizationServer
+-    });
++    if (!state || !codeVerifier) throw new Error('No pending OAuth login.')
+
+     const params = oauth.validateAuthResponse(
+         authorizationServer,
+@@ -55,7 +47,6 @@ export async function handleLogin({ clientId, redirectUri, successUri } = {}) {
+         state
+     )
+
+-    console.log('[handleLogin] validateAuthResponse params:', params);
+
+     const response = await oauth.authorizationCodeGrantRequest(
+         authorizationServer,
+@@ -66,7 +57,6 @@ export async function handleLogin({ clientId, redirectUri, successUri } = {}) {
+         codeVerifier
+     )
+
+-    console.log('[handleLogin] authorizationCodeGrantRequest response:', response);
+
+     const result = await oauth.processAuthorizationCodeResponse(
+         authorizationServer,
+@@ -74,7 +64,6 @@ export async function handleLogin({ clientId, redirectUri, successUri } = {}) {
+         response
+     )
+
+-    console.log('[handleLogin] processAuthorizationCodeResponse result:', result);
+
+     saveResult(result, clientId)
+
+@@ -118,7 +107,7 @@ export async function getActorId(id) {
+     return actorLink.href
+ }
+
+-export async function getActor(actorId) {
++export async function getActor(actorId, { allowPrivate = false } = {}) {
+     console.log('[getActor] Fetching actor:', actorId)
+     let res
+     try {
+@@ -136,6 +125,8 @@ export async function getActor(actorId) {
+         throw err
+     }
+     console.log('[getActor] Actor response:', res.status, res.statusText)
++    // Discovery can continue without an actor document on signed-fetch instances.
++    if (allowPrivate && (res.status === 401 || res.status === 403)) return null
+     if (!res.ok) throw new Error(`Failure fetching actor (${res.status} ${res.statusText})`)
+     return await res.json()
+ }
+@@ -167,15 +158,15 @@ export async function getCurrentActor() {
+
+
+ export function getAuthorizationEndpoint(actor) {
+-    return actor.endpoints?.oauthAuthorizationEndpoint
++    return actor?.endpoints?.oauthAuthorizationEndpoint
+ }
+
+ export function getTokenEndpoint(actor) {
+-    return actor.endpoints?.oauthTokenEndpoint
++    return actor?.endpoints?.oauthTokenEndpoint
+ }
+
+ export function getProxyUrl(actor) {
+-    return actor.endpoints?.proxyUrl
++    return actor?.endpoints?.proxyUrl
+ }
+
+ /**
+@@ -196,8 +187,10 @@ export async function startLogin(webfingerId, clientId, redirectUri) {
+     const actorId = await getActorId(id)
+     localStorage.setItem('actor_id', actorId)
+     console.log('[startLogin] Step 2: Fetching actor...')
+-    const actor = await getActor(actorId)
+-    localStorage.setItem('actor', JSON.stringify(actor))
++    const actor = await getActor(actorId, { allowPrivate: true })
++    if (actor) localStorage.setItem('actor', JSON.stringify(actor))
++    else localStorage.removeItem('actor')
++    localStorage.removeItem('proxy_url')
+
+     const domain = id.split('@').slice(-1)[0]
+     localStorage.setItem('appUrl', domain)
+@@ -220,7 +213,16 @@ export async function startLogin(webfingerId, clientId, redirectUri) {
+             throw err
+         }
+         console.log('[startLogin] OAuth well-known response:', res.status, res.statusText)
++        if (!res.ok) throw new Error('OAuth discovery failed.')
+         const meta = await res.json()
++        if (!actor) {
++            const origin = new URL(wkUrl).origin
++            if (meta.issuer !== origin || new URL(actorId).origin !== origin ||
++                [meta.authorization_endpoint, meta.token_endpoint].some(endpoint =>
++                    !endpoint || new URL(endpoint).origin !== origin)) {
++                throw new Error('Unexpected OAuth issuer or endpoint.')
++            }
++        }
+         console.log('[startLogin] OAuth metadata:', meta)
+         authorizationUrl = authorizationUrl || meta?.authorization_endpoint
+         tokenUrl = tokenUrl || meta?.token_endpoint
+@@ -390,7 +392,7 @@ export async function apFetch(url, options = {}) {
+       dispatchAuthError('No access token - please re-login')
+       throw new Error('Not authenticated')
+     }
+-     const origin_url = localStorage.getItem('actor_id') || localStorage.getItem('appUrl')
++     const origin_url = localStorage.getItem('actor_id') || localStorage.getItem('authorization_endpoint')
+      if (!origin_url) {
+          dispatchAuthError('No origin URL - please re-login')
+          throw new Error('No origin URL - cannot determine same-origin for fetch')
+@@ -398,7 +400,7 @@ export async function apFetch(url, options = {}) {
+     const urlObj = (typeof url === 'string')
+         ? new URL(url)
+         : url
+-     if (urlObj.origin == URL.parse(origin_url)?.origin) {
++     if (urlObj.origin == new URL(origin_url).origin) {
+         const response = await bearerFetch(
+             accessToken,
+             options.method || 'GET',
+diff --git a/assets/static/tauri/pick-instance.html b/assets/static/tauri/pick-instance.html
+index f02438c..90ce2be 100644
+--- a/assets/static/tauri/pick-instance.html
++++ b/assets/static/tauri/pick-instance.html
+@@ -79,6 +79,7 @@
+         // The local shell origin differs per platform (tauri://localhost on macOS/iOS,
+         // http://tauri.localhost on Windows/Android, http://localhost:1430 in dev),
+         // so derive it instead of hardcoding.
++        if (window.__BONFIRE_PLATFORM__ === 'android') return 'bonfireapp://oauth-callback';
+         return window.__TAURI__ ? window.location.origin + "/" : window.location.origin;
+     }
+
+@@ -158,10 +159,10 @@
+         } else {
+             // Open chat on login (and for MLS deep links, which navigate to the
+             // group once chat loads), then show the instance where possible
+-            if (hasChatTab) {
++            if (hasChatTab && (!sharedWebview || chatDeepLink || localStorage.getItem('actor'))) {
+                 await window.__TAURI__.core.invoke('open_secure_chat').catch(e => console.warn('[loggedIn] open_secure_chat:', e));
+             }
+-            if (!sharedWebview) {
++            if (!sharedWebview || (!chatDeepLink && !localStorage.getItem('actor'))) {
+                 window.location.href = new URL("/dashboard", baseUrl).href;
+             }
+         }
+@@ -182,10 +183,14 @@
+                 clientId: getClientId(),
+                 redirectUri: getRedirectUri()
+             });
+-            console.log("OAuth login done");
++            history.replaceState(null, '', location.pathname);
+             loggedIn();
+         } catch (err) {
+-            console.error('[pick-instance] Token exchange failed:', err);
++            // Only report known diagnostic categories, never the callback URL or response.
++            const category = /^OAUTH_[A-Z_]+$/.test(err?.code) ? err.code :
++                err?.message === 'No pending OAuth login.' ? 'NO_PENDING_LOGIN' :
++                err instanceof TypeError ? 'TYPE_ERROR' : 'EXCHANGE_FAILED';
++            console.error('[pick-instance] Token exchange failed:', category);
+             // Don't leave the startup spinner up forever — fall back to the login
+             // form with an error so the user can retry (expired code, clock skew,
+             // instance 5xx, dropped connection during token exchange, …).
+diff --git a/assets/static/tauri/tests/login-discovery.test.mjs b/assets/static/tauri/tests/login-discovery.test.mjs
+new file mode 100644
+index 0000000..c166a6f
+--- /dev/null
++++ b/assets/static/tauri/tests/login-discovery.test.mjs
+@@ -0,0 +1,67 @@
++import test from 'node:test'
++import assert from 'node:assert/strict'
++// oauth4webapi selects its compatibility path once at module evaluation.
++const originalParse = URL.parse
++URL.parse = undefined
++const { startLogin, handleLogin } = await import('../assets/auth/auth.js')
++test.after(() => { URL.parse = originalParse })
++
++const issuer = 'https://example.test'
++const endpoints = { issuer, authorization_endpoint: issuer+'/authorize', token_endpoint: issuer+'/token' }
++function storage() {
++    const data = new Map()
++    return { getItem: k => data.get(k), setItem: (k,v) => data.set(k,v), removeItem: k => data.delete(k) }
++}
++function login(status, metadata = endpoints) {
++    globalThis.localStorage = storage()
++    globalThis.sessionStorage = storage()
++    localStorage.setItem('actor','stale')
++    localStorage.setItem('proxy_url','stale')
++    globalThis.fetch = async url => {
++        if (url.includes('/.well-known/webfinger?')) return Response.json({links:[
++            {rel:'self',type:'application/activity+json',href:issuer+'/person/test'}
++        ]})
++        if (url === issuer+'/person/test') return Response.json({endpoints:{
++            oauthAuthorizationEndpoint: endpoints.authorization_endpoint,
++            oauthTokenEndpoint: endpoints.token_endpoint
++        }}, {status})
++        assert.equal(url, issuer+'/.well-known/oauth-authorization-server')
++        return Response.json(metadata)
++    }
++    return startLogin('@test@example.test','https://example.test/client','bonfireapp://oauth-callback')
++}
++for (const status of [200,401,403]) test('Actor status '+status, async () => {
++    const url = new URL(await login(status))
++    assert.equal(url.origin+url.pathname,endpoints.authorization_endpoint)
++    assert.equal(url.searchParams.get('redirect_uri'),'bonfireapp://oauth-callback')
++    assert.equal(url.searchParams.get('code_challenge_method'),'S256')
++    assert.ok(sessionStorage.getItem('code_verifier'))
++    assert.ok(sessionStorage.getItem('state'))
++    assert.equal(url.searchParams.get('state'),sessionStorage.getItem('state'))
++    assert.equal(Boolean(localStorage.getItem('actor')),status===200)
++    assert.equal(localStorage.getItem('proxy_url'),undefined)
++})
++test('Actor server errors stay visible',()=>assert.rejects(login(500),/500/))
++test('Reject mismatched issuer',()=>assert.rejects(login(401,{...endpoints,issuer:'https://other.test'}),/Unexpected/))
++test('Reject mismatched token endpoint',()=>assert.rejects(login(401,{...endpoints,token_endpoint:'https://other.test/token'}),/Unexpected/))
++test('Require pending login',async()=>{
++    sessionStorage=storage()
++    await assert.rejects(handleLogin({clientId:'client',redirectUri:'bonfireapp://oauth-callback',successUri:'/'}),/No pending/)
++})
++
++test('WebView without URL.parse completes a PKCE exchange for a private actor',async t=>{
++    const request = new URL(await login(401))
++    const state = request.searchParams.get('state')
++    const verifier = sessionStorage.getItem('code_verifier')
++    t.after(()=>{delete globalThis.window})
++    globalThis.window={location:{search:'?code=test-code&state='+state}}
++    globalThis.fetch = async (url,options)=>{
++        assert.equal(url,endpoints.token_endpoint)
++        assert.equal(options.body.get('code_verifier'),verifier)
++        assert.equal(options.body.get('redirect_uri'),'bonfireapp://oauth-callback')
++        return Response.json({access_token:'test-value',token_type:'Bearer',expires_in:300})
++    }
++    await handleLogin({clientId:'https://example.test/client',redirectUri:'bonfireapp://oauth-callback'})
++    assert.equal(localStorage.getItem('access_token'),'test-value')
++    assert.equal(sessionStorage.getItem('code_verifier'),undefined)
++})
