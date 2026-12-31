@@ -2,7 +2,7 @@ defmodule Bonfire.Forums.Web.ForumsLive do
   use Bonfire.UI.Common.Web, :surface_live_view
   @guest_allowed_events ~w(catalog local-next)
   alias Bonfire.Forums
-  alias Bonfire.Forums.Catalog
+  alias Bonfire.Forums.{Catalog, Reading}
 
   declare_extension(l("Forums"),
     icon: "ph:chats",
@@ -28,6 +28,11 @@ defmodule Bonfire.Forums.Web.ForumsLive do
   data(busy, :boolean)
   data(problem, :string)
 
+  data(joined, :boolean)
+  data(unread, :boolean)
+  data(rows, :any)
+  data(before_id, :any)
+
   def mount(params, _, socket) do
     sort = Forums.sort(params["sort"])
 
@@ -43,7 +48,11 @@ defmodule Bonfire.Forums.Web.ForumsLive do
         filters: Forums.filters(sort),
         scope: nil,
         groups: [],
-        term: "",
+        term: Reading.term(params["q"]),
+        joined: false,
+        unread: not is_nil(current_user(socket)) and params["unread"] == "1",
+        rows: nil,
+        before_id: if(is_binary(params["before"]), do: params["before"]),
         cursor: nil,
         remote: nil,
         next: nil,
@@ -53,13 +62,7 @@ defmodule Bonfire.Forums.Web.ForumsLive do
 
     case socket.assigns.live_action do
       :explore ->
-        term =
-          case params["q"] do
-            q when is_binary(q) -> q |> String.trim() |> String.slice(0, 120)
-            _ -> ""
-          end
-
-        {:ok, local_page(assign(socket, term: term), nil)}
+        {:ok, local_page(socket, nil)}
 
       :forum ->
         user = current_user(socket)
@@ -70,12 +73,14 @@ defmodule Bonfire.Forums.Web.ForumsLive do
 
           {:ok, group, :full} ->
             {:ok,
-             assign(socket,
-               group: group,
-               base: "/forums/#{group.id}",
-               page_title: Forums.title(group),
-               scope: Forums.scope(user, group),
-               moderator: Bonfire.Boundaries.can?(user, :mediate, group) == true
+             reading(
+               assign(socket,
+                 group: group,
+                 base: "/forums/#{group.id}",
+                 page_title: Forums.title(group),
+                 scope: Forums.scope(user, group),
+                 moderator: Bonfire.Boundaries.can?(user, :mediate, group) == true
+               )
              )}
 
           _ ->
@@ -83,13 +88,64 @@ defmodule Bonfire.Forums.Web.ForumsLive do
         end
 
       :feed ->
-        {:ok, socket}
+        joined = socket.assigns.signed_in and params["joined"] == "1"
+        scope = if joined, do: %{in_groups: [:joined]}
+        {:ok, reading(assign(socket, joined: joined, scope: scope))}
+    end
+  end
+
+  defp reading(socket) do
+    a = socket.assigns
+
+    if a.term != "" or a.unread do
+      {rows, next} = Reading.page(current_user(socket), a.scope, a.term, a.unread, a.before_id)
+
+      if a.unread and is_nil(a.before_id) and Phoenix.LiveView.connected?(socket),
+        do: Process.send_after(self(), :refresh_forums, 45_000)
+
+      assign(socket, rows: rows, next: next)
+    else
+      socket
+    end
+  end
+
+  defp authorized?(user, %{group: %{id: id}}),
+    do: match?({:ok, _, :full}, Forums.open(user, id))
+
+  defp authorized?(user, %{live_action: :feed}), do: not is_nil(user)
+  defp authorized?(_, _), do: false
+
+  def handle_info(:refresh_forums, socket) do
+    a = socket.assigns
+    user = current_user(socket)
+
+    if a.unread and authorized?(user, a) do
+      {:noreply, reading(socket)}
+    else
+      {:noreply, Phoenix.LiveView.redirect(socket, to: "/forums/explore")}
     end
   end
 
   defp local_page(socket, cursor) do
     {groups, next} = Forums.discover(current_user(socket), socket.assigns.term, cursor)
     assign(socket, groups: groups, cursor: next)
+  end
+
+  def handle_event("mark-forum-read", params, socket) do
+    a = socket.assigns
+    user = current_user(socket)
+
+    if a.signed_in and a.unread and is_list(a.rows) and authorized?(user, a) do
+      rows = Enum.filter(a.rows, &(params["row"] in ["page", &1.id]))
+      if rows != [], do: Bonfire.Social.Seen.mark_seen(user, Enum.map(rows, &Map.take(&1, [:id])))
+
+      {:noreply,
+       Phoenix.LiveView.redirect(socket,
+         to: Reading.url(a.base, a.sort, a.term, true, a.joined, a.before_id)
+       )}
+    else
+      {:noreply, socket}
+    end
   end
 
   def handle_event("local-next", _, socket) do
