@@ -1,0 +1,47 @@
+diff --git a/app/activitypub/routes.py b/app/activitypub/routes.py
+index 0bd482c..c1c32e1 100644
+--- a/app/activitypub/routes.py
++++ b/app/activitypub/routes.py
+@@ -2590,5 +2590,5 @@ def process_upvote(user, store_ap_json, request_json, announced):
+         if isinstance(liked, (Post, PostReply)) and user.id not in blocked_users(liked.author.id) and \
+                 votes_cast_today(user.id) <= current_app.config['VOTE_QUOTA']:
+-            liked.vote(user, 'upvote', emoji)
++            liked.vote(user, 'upvote', emoji, incoming_like=True)
+             log_incoming_ap(id, APLOG_LIKE, APLOG_SUCCESS, saved_json)
+             if not announced:
+diff --git a/app/models.py b/app/models.py
+index 60c1811..26e5a53 100644
+--- a/app/models.py
++++ b/app/models.py
+@@ -2769,5 +2769,5 @@ class Post(db.Model):
+         return self.score + self.up_votes * extra_per_vote(up_bands) - self.down_votes * extra_per_vote(down_bands)
+ 
+-    def vote(self, user: User, vote_direction: str, emoji: str | None):
++    def vote(self, user: User, vote_direction: str, emoji: str | None, *, incoming_like: bool = False):
+         from app import redis_client
+         from app.utils import blocked_users, blocked_instances
+@@ -2777,4 +2777,8 @@ class Post(db.Model):
+         with redis_client.lock(f"lock:post:{self.id}", timeout=10, blocking_timeout=6):
+             existing_vote = PostVote.query.filter_by(user_id=user.id, post_id=self.id).first()
++            # An ActivityPub Like asserts a state, even for the author's initial vote.
++            # Only interactive votes toggle. Keep emoji changes and explicit Undo separate.
++            if incoming_like and not emoji and vote_direction == 'upvote' and existing_vote and existing_vote.effect > 0:
++                return None
+             if vote_direction == 'reversal':
+                 if existing_vote:  # api receives '1' for upvote, '-1' for downvote, and '0' for reversal
+@@ -3337,5 +3341,5 @@ class PostReply(db.Model):
+         return existing_notification is not None
+ 
+-    def vote(self, user: User, vote_direction: str, emoji: str):
++    def vote(self, user: User, vote_direction: str, emoji: str, *, incoming_like: bool = False):
+         from app import redis_client
+         from app.utils import wilson_confidence_lower_bound, blocked_users, blocked_instances
+@@ -3345,4 +3349,8 @@ class PostReply(db.Model):
+         with redis_client.lock(f"lock:post_reply:{self.id}", timeout=10, blocking_timeout=6):
+             existing_vote = db.session.query(PostReplyVote).filter_by(user_id=user.id, post_reply_id=self.id).first()
++            # An ActivityPub Like asserts a state, even for the author's initial vote.
++            # Only interactive votes toggle. Keep emoji changes and explicit Undo separate.
++            if incoming_like and not emoji and vote_direction == 'upvote' and existing_vote and existing_vote.effect > 0:
++                return None
+             if existing_vote and vote_direction == 'reversal':  # api sends '1' for upvote, '-1' for downvote, and '0' for reversal
+                 if existing_vote.effect == 1:
