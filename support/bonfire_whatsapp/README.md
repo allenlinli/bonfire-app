@@ -1,6 +1,28 @@
 # Bonfire WhatsApp 登入
 
-此部分提供驗證與帳號綁定。HTTP 路由、表單與安裝指引由後續介面整合提供。
+西班牙文介面，入口為 `/auth/whatsapp`。登入與註冊共用同一條流程。使用者主動傳送預填訊息，原瀏覽器在收到已簽章的回呼後自動繼續。第一次成功驗證 WhatsApp 後才要求 username 和 email，點擊郵件連結並在原瀏覽器按確認後才建立帳號和個人檔案。已綁定時，已確認的瀏覽器可直接進入 Bonfire 或身分選擇頁。新瀏覽器會先收到寄往原帳號信箱的驗證連結。帳號持有人可透過 Bonfire 設定密碼。
+
+## 安裝
+
+將主程式 mix.lock 鎖定的 bonfire_ui_me 取到 extensions/bonfire_ui_me。此補丁已在 99613979ce04d304cf6afc83b14e13746918c803 試套。
+
+在 bonfire-app/config/deps.path 加入以下兩行。
+
+```toml
+bonfire_ui_me = "extensions/bonfire_ui_me"
+bonfire_whatsapp = "support/bonfire_whatsapp"
+```
+
+在新的 bonfire-app 目錄執行以下步驟。表單 patch 僅需套用一次，加入 /login 和 /signup 的 WhatsApp 按鈕。主程式的 extensions 和 deps.path 通常會被忽略，移機時請一併處理。
+
+```sh
+patch -p1 -d extensions/bonfire_ui_me < support/bonfire_whatsapp/integration/bonfire_ui_me.patch
+just mix deps.get
+just mix bonfire.extension.copy_migrations bonfire_whatsapp
+just mix ecto.migrate
+```
+
+依主程式流程重建發行版。需有已初始化的管理員及可寄信的 Bonfire.Mailer。新會員遵循 Bonfire 註冊規則，邀請制站點要先開啟邀請網址，在相同瀏覽器進行流程。完成設定後，RuntimeConfig 會開啟原生 email magic link 表單，保留用密碼登入的選項。若後續關閉 WhatsApp，請保留 `config :bonfire_ui_me, :login, passwordless_only: true` 供尚未設定密碼的會員使用。
 
 ## WhatsApp Cloud API
 
