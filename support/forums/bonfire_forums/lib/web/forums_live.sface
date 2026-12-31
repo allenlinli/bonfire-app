@@ -1,0 +1,77 @@
+<main class="mx-auto w-full max-w-3xl p-4" id="forums">
+  <nav class="flex flex-wrap gap-2 text-sm" aria-label={l("Forums")}>
+    <a class="btn btn-sm btn-ghost" href="/forums">{l("Discussions")}</a>
+    <a class="btn btn-sm btn-ghost" href="/forums/explore">{l("Explore & Search")}</a>
+    <a :if={@signed_in} class="btn btn-sm btn-ghost" href="/groups/joined">{l("Joined")}</a>
+    <a :if={@signed_in} class="btn btn-sm btn-ghost" href="/groups/discover">{l("Manage or create groups")}</a>
+  </nav>
+  <h1 class="my-4 text-2xl font-bold">{@page_title}</h1>
+  {#if @live_action == :explore}
+    <form action="/forums/explore" method="get" class="flex gap-2">
+      <input name="q" type="search" value={@term} maxlength="120" class="input input-bordered min-w-0 flex-1"
+        placeholder={l("Forum name or handle")} aria-label={l("Forum name or handle")} />
+      <button class="btn btn-primary">{l("Search")}</button>
+    </form>
+    <h2 class="mt-6 font-semibold">{l("Known forums")}</h2>
+    <p :if={@groups == []}>{l("No matching forums here.")}</p>
+    {#for group <- @groups}
+      <a class="block border-b border-base-300 py-3 hover:underline" href={"/forums/#{group.id}"}>
+        {Forums.title(group)}
+        <span class="block text-sm opacity-70">{e(group, :character, :username, nil)}</span>
+      </a>
+    {/for}
+    <button :if={@cursor} class="btn btn-sm my-2" phx-click="local-next">{l("Next forums")}</button>
+    {#if Catalog.enabled?()}
+      <section class="mt-6 rounded-box border border-base-300 p-4" aria-busy={to_string(@busy)}>
+        <h2 class="font-semibold">Threadiverse Catalog</h2>
+        <p class="my-2 text-sm">{l("Searching sends the current search term to catalog.catodon.rocks. Opening a forum contacts its server.")}</p>
+        <p :if={@problem} role="alert" class="text-error">{@problem}</p>
+        <p :if={@remote == []}>{l("No matching remote forums.")}</p>
+        {#for item <- @remote || []}
+          <article class="flex flex-wrap items-center justify-between gap-2 border-t border-base-300 py-3">
+            <div class="min-w-0 break-words">
+              <strong>{item.title}</strong>
+              <p class="text-sm">{item.handle} · {item.software}
+                <span :if={item.subscribers}> · {item.subscribers} {l("subscribers")}</span>
+              </p>
+            </div>
+            <a :if={!@signed_in} class="btn btn-sm" href={item.uri} rel="noopener noreferrer" target="_blank">{l("View source")}</a>
+            <button :if={@signed_in} class="btn btn-sm" disabled={@busy} phx-click="resolve" phx-value-uri={item.uri}>{l("Open in Bonfire")}</button>
+          </article>
+        {/for}
+        <button :if={is_nil(@remote) || @next} class="btn btn-outline mt-3" disabled={@busy} phx-click="catalog">
+          {if @next, do: l("Next catalog page"), else: l("Search Catodon")}
+        </button>
+        <span :if={@busy} role="status">{l("Loading…")}</span>
+      </section>
+    {/if}
+  {#else}
+    {#if @group}
+      <div class="mb-4 flex flex-wrap gap-2">
+        <a class="btn btn-primary btn-sm" href={"/group/#{@group.id}"}>{l("Join or post")}</a>
+        {#if @moderator}
+          <a class="btn btn-sm" href={"/group/#{@group.id}/submitted"}>{l("Review submissions")}</a>
+          <a class="btn btn-sm" href={"/group/#{@group.id}/members"}>{l("Members")}</a>
+          <a class="btn btn-sm" href={"/group/#{@group.id}/settings"}>{l("Moderation settings")}</a>
+        {/if}
+      </div>
+    {/if}
+    <nav class="flex gap-2" aria-label={l("Discussion order")}>
+      {#for {key, label} <- [{"hot", l("Hot")}, {"active", l("Active")}, {"new", l("New")}]}
+        <a class={"btn btn-sm", "btn-primary": @sort == key} href={"#{@base}?sort=#{key}"}
+          aria-current={if @sort == key, do: "page"}>{label}</a>
+      {/for}
+    </nav>
+    <p class="my-3 text-sm opacity-75">
+      {#if @sort == "hot"}{l("Popular threads from the last seven days.")}
+      {#elseif @sort == "active"}{l("Threads with the most recent activity.")}
+      {#else}{l("Newest threads first.")}{/if}
+      {if @signed_in, do: l("Like to upvote. Like again to undo."), else: l("Sign in to like or reply.")}
+    </p>
+    <StatefulComponent module={maybe_component(Bonfire.UI.Social.FeedLive, @__context__)}
+      id={"forums-#{if @group, do: @group.id, else: "all"}-#{@sort}"}
+      feed_name={:known_groups} feed_filters={@filters} runtime_filters={@scope}
+      hide_filters loading feed={nil} page_title={@page_title}
+      current_url={"#{@base}?sort=#{@sort}"} showing_within={:feed} />
+  {/if}
+</main>
