@@ -1,12 +1,13 @@
 diff --git a/assets/js/bonfire_live.js b/assets/js/bonfire_live.js
-index a6edf6c..6c60792 100644
+index ad09c28..4eb8682 100644
 --- a/assets/js/bonfire_live.js
 +++ b/assets/js/bonfire_live.js
-@@ -31,6 +31,7 @@ import { setupPullToRefresh } from "./pull_to_refresh.js";
+@@ -31,7 +31,8 @@ import { setupPullToRefresh } from "./pull_to_refresh.js";
  import { onDocumentPatch, setupViewTransitions } from "./view_transitions.js";
  import { setupHideLeavingPage } from "./leaving_page.js";
- // the flavour's extension hooks, imported by bare paths (eg. `bonfire_geolocate/assets/js/extension`), which the build's NODE_PATH resolves from a clone in `extensions/` first, then `forks/`, then `deps/`
+ import { openNotification } from "./notification_click.js";
 +import "./ocean.js";
+ // the flavour's extension hooks, imported by bare paths (eg. `bonfire_geolocate/assets/js/extension`), which the build's NODE_PATH resolves from a clone in `extensions/` first, then `forks/`, then `deps/`
  import { ExtensionHooks } from "../../../../config/current_flavour/deps.hooks.js";
  import ComponentHooks from "../../../../config/current_flavour/assets/hooks/index.js";
 

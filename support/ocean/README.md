@@ -1,13 +1,13 @@
 # Ocean 與台灣繁中
 
-主程式收錄 Ocean 淺色與深色主題、台灣繁中 Gettext 語系檔與測試。此目錄保存跨儲存庫的整合差異。它們針對 Community 測試環境（主程式 0a0d88f），不會由 Mix 自動套用。獨立擴充的完整原始碼、資料庫、憑證與使用者設定不在此目錄。
+主程式收錄 Ocean 淺色與深色主題、台灣繁中 Gettext 語系檔與測試。此目錄保存跨儲存庫的整合差異。原始 Community 測試環境使用主程式 0a0d88f。合併上游 0f6fe4a 後，已依新版 mix.lock 更新 UI 補丁並檢查套用相容性。Mix 不會自動套用補丁。獨立擴充的完整原始碼、資料庫、憑證與使用者設定不在此目錄。
 
 ## 套用方式
 
 請先依主程式文件準備 Community 相依套件與本機擴充，在乾淨的建置副本執行。先用 `git apply --check` 或 `patch --dry-run` 確認版本相容。各套件的同名補丁以該套件的根目錄為基準。
 
-- bonfire_ui_common 的基準版本為 b8c925d3，包含 Ocean 發文按鈕、錯誤頁、表單驗證及表情符號語系。
-- bonfire_ui_social 的基準版本為 869f10cd，包含媒體、摘要和匯入來源的翻譯。
+- bonfire_ui_common 的基準版本為 583fba94，包含 Ocean 發文按鈕、錯誤頁、表單驗證及表情符號語系。
+- bonfire_ui_social 的基準版本為 9591797f，包含媒體、摘要和匯入來源的翻譯。
 - bonfire_forums 與 bonfire_whatsapp 為選用的本機擴充。WhatsApp 補丁需要已提供 Bonfire.WhatsApp.Locale.tr/2 的版本。
 - native.patch 以主程式為基準，使用 extensions/bonfire_ui_common、extensions/bonfire_ui_me 和 deps 下的其餘套件。此補丁會把 Gettext 預設語系設為 zh_TW，適用於繁中預覽。
 
