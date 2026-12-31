@@ -1,0 +1,258 @@
+#
+msgid ""
+msgstr ""
+"Language: zh_TW\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%{weather} in %{location}"
+msgstr "%{location} 的天氣為%{weather}"
+
+msgid "Record locations, make and display maps."
+msgstr "記錄地點、建立及顯示地圖。"
+
+msgid "Astronomical data"
+msgstr "天文資料"
+
+msgid "Could not load forecast for %{location}"
+msgstr "無法載入 %{location} 的天氣預報"
+
+msgid "Enter your API key from pirateweather.net for the weather forecast widget"
+msgstr "輸入 pirateweather.net 的 API 金鑰以啟用天氣預報小工具"
+
+msgid "Extreme"
+msgstr "危險"
+
+msgid "First Quarter"
+msgstr "上弦月"
+
+msgid "Full Moon"
+msgstr "滿月"
+
+msgid "High"
+msgstr "高"
+
+msgid "Humidity"
+msgstr "濕度"
+
+msgid "Imperial (miles, fahrenheit, etc)"
+msgstr "英制（英里、華氏等）"
+
+msgid "Last Quarter"
+msgstr "下弦月"
+
+msgid "Location"
+msgstr "位置"
+
+msgid "Low"
+msgstr "低"
+
+msgid "Measurement Units"
+msgstr "度量單位"
+
+msgid "Metric (meters, celsius, etc)"
+msgstr "公制（公尺、攝氏等）"
+
+msgid "Moderate"
+msgstr "管理內容"
+
+msgid "New Moon"
+msgstr "新月"
+
+msgid "Pirate Weather API Key"
+msgstr "Pirate Weather API 金鑰"
+
+msgid "Select units to use for distance, temperature, etc."
+msgstr "選擇距離、溫度等度量單位。"
+
+msgid "Set your location to display weather on your dashboard."
+msgstr "設定所在地，在儀表板顯示天氣。"
+
+msgid "Temperature %{temp} degrees"
+msgstr "氣溫 %{temp} 度"
+
+msgid "UV Index"
+msgstr "紫外線指數"
+
+msgid "Very High"
+msgstr "非常高"
+
+msgid "Waning Crescent"
+msgstr "殘月"
+
+msgid "Waning Gibbous"
+msgstr "虧凸月"
+
+msgid "Waxing Crescent"
+msgstr "眉月"
+
+msgid "Waxing Gibbous"
+msgstr "盈凸月"
+
+msgid "Weather"
+msgstr "天氣"
+
+msgid "Weather & location"
+msgstr "天氣與位置"
+
+msgid "Weather conditions for %{location}"
+msgstr "%{location} 的天氣狀況"
+
+msgid "Weather details"
+msgstr "天氣詳情"
+
+msgid "Wind"
+msgstr "風況"
+
+msgctxt "object"
+msgid "Delete this geolocation"
+msgstr "刪除此地理位置"
+
+msgctxt "object"
+msgid "geolocation"
+msgstr "地理位置"
+
+#: lib/web/components/feed_filters/feed_filter_nearby_live.sface:102
+#, elixir-autogen, elixir-format
+msgid "Also show online events and anything with no place specified"
+msgstr "也顯示線上活動及未指定地點的項目"
+
+#: lib/web/components/feed_filters/feed_filter_nearby_live.ex:56 lib/web/components/feed_filters/feed_filter_nearby_live.sface:90
+#, elixir-autogen, elixir-format
+msgid "Anywhere"
+msgstr "不限地點"
+
+#: lib/web/components/feed_filters/feed_filter_nearby_live.sface:30
+#, elixir-autogen, elixir-format
+msgid "Couldn't get your location. Check that this site may use it."
+msgstr "無法取得你的位置，請確認已允許本站存取位置。"
+
+#: extensions/bonfire_geolocate/lib/geolocation.ex:1
+#, elixir-autogen, elixir-format
+msgid "Delete this geolocation"
+msgstr "刪除此地理位置"
+
+#: lib/web/components/feed_filters/feed_filter_nearby_live.sface:65 lib/web/components/feed_filters/feed_filter_nearby_live.sface:66
+#, elixir-autogen, elixir-format
+msgid "Detect location"
+msgstr "偵測位置"
+
+#: lib/web/components/settings/map_style_setting_live.ex:11 lib/web/components/settings/map_style_setting_live.ex:11
+#, elixir-autogen, elixir-format
+msgid "How maps look (when the instance uses a server of map styles, eg. OpenFreeMap)."
+msgstr "本站使用 OpenFreeMap 等地圖樣式服務時，這項設定決定地圖的外觀。"
+
+#: lib/web/pages/generic_map_live.ex:4
+#, elixir-autogen, elixir-format
+msgid "Location & weather"
+msgstr "位置與天氣"
+
+#: lib/web/components/settings/map_style_setting_live.ex:5
+#, elixir-autogen, elixir-format
+msgid "Map style"
+msgstr "地圖樣式"
+
+#: lib/web/components/map_live.sface:11
+#, elixir-autogen, elixir-format
+msgid "Maps are not set up on this instance"
+msgstr "本站尚未設定地圖"
+
+#: lib/web/components/feed_filters/feed_filter_nearby_live.sface:9
+#, elixir-autogen, elixir-format
+msgid "Nearby"
+msgstr "附近"
+
+#: lib/web/components/feed_filters/feed_filter_nearby_live.sface:39
+#, elixir-autogen, elixir-format
+msgid "Place"
+msgstr "地點"
+
+#: lib/web/components/feed_filters/feed_filter_nearby_live.sface:88
+#, elixir-autogen, elixir-format
+msgid "Radius"
+msgstr "半徑"
+
+#: lib/web/components/feed_filters/feed_filter_nearby_live.sface:56 lib/web/components/feed_filters/feed_filter_nearby_live.sface:57
+#, elixir-autogen, elixir-format
+msgid "Search here"
+msgstr "搜尋此區域"
+
+#: lib/web/components/map_live.sface:5
+#, elixir-autogen, elixir-format
+msgid "Sign in"
+msgstr "登入"
+
+#: lib/web/components/feed_filters/feed_filter_nearby_live.sface:31
+#, elixir-autogen, elixir-format
+msgid "This browser can't share its location."
+msgstr "此瀏覽器無法分享你的位置。"
+
+#: lib/web/components/feed_filters/feed_filter_nearby_live.sface:46
+#, elixir-autogen, elixir-format
+msgid "Type a place or detect your location"
+msgstr "輸入地點或偵測你的位置"
+
+#: lib/web/components/feed_filters/feed_filter_nearby_live.sface:23
+#, elixir-autogen, elixir-format
+msgid "Using the location on your profile."
+msgstr "正在使用個人檔案中的位置。"
+
+#: lib/web/components/feed_filters/feed_filter_nearby_live.sface:76
+#, elixir-autogen, elixir-format
+msgid "We couldn't find that place."
+msgstr "找不到這個地點。"
+
+#: lib/web/components/feed_filters/feed_filter_nearby_live.sface:18
+#, elixir-autogen, elixir-format
+msgid "Where it is. Things with a place within this distance, plus online ones with no place, unless you turn that off."
+msgstr "顯示指定距離內的項目，預設也包含未指定地點的線上活動。"
+
+#: lib/web/components/feed_filters/feed_filter_nearby_live.ex:52 lib/web/components/feed_filters/feed_filter_nearby_live.sface:96
+#, elixir-autogen, elixir-format
+msgid "Within %{km} km"
+msgstr "%{km} 公里內"
+
+#: lib/web/components/feed_filters/feed_filter_nearby_live.ex:51 lib/web/components/feed_filters/feed_filter_nearby_live.sface:94
+#, elixir-autogen, elixir-format
+msgid "Within %{mi} mi"
+msgstr "%{mi} 英里內"
+
+#: extensions/bonfire_geolocate/lib/geolocation.ex:1
+#, elixir-autogen, elixir-format
+msgid "geolocation"
+msgstr "地理位置"
+
+#: lib/web/components/map_live.sface:6
+#, elixir-autogen, elixir-format
+msgid "to see the map"
+msgstr "即可查看地圖"
+
+msgid "Any"
+msgstr "任何"
+
+msgid "%{km} km"
+msgstr "%{km} 公里"
+
+msgid "%{mi} mi"
+msgstr "%{mi} 英里"
+
+msgid "Distance"
+msgstr "距離"
+
+msgid "Include things with no place"
+msgstr "包含未指定地點的內容"
+
+msgid "Pick a distance first"
+msgstr "請先選擇距離"
+
+msgid "The service that forecasts the weather."
+msgstr "提供天氣預報的服務。"
+
+msgid "km"
+msgstr "公里"
+
+msgid "mi"
+msgstr "英里"
+
+msgid "text"
+msgstr "文字"

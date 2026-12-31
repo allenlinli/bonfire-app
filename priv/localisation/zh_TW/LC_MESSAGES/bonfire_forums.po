@@ -1,0 +1,156 @@
+#
+msgid ""
+msgstr ""
+"Language: zh_TW\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Forums"
+msgstr "論壇"
+
+msgid "Explore federated discussions"
+msgstr "探索聯邦討論"
+
+msgid "This group is unavailable or restricted."
+msgstr "此群組目前無法使用或限制存取。"
+
+msgid "Catalog unavailable. Please try again."
+msgstr "無法取得目錄，請再試一次。"
+
+msgid "Discussions"
+msgstr "討論"
+
+msgid "Explore & Search"
+msgstr "探索與搜尋"
+
+msgid "Joined"
+msgstr "已加入"
+
+msgid "Manage or create groups"
+msgstr "管理或建立群組"
+
+msgid "Forum name or handle"
+msgstr "論壇名稱或帳號"
+
+msgid "Search"
+msgstr "搜尋"
+
+msgid "Known forums"
+msgstr "已知論壇"
+
+msgid "No matching forums here."
+msgstr "本站沒有符合的論壇。"
+
+msgid "Next forums"
+msgstr "下一批論壇"
+
+msgid "Searching sends the current search term to catalog.catodon.rocks. Opening a forum contacts its server."
+msgstr "搜尋時會將目前的關鍵字傳送至 catalog.catodon.rocks。開啟論壇會連線至該論壇的伺服器。"
+
+msgid "No matching remote forums."
+msgstr "找不到符合的外站論壇。"
+
+msgid "subscribers"
+msgstr "訂閱者"
+
+msgid "View source"
+msgstr "查看來源"
+
+msgid "Open in Bonfire"
+msgstr "在 Bonfire 開啟"
+
+msgid "Next catalog page"
+msgstr "下一頁目錄"
+
+msgid "Search Catodon"
+msgstr "搜尋 Catodon"
+
+msgid "Loading…"
+msgstr "載入中…"
+
+msgid "Join or post"
+msgstr "加入或發文"
+
+msgid "Review submissions"
+msgstr "審查投稿"
+
+msgid "Members"
+msgstr "成員"
+
+msgid "Moderation settings"
+msgstr "內容管理設定"
+
+msgid "Search this forum"
+msgstr "搜尋此討論區"
+
+msgid "Search discussions"
+msgstr "搜尋討論串"
+
+msgid "Search titles and posts"
+msgstr "搜尋標題與貼文"
+
+msgid "Reading filters"
+msgstr "閱讀篩選條件"
+
+msgid "My groups"
+msgstr "我的群組"
+
+msgid "Unread"
+msgstr "未讀"
+
+msgid "Clear filters"
+msgstr "清除篩選條件"
+
+msgid "Posts and replies · newest first"
+msgstr "貼文與回覆 · 最新優先"
+
+msgid "Mark page as read"
+msgstr "將本頁全部標為已讀"
+
+msgid "Checks for new activity every 45 seconds."
+msgstr "每 45 秒檢查一次新動態。"
+
+msgid "No matching discussions."
+msgstr "找不到符合條件的討論串。"
+
+msgid "Open discussion"
+msgstr "開啟討論串"
+
+msgid "Mark read"
+msgstr "標為已讀"
+
+msgid "Older posts"
+msgstr "較舊的貼文"
+
+msgid "Newest posts"
+msgstr "最新貼文"
+
+msgid "Discussion order"
+msgstr "討論排序"
+
+msgid "Hot"
+msgstr "熱門"
+
+msgid "Active"
+msgstr "活躍"
+
+msgid "New"
+msgstr "最新"
+
+msgid "Popular threads from the last seven days."
+msgstr "過去七天的熱門討論串。"
+
+msgid "Threads with the most recent activity."
+msgstr "最近有動態的討論串。"
+
+msgid "Newest threads first."
+msgstr "優先顯示最新討論串。"
+
+msgid "Like to upvote. Like again to undo."
+msgstr "按讚即可投贊成票，再按一次即可取消。"
+
+msgid "Sign in to like or reply."
+msgstr "登入即可按讚或回覆。"
+
+msgid "Threadiverse Catalog"
+msgstr "Threadiverse 論壇目錄"

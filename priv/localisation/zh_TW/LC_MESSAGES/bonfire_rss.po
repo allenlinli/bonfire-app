@@ -1,0 +1,43 @@
+#
+msgid ""
+msgstr ""
+"Language: zh_TW\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Welcome to %{extension}"
+msgstr "歡迎使用 %{extension}"
+
+msgid "About"
+msgstr "關於"
+
+msgid "Relevant info about this extension"
+msgstr "此擴充套件的相關資訊"
+
+msgid "RSS"
+msgstr "RSS"
+
+msgid "Read external feeds privately"
+msgstr "私下閱讀外部訂閱來源"
+
+msgid "Could not read a feed. Try a direct RSS or Atom URL."
+msgstr "無法讀取訂閱來源。請試用直接的 RSS 或 Atom 網址。"
+
+#. URLs: https://campground.bonfire.cafe/settings/instance/extensions https://campground.bonfire.cafe/settings/user/extensions
+#: lib/web/views/home_live.ex:7 lib/web/views/home_live.ex:7
+#, elixir-autogen, elixir-format
+msgid "An awesome extension"
+msgstr "實用的擴充套件"
+
+#: lib/web/views/home_live.ex:14
+#, elixir-autogen, elixir-format
+msgid "Home"
+msgstr "首頁"
+
+#: lib/web/components/hello_live.sface:2
+#, elixir-autogen, elixir-format
+msgid "Welcome to "
+msgstr "歡迎使用 "
+
+msgid "zh-Hant"
+msgstr "繁體中文"

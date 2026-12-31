@@ -1,0 +1,322 @@
+#
+msgid ""
+msgstr ""
+"Language: zh_TW\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: lib/import/wxr.ex:316
+#, elixir-autogen, elixir-format
+msgid "%{count} already had an account here"
+msgid_plural "%{count} already had an account here"
+msgstr[0] "%{count} 人已有本站帳號"
+
+#: lib/import/wxr.ex:286
+#, elixir-autogen, elixir-format
+msgid "%{count} already imported"
+msgid_plural "%{count} already imported"
+msgstr[0] "已匯入 %{count} 筆"
+
+#: lib/import/wxr.ex:341
+#, elixir-autogen, elixir-format
+msgid "%{count} created"
+msgid_plural "%{count} created"
+msgstr[0] "已建立 %{count} 筆"
+
+#: lib/import/wxr.ex:345
+#, elixir-autogen, elixir-format
+msgid "%{count} not created, no permission to make topics in the group"
+msgid_plural "%{count} not created, no permission to make topics in the group"
+msgstr[0] "因無權在群組內建立主題，有 %{count} 筆未建立"
+
+#: lib/import/wxr.ex:275
+#, elixir-autogen, elixir-format
+msgid "%{count} to update"
+msgid_plural "%{count} to update"
+msgstr[0] "有 %{count} 筆待更新"
+
+#: lib/import/wxr.ex:310
+#, elixir-autogen, elixir-format
+msgid "%{count} user created"
+msgid_plural "%{count} users created"
+msgstr[0] "已建立 %{count} 位使用者"
+
+#: lib/sync.ex:224
+#, elixir-autogen, elixir-format
+msgid "%{stored} stored, %{count} not stored:"
+msgstr "已儲存 %{stored} 筆，未儲存 %{count} 筆："
+
+#: lib/web/components/settings_live.sface:82
+#, elixir-autogen, elixir-format
+msgid "Add this address to the site's Settings > Writing, under Update Services, so it tells this instance when a post is published or edited."
+msgstr "請在 WordPress 的「設定」→「寫作」→「更新服務」加入這個網址，讓網站在發布或編輯文章時通知本站。"
+
+#: lib/web/components/settings_live.sface:6
+#, elixir-autogen, elixir-format
+msgid "Admins only"
+msgstr "僅限管理員"
+
+#: lib/import/wxr.ex:327
+#, elixir-autogen, elixir-format
+msgid "Authors"
+msgstr "作者"
+
+#: lib/sync.ex:164
+#, elixir-autogen, elixir-format
+msgid "Checking for posts removed from WordPress"
+msgstr "正在檢查 WordPress 已移除的文章"
+
+#: lib/import/wxr.ex:239
+#, elixir-autogen, elixir-format
+msgid "Create a user for each author (%{new} new, %{existing} existing accounts)"
+msgstr "為每位作者建立使用者（新增 %{new} 個帳號，已有 %{existing} 個帳號）"
+
+#: lib/import/wxr.ex:362
+#, elixir-autogen, elixir-format
+msgid "Deleted posts"
+msgstr "已刪除的文章"
+
+#: lib/import/wxr.ex:358
+#, elixir-autogen, elixir-format
+msgid "Drafts"
+msgstr "草稿"
+
+#: lib/sync.ex:163
+#, elixir-autogen, elixir-format
+msgid "Fetching changes from WordPress"
+msgstr "正在從 WordPress 取得變更"
+
+#: lib/import/wxr.ex:332
+#, elixir-autogen, elixir-format
+msgid "Group"
+msgstr "群組"
+
+#: lib/web/components/settings_live.sface:38
+#, elixir-autogen, elixir-format
+msgid "ID of the user whose import the site is. New posts from the site come in as this user."
+msgstr "輸入負責匯入的使用者 ID。這個網站的新貼文會以該使用者的身分發布。"
+
+#: lib/web/components/settings_live.sface:37
+#, elixir-autogen, elixir-format
+msgid "Import as"
+msgstr "匯入身分"
+
+#: lib/integration.ex:11 lib/integration.ex:11
+#, elixir-autogen, elixir-format
+msgid "Import content from a WordPress site"
+msgstr "從 WordPress 網站匯入內容"
+
+#: lib/import/wxr.ex:45
+#, elixir-autogen, elixir-format
+msgid "Importing WordPress post"
+msgstr "正在匯入 WordPress 文章"
+
+#: lib/web/components/settings_live.sface:116
+#, elixir-autogen, elixir-format
+msgid "It runs in the background: its progress, and any file it couldn't find, show in the background jobs. Run it again once missing files are added."
+msgstr "此作業會在背景執行。你可以在背景工作中查看進度和找不到的檔案。補上檔案後，請再次執行。"
+
+#: lib/web/components/settings_live.sface:76
+#, elixir-autogen, elixir-format
+msgid "Last sync"
+msgstr "上次同步"
+
+#: lib/web/components/settings_live.sface:77
+#, elixir-autogen, elixir-format
+msgid "Never"
+msgstr "永不"
+
+#: lib/web/components/settings_live.ex:48
+#, elixir-autogen, elixir-format
+msgid "No group"
+msgstr "不指定群組"
+
+#: lib/web/components/settings_live.sface:48
+#, elixir-autogen, elixir-format
+msgid "No user set: posts from the site aren't imported."
+msgstr "尚未指定使用者，暫不匯入該網站的貼文。"
+
+#: lib/import/wxr.ex:217
+#, elixir-autogen, elixir-format
+msgid "Nothing to import in it"
+msgstr "沒有可匯入的內容"
+
+#: lib/import/wxr.ex:223
+#, elixir-autogen, elixir-format
+msgid "Pages"
+msgstr "頁面"
+
+#: lib/import/wxr.ex:226
+#, elixir-autogen, elixir-format
+msgid "Pages aren't imported yet"
+msgstr "目前尚未匯入頁面"
+
+#: lib/import/wxr.ex:363
+#, elixir-autogen, elixir-format
+msgid "Password-protected posts"
+msgstr "密碼保護的文章"
+
+#: lib/import/wxr.ex:359
+#, elixir-autogen, elixir-format
+msgid "Pending posts"
+msgstr "待審核文章"
+
+#: lib/web/components/settings_live.sface:81
+#, elixir-autogen, elixir-format
+msgid "Ping address"
+msgstr "通知網址"
+
+#: lib/web/components/settings_live.ex:60
+#, elixir-autogen, elixir-format
+msgid "Please give the path of the copied uploads folder"
+msgstr "請提供已複製的上傳資料夾路徑"
+
+#: lib/web/components/settings_live.sface:59 lib/web/components/settings_live.sface:60
+#, elixir-autogen, elixir-format
+msgid "Post into group"
+msgstr "發布到群組"
+
+#: lib/import/wxr.ex:205 lib/import/wxr.ex:214 lib/import/wxr.ex:274 lib/import/wxr.ex:284
+#, elixir-autogen, elixir-format
+msgid "Posts"
+msgstr "貼文"
+
+#: lib/web/components/settings_live.sface:45
+#, elixir-autogen, elixir-format
+msgid "Posts come in as"
+msgstr "文章匯入身分"
+
+#: lib/import/wxr.ex:360
+#, elixir-autogen, elixir-format
+msgid "Private posts"
+msgstr "私人文章"
+
+#: lib/import/wxr.ex:361
+#, elixir-autogen, elixir-format
+msgid "Scheduled posts"
+msgstr "排程文章"
+
+#: lib/web/components/settings_live.sface:14
+#, elixir-autogen, elixir-format
+msgid "Site"
+msgstr "網站"
+
+#: lib/web/components/settings_live.sface:23
+#, elixir-autogen, elixir-format
+msgid "Site address"
+msgstr "網站網址"
+
+#: lib/web/components/settings_live.ex:70
+#, elixir-autogen, elixir-format
+msgid "Started storing the site's media: see the background jobs for its progress"
+msgstr "已開始儲存網站媒體，請在背景工作中查看進度"
+
+#: lib/web/components/settings_live.sface:114
+#, elixir-autogen, elixir-format
+msgid "Store"
+msgstr "儲存"
+
+#: lib/sync.ex:165
+#, elixir-autogen, elixir-format
+msgid "Storing the WordPress site's media here"
+msgstr "正在將 WordPress 網站的媒體儲存至本站"
+
+#: lib/web/components/settings_live.sface:93
+#, elixir-autogen, elixir-format
+msgid "Takeover: store the site's media here"
+msgstr "接管媒體：將網站媒體儲存至本站"
+
+#: lib/web/components/settings_live.ex:11 lib/web/components/settings_live.ex:11 lib/web/components/settings_live.ex:11
+#, elixir-autogen, elixir-format
+msgid "The WordPress site this instance keeps in sync"
+msgstr "與本站同步的 WordPress 網站"
+
+#: lib/web/components/settings_live.sface:24
+#, elixir-autogen, elixir-format
+msgid "The WordPress site this instance keeps in sync. Importing a site's export file as an admin sets it, if none is set yet."
+msgstr "與本站同步的 WordPress 網站。若尚未設定，管理員匯入網站的匯出檔時會自動設定。"
+
+#: lib/web/components/settings_live.sface:61
+#, elixir-autogen, elixir-format
+msgid "The site's posts go into this group, each into the topic named after its first category, created on import if missing."
+msgstr "貼文會匯入此群組，並依第一個分類歸入同名主題。若主題不存在，匯入時會自動建立。"
+
+#: lib/web/components/settings_live.sface:103
+#, elixir-autogen, elixir-format
+msgid "The site's wp-content/uploads folder, copied to this server. Each image, audio or other file the imported posts show is stored here, images resized as uploads are. Once all of them are, the posts show them from here rather than from the site, and the copied folder can be removed."
+msgstr "已複製到此伺服器的 wp-content/uploads 資料夾。匯入文章中的圖片、音訊與其他檔案會儲存在本站，圖片會依一般上傳方式調整大小。全部儲存後，文章將改用本站檔案，屆時即可移除複製的資料夾。"
+
+#: lib/import/wxr.ex:355
+#, elixir-autogen, elixir-format
+msgid "Topics"
+msgstr "主題"
+
+#: lib/import/wxr.ex:258
+#, elixir-autogen, elixir-format
+msgid "Update the %{count} post already imported with the site's version (edits made here are lost)"
+msgid_plural "Update the %{count} posts already imported with the site's version (edits made here are lost)"
+msgstr[0] "用原站版本更新已匯入的 %{count} 篇文章（將遺失在本站編輯的內容）"
+
+#: lib/web/components/settings_live.sface:102
+#, elixir-autogen, elixir-format
+msgid "Uploads folder"
+msgstr "上傳資料夾"
+
+#: lib/web/components/settings_live.ex:9
+#, elixir-autogen, elixir-format
+msgid "WordPress"
+msgstr "WordPress"
+
+#: lib/import/wxr.ex:35
+#, elixir-autogen, elixir-format
+msgid "WordPress export (XML)"
+msgstr "WordPress 匯出檔（XML）"
+
+#: lib/integration.ex:9
+#, elixir-autogen, elixir-format
+msgid "WordPress integration"
+msgstr "整合 WordPress"
+
+#: lib/sync.ex:159
+#, elixir-autogen, elixir-format
+msgid "WordPress media takeover"
+msgstr "接管 WordPress 媒體"
+
+#: lib/import/wxr.ex:41
+#, elixir-autogen, elixir-format
+msgid "WordPress post"
+msgstr "WordPress 文章"
+
+#: lib/sync.ex:158
+#, elixir-autogen, elixir-format
+msgid "WordPress removals check"
+msgstr "檢查 WordPress 移除項目"
+
+#: lib/sync.ex:157
+#, elixir-autogen, elixir-format
+msgid "WordPress sync"
+msgstr "WordPress 同步"
+
+#: lib/web/components/settings_live.sface:7
+#, elixir-autogen, elixir-format
+msgid "You need permission to manage this instance to view the WordPress settings."
+msgstr "需要站台管理權限才能查看 WordPress 設定。"
+
+#: lib/import/wxr.ex:332
+#, elixir-autogen, elixir-format
+msgid "posts not put in it, no permission to post there"
+msgstr "無權在該處發文，未將文章加入"
+
+#: lib/import/wxr.ex:295
+#, elixir-autogen, elixir-format
+msgid "skipping %{count}"
+msgstr "略過 %{count} 筆"
+
+msgid "user ID"
+msgstr "使用者識別碼"
+
+msgid "text"
+msgstr "文字"
+
+msgid "unsafe"
+msgstr "不安全"

@@ -1,0 +1,682 @@
+#  This file is a PO Template file.
+#
+#  "msgid"s here are often extracted from source code.
+#  Add new messages manually only if they're dynamic
+#  messages that can't be statically extracted.
+#
+#  Run "mix gettext.extract" to bring this file up to
+#  date. Leave "msgstr"s empty as changing them here has no
+#  effect: edit them in PO (.po) files instead.
+#
+# Translators:
+# Poesty Li, 2026
+# Mayel de Borniol, 2026
+#
+msgid ""
+msgstr ""
+"Last-Translator: Mayel de Borniol, 2026\n"
+"Language-Team: Chinese (Taiwan) (https://app.transifex.com/bonfire/teams/138385/zh_TW/)\n"
+"Language: zh_TW\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: lib/web/components/preview/choice_live.ex:93
+#, elixir-autogen, elixir-format
+msgid "1 block"
+msgid_plural "%{count} blocks"
+msgstr[0] "%{count} 票否決"
+
+#: lib/web/components/tuning_toggles_live.ex:42
+#, elixir-autogen, elixir-format
+msgid "1 day"
+msgstr "1 天"
+
+#: lib/web/components/preview/question_live.ex:645
+#, elixir-autogen, elixir-format
+msgid "1 day left"
+msgid_plural "%{count} days left"
+msgstr[0] "剩 %{count} 天"
+
+#: lib/web/components/tuning_toggles_live.ex:40
+#, elixir-autogen, elixir-format
+msgid "1 hour"
+msgstr "1 小時"
+
+#: lib/web/components/preview/question_live.ex:641
+#, elixir-autogen, elixir-format
+msgid "1 hour left"
+msgid_plural "%{count} hours left"
+msgstr[0] "剩 %{count} 小時"
+
+#: lib/web/components/preview/question_live.ex:637
+#, elixir-autogen, elixir-format
+msgid "1 minute left"
+msgid_plural "%{count} minutes left"
+msgstr[0] "剩 %{count} 分鐘"
+
+#: lib/web/components/preview/choice_live.ex:80
+#, elixir-autogen, elixir-format
+msgid "1 reaction"
+msgid_plural "%{count} reactions"
+msgstr[0] "%{count} 則回應"
+
+#: lib/web/components/preview/question_live.ex:653
+#, elixir-autogen, elixir-format
+msgid "1 vote"
+msgid_plural "%{count} votes"
+msgstr[0] "%{count} 票"
+
+#: lib/web/components/tuning_toggles_live.ex:44
+#, elixir-autogen, elixir-format
+msgid "1 week"
+msgstr "1 周"
+
+#: lib/web/components/tuning_toggles_live.ex:43
+#, elixir-autogen, elixir-format
+msgid "3 days"
+msgstr "3 天"
+
+#: lib/web/components/tuning_toggles_live.ex:41
+#, elixir-autogen, elixir-format
+msgid "6 hours"
+msgstr "6 小時"
+
+#: lib/web/create_poll_live.sface:94
+#, elixir-autogen, elixir-format
+msgid "Add option"
+msgstr "新增選項"
+
+#: lib/web/components/tuning_toggles_live.ex:26
+#, elixir-autogen, elixir-format
+msgid "Allow vetoes"
+msgstr "允許否決"
+
+#: lib/web/components/preview/question_live.sface:203
+#, elixir-autogen, elixir-format
+msgid "An objection is on the table. This option can't carry until it's resolved."
+msgstr "有人提出異議，解決前此選項無法通過。"
+
+#: lib/web/components/tuning_toggles_live.ex:59
+#, elixir-autogen, elixir-format
+msgid "Block the decision (veto)"
+msgstr "阻止決議（否決）"
+
+#: lib/web/components/preview/question_live.ex:626 lib/web/components/preview/question_live.ex:718 lib/web/components/preview/question_live.ex:722
+#, elixir-autogen, elixir-format
+msgid "Closed"
+msgstr "已關閉"
+
+#: lib/web/components/preview/question_live.sface:326
+#, elixir-autogen, elixir-format
+msgid "Closed with no votes."
+msgstr "投票已結束，無人投票。"
+
+#: lib/web/components/preview/question_live.ex:629
+#, elixir-autogen, elixir-format
+msgid "Closing now"
+msgstr "即將截止"
+
+#: lib/contexts/presets.ex:61
+#, elixir-autogen, elixir-format
+msgid "Consensus check"
+msgstr "確認共識"
+
+#: lib/web/components/preview/choice_content_live.sface:14 lib/web/components/preview/question_live.sface:57
+#, elixir-autogen, elixir-format
+msgid "Content Warning"
+msgstr "內容警告"
+
+#: lib/web/components/preview/question_live.ex:340
+#, elixir-autogen, elixir-format
+msgid "Could not add proposal."
+msgstr "無法新增提案。"
+
+#: lib/web/poll_live_handler.ex:102
+#, elixir-autogen, elixir-format
+msgid "Could not create your poll"
+msgstr "無法建立投票"
+
+#: lib/web/views/home_live.ex:15
+#, elixir-autogen, elixir-format
+msgid "Create a poll"
+msgstr "建立投票"
+
+#: lib/web/components/preview/question_live.ex:719
+#, elixir-autogen, elixir-format
+msgid "Decided"
+msgstr "已有決議"
+
+#: lib/web/components/tuning_toggles_live.sface:11
+#, elixir-autogen, elixir-format
+msgid "Duration"
+msgstr "持續時間"
+
+#: lib/web/components/preview/question_live.sface:218
+#, elixir-autogen, elixir-format
+msgid "Everyone reacts to each option, not just their favourite. An option is agreed when it has broad agreement and no blocks. A single block stops an option until the group resolves the objection."
+msgstr "每個人都要回應所有選項。選項須獲廣泛支持且無人否決才算通過。只要有一票否決，團體就須先解決異議。"
+
+#: lib/web/components/preview/question_live.sface:390
+#, elixir-autogen, elixir-format
+msgid "Federated"
+msgstr "跨站"
+
+#: lib/web/components/tuning_toggles_live.ex:57
+#, elixir-autogen, elixir-format
+msgid "Four times as much"
+msgstr "四倍"
+
+#: lib/contexts/presets.ex:34
+#, elixir-autogen, elixir-format
+msgid "Get a fast read on a question."
+msgstr "快速瞭解大家的看法。"
+
+#: lib/contexts/presets.ex:47 lib/web/components/preview/question_live.ex:669
+#, elixir-autogen, elixir-format
+msgid "Group decision"
+msgstr "群組決策"
+
+#: lib/web/components/preview/question_live.sface:424
+#, elixir-autogen, elixir-format
+msgid "Hide results"
+msgstr "隱藏結果"
+
+#: lib/web/components/tuning_toggles_live.ex:25
+#, elixir-autogen, elixir-format
+msgid "Hide results until poll closes"
+msgstr "投票結束前隱藏結果"
+
+#: lib/web/components/tuning_toggles_live.sface:16
+#, elixir-autogen, elixir-format
+msgid "How long the vote stays open."
+msgstr "開放投票的時間長度。"
+
+#: lib/web/components/tuning_toggles_live.sface:113
+#, elixir-autogen, elixir-format
+msgid "How much objections weigh"
+msgstr "反對意見的權重"
+
+#: lib/web/components/preview/question_live.sface:211
+#, elixir-autogen, elixir-format
+msgid "How this is decided"
+msgstr "決策方式"
+
+#: lib/web/components/polls_components.ex:68
+#, elixir-autogen, elixir-format
+msgid "Lasts for"
+msgstr "持續"
+
+#: lib/web/components/tuning_toggles_live.ex:24
+#, elixir-autogen, elixir-format
+msgid "Let people suggest options"
+msgstr "允許參與者提出選項"
+
+#: lib/web/components/tuning_toggles_live.sface:115
+#, elixir-autogen, elixir-format
+msgid "Make a 'concerned' or 'disagree' vote count for more than a 'great' vote."
+msgstr "讓「有疑慮」或「不同意」的權重高於「很棒」。"
+
+#: lib/web/components/preview/question_live.ex:670 lib/web/components/tuning_toggles_live.sface:70
+#, elixir-autogen, elixir-format
+msgid "Multiple choice"
+msgstr "複選"
+
+#: lib/web/components/preview/question_live.ex:721
+#, elixir-autogen, elixir-format
+msgid "No agreement"
+msgstr "未取得同意"
+
+#: lib/web/components/preview/question_live.ex:720
+#, elixir-autogen, elixir-format
+msgid "No consensus"
+msgstr "未達共識"
+
+#: lib/web/components/tuning_toggles_live.ex:34
+#, elixir-autogen, elixir-format
+msgid "One veto can block the decision."
+msgstr "一票否決即可阻止決議。"
+
+#: lib/web/components/preview/question_live.ex:714
+#, elixir-autogen, elixir-format
+msgid "Ongoing"
+msgstr "進行中"
+
+#. URLs: https://campground.bonfire.cafe/notifications/other
+#. https://campground.bonfire.cafe/notifications
+#: lib/web/components/preview/question_live.ex:715
+#, elixir-autogen, elixir-format
+msgid "Open"
+msgstr "開啟"
+
+#: lib/web/components/tuning_toggles_live.ex:29
+#, elixir-autogen, elixir-format
+msgid "Open a proposal phase before voting."
+msgstr "投票前先開放提案。"
+
+#: lib/contexts/presets.ex:48
+#, elixir-autogen, elixir-format
+msgid "Open proposals, then a scored vote."
+msgstr "先開放提案，再進行評分投票。"
+
+#: lib/web/components/polls_components.ex:16 lib/web/components/polls_components.ex:25
+#, elixir-autogen, elixir-format
+msgid "Option %{n}"
+msgstr "選項 %{n}"
+
+#: lib/web/create_poll_live.sface:73
+#, elixir-autogen, elixir-format
+msgid "Options"
+msgstr "選項"
+
+#: lib/web/components/poll_style_picker_live.sface:46
+#, elixir-autogen, elixir-format
+msgid "Or configure custom"
+msgstr "或自訂設定"
+
+#: lib/web/components/tuning_toggles_live.sface:11
+#, elixir-autogen, elixir-format
+msgid "Phases"
+msgstr "階段"
+
+#: lib/web/components/preview/question_live.ex:330
+#, elixir-autogen, elixir-format
+msgid "Please enter the option text."
+msgstr "請輸入選項內容。"
+
+#. URLs: https://campground.bonfire.cafe/dashboard
+#. https://campground.bonfire.cafe/@Schultz_Schulist
+#. https://campground.bonfire.cafe/@Zieme_Schinner
+#. https://campground.bonfire.cafe/@Koelpin_Bode
+#: lib/web/components/preview/question_live.ex:671 lib/web/components/widget_polls_closing_soon_live.ex:80 lib/web/create_poll_live.ex:54
+#, elixir-autogen, elixir-format
+msgid "Poll"
+msgstr "投票"
+
+#: lib/web/components/preview/question_live.ex:336
+#, elixir-autogen, elixir-format
+msgid "Poll not found."
+msgstr "找不到投票。"
+
+#: lib/web/components/tuning_toggles_live.sface:2
+#, elixir-autogen, elixir-format
+msgid "Poll settings"
+msgstr "投票設定"
+
+#: lib/web/components/poll_style_picker_live.sface:3
+#, elixir-autogen, elixir-format
+msgid "Poll style"
+msgstr "投票方式"
+
+#: lib/web/components/widget_polls_closing_soon_live.sface:7
+#, elixir-autogen, elixir-format
+msgid "Polls closing soon"
+msgstr "即將截止的投票"
+
+#: lib/web/create_poll_live.sface:43
+#, elixir-autogen, elixir-format
+msgid "Post poll"
+msgstr "發佈投票"
+
+#: lib/web/poll_live_handler.ex:91
+#, elixir-autogen, elixir-format
+msgid "Posted!"
+msgstr "已發佈！"
+
+#: lib/web/components/tuning_toggles_live.ex:32
+#, elixir-autogen, elixir-format
+msgid "Prevents people seeing early results and following the crowd."
+msgstr "避免參與者受初期結果影響而跟著投票。"
+
+#: lib/web/components/polls_components.ex:53
+#, elixir-autogen, elixir-format
+msgid "Proposal Phase"
+msgstr "提案階段"
+
+#: lib/web/components/preview/question_live.ex:320
+#, elixir-autogen, elixir-format
+msgid "Proposal added."
+msgstr "已新增提案。"
+
+#: lib/web/components/preview/question_live.sface:164
+#, elixir-autogen, elixir-format
+msgid "Proposal phase"
+msgstr "提案階段"
+
+#: lib/contexts/presets.ex:33
+#, elixir-autogen, elixir-format
+msgid "Quick poll"
+msgstr "快速投票"
+
+#: lib/web/components/preview/choice_content_live.sface:58
+#, elixir-autogen, elixir-format
+msgid "Read more"
+msgstr "展開"
+
+#: lib/web/components/polls_components.ex:37
+#, elixir-autogen, elixir-format
+msgid "Remove option %{n}"
+msgstr "移除選項 %{n}"
+
+#: lib/web/components/preview/question_live.sface:409
+#, elixir-autogen, elixir-format
+msgid "Results hidden until poll closes."
+msgstr "投票結束前不顯示結果。"
+
+#: lib/web/components/tuning_toggles_live.ex:54
+#, elixir-autogen, elixir-format
+msgid "Same as support"
+msgstr "與支持票相同"
+
+#. URLs: https://campground.bonfire.cafe/notifications/other
+#. https://campground.bonfire.cafe/notifications
+#: lib/web/components/preview/question_live.sface:412 lib/web/components/preview/question_live.sface:424
+#, elixir-autogen, elixir-format
+msgid "See results"
+msgstr "查看結果"
+
+#: lib/contexts/presets.ex:62
+#, elixir-autogen, elixir-format
+msgid "See where the group agrees and disagrees."
+msgstr "瞭解群組的共識與分歧。"
+
+#: lib/web/poll_live_handler.ex:91
+#, elixir-autogen, elixir-format
+msgid "Show"
+msgstr "顯示"
+
+#: lib/web/components/preview/choice_content_live.sface:18 lib/web/components/preview/question_live.sface:61
+#, elixir-autogen, elixir-format
+msgid "Show less"
+msgstr "顯示較少"
+
+#: lib/web/components/preview/choice_content_live.sface:18 lib/web/components/preview/choice_content_live.sface:21 lib/web/components/preview/choice_content_live.sface:25 lib/web/components/preview/question_live.sface:61 lib/web/components/preview/question_live.sface:64 lib/web/components/preview/question_live.sface:68
+#, elixir-autogen, elixir-format
+msgid "Show more"
+msgstr "顯示更多"
+
+#: lib/web/components/tuning_toggles_live.ex:58
+#, elixir-autogen, elixir-format
+msgid "Six times as much"
+msgstr "六倍"
+
+#: lib/web/components/preview/question_live.ex:295
+#, elixir-autogen, elixir-format
+msgid "Sorry, you can't vote on this poll."
+msgstr "你無法參與這項投票。"
+
+#: lib/contexts/votes.ex:480 lib/contexts/votes.ex:480 lib/contexts/votes.ex:480
+#, elixir-autogen, elixir-format
+msgid "Sorry, you cannot vote on this"
+msgstr "你無法投票"
+
+#: lib/web/components/polls_components.ex:65
+#, elixir-autogen, elixir-format
+msgid "Starts"
+msgstr "開始時間"
+
+#: lib/web/components/poll_style_picker_live.sface:8
+#, elixir-autogen, elixir-format
+msgid "Style"
+msgstr "樣式"
+
+#: lib/web/components/preview/question_live.sface:471
+#, elixir-autogen, elixir-format
+msgid "Submit votes"
+msgstr "送出選票"
+
+#: lib/web/components/preview/question_live.sface:156
+#, elixir-autogen, elixir-format
+msgid "Suggest"
+msgstr "提出建議"
+
+#: lib/web/components/preview/question_live.sface:150
+#, elixir-autogen, elixir-format
+msgid "Suggest an option"
+msgstr "建議選項"
+
+#: lib/web/components/preview/choice_live.sface:345
+#, elixir-autogen, elixir-format
+msgid "Suggested by"
+msgstr "提出者"
+
+#: lib/web/components/preview/choice_live.sface:341
+#, elixir-autogen, elixir-format
+msgid "Suggested by %{name}"
+msgstr "由 %{name} 提出"
+
+#: lib/web/components/tuning_toggles_live.sface:27
+#, elixir-autogen, elixir-format
+msgid "Suggestion phase duration"
+msgstr "建議階段長度"
+
+#: lib/web/components/tuning_toggles_live.sface:15
+#, elixir-autogen, elixir-format
+msgid "Suggestions first, then a scored vote."
+msgstr "先收集建議，再進行評分投票。"
+
+#: lib/web/components/preview/question_live.ex:287
+#, elixir-autogen, elixir-format
+msgid "Thanks for participating!"
+msgstr "感謝參與！"
+
+#: lib/web/components/preview/question_live.ex:323
+#, elixir-autogen, elixir-format
+msgid "The proposal phase is not currently open."
+msgstr "目前不在提案階段。"
+
+#: lib/web/components/tuning_toggles_live.ex:56
+#, elixir-autogen, elixir-format
+msgid "Three times as much"
+msgstr "三倍"
+
+#: lib/web/components/preview/question_live.sface:341
+#, elixir-autogen, elixir-format
+msgid "Tied"
+msgstr "平手"
+
+#: lib/web/components/preview/question_live.sface:341
+#, elixir-autogen, elixir-format
+msgid "Top pick"
+msgstr "首選"
+
+#: lib/web/components/tuning_toggles_live.ex:55
+#, elixir-autogen, elixir-format
+msgid "Twice as much"
+msgstr "兩倍"
+
+#. URLs: https://campground.bonfire.cafe/notifications/other
+#. https://campground.bonfire.cafe/notifications
+#: lib/web/components/preview/question_live.sface:446 lib/web/components/preview/question_live.sface:472
+#, elixir-autogen, elixir-format
+msgid "Vote"
+msgstr "投票"
+
+#: lib/web/components/preview/question_live.sface:458
+#, elixir-autogen, elixir-format
+msgid "Voted"
+msgstr "已投票"
+
+#: lib/web/components/tuning_toggles_live.sface:72
+#, elixir-autogen, elixir-format
+msgid "Voters can pick more than one option."
+msgstr "每人可以選擇多個選項。"
+
+#: lib/web/components/polls_components.ex:54
+#, elixir-autogen, elixir-format
+msgid "Voting Phase"
+msgstr "投票階段"
+
+#: lib/web/components/tuning_toggles_live.sface:40
+#, elixir-autogen, elixir-format
+msgid "Voting phase duration"
+msgstr "投票階段長度"
+
+#: lib/web/create_poll_live.sface:63
+#, elixir-autogen, elixir-format
+msgid "What are we deciding?"
+msgstr "要決定什麼？"
+
+#: lib/web/poll_live_handler.ex:34
+#, elixir-autogen, elixir-format
+msgid ""
+"When someone asks a question, they can choose how much weight negative scores carry. Think of it like a volume knob for disagreement.\n"
+"\n"
+"> For example, if one person disagrees with a proposal and gives it -2, while another person agrees with a score of 2, increasing the negative score weighting to x2 would give us `(-2 x 2) + 2 = -2` instead of a meaningless `-2 + 2 = 0`.\n"
+"\n"
+"Why does this matter? It's about aiming for consent, instead of settling for everyone kinda-sorta agreeing. By giving more power to negative scores, we're saying \"let's prioritize proposals that everyone can live with.\" Finding the sweet spot for each community or different types of decision might take a bit of experimentation, but that's part of the fun!\n"
+msgstr ""
+"提問者可以調整負分的權重，讓反對意見更受重視。\n"
+"\n"
+"> 例如一人反對給 -2 分，另一人贊成給 2 分。若負分權重調為兩倍，結果為 `(-2 × 2) + 2 = -2`，而不會互相抵銷成 `-2 + 2 = 0`。\n"
+"\n"
+"這樣做能優先找出每個人都能接受的提案，避免忽略少數人的疑慮。不同社群和決策適合的權重各異，可以嘗試調整。\n"
+
+#: lib/web/components/preview/question_live.ex:327
+#, elixir-autogen, elixir-format
+msgid "You don't have permission to suggest options for this poll."
+msgstr "你無權為此投票提出選項。"
+
+#: lib/web/components/preview/question_live.ex:333
+#, elixir-autogen, elixir-format
+msgid "You need to sign in first."
+msgstr "請先登入。"
+
+#: lib/web/components/preview/question_live.ex:266
+#, elixir-autogen, elixir-format
+msgid "You need to sign in to vote."
+msgstr "請登入後投票。"
+
+#: lib/web/create_poll_live.sface:56
+#, elixir-autogen, elixir-format
+msgid "Your question"
+msgstr "你的問題"
+
+#: lib/web/components/preview/voting_live.sface:65
+#, elixir-autogen, elixir-format
+msgid "Your reaction to this choice"
+msgstr "你對這個選項的回應"
+
+#: lib/web/components/preview/choice_live.sface:273
+#, elixir-autogen, elixir-format
+msgid "Your reaction:"
+msgstr "你的回應："
+
+#: lib/web/components/preview/question_live.sface:144
+#, elixir-autogen, elixir-format
+msgid "Your suggestion"
+msgstr "你的建議"
+
+#: lib/web/components/preview/choice_live.sface:153 lib/web/components/preview/choice_live.sface:287
+#, elixir-autogen, elixir-format
+msgid "Your vote"
+msgstr "你的選票"
+
+#: lib/web/components/polls_components.ex:74
+#, elixir-autogen, elixir-format
+msgid "done"
+msgstr "完成"
+
+#: lib/web/components/polls_components.ex:72
+#, elixir-autogen, elixir-format
+msgid "remainingTime"
+msgstr "剩餘時間"
+
+#: lib/web/components/preview/choice_live.sface:86 lib/web/components/preview/choice_live.sface:105
+#, elixir-autogen, elixir-format
+msgid "you"
+msgstr "您"
+
+#: lib/web/components/widget_polls_closing_soon_live.sface:83
+#, elixir-autogen, elixir-format
+msgid "%{name}'s profile"
+msgstr "%{name}的個人資料"
+
+#: lib/web/components/widget_polls_closing_soon_live.sface:70
+#, elixir-autogen, elixir-format
+msgid "Discussion"
+msgstr "討論"
+
+#: lib/web/components/widget_polls_closing_soon_live.sface:23
+#, elixir-autogen, elixir-format
+msgid "View all"
+msgstr "查看全部"
+
+#: lib/web/components/widget_polls_closing_soon_live.sface:21
+#, elixir-autogen, elixir-format
+msgid "View all polls"
+msgstr "查看所有投票"
+
+#. URLs: https://campground.bonfire.cafe/dashboard
+#: lib/web/components/widget_polls_closing_soon_live.sface:14
+#, elixir-autogen, elixir-format
+msgid "No open polls right now."
+msgstr "目前沒有開放中的投票。"
+
+#: lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "Delete this question"
+msgstr "刪除此問題"
+
+#: lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "Delete this vote"
+msgstr "刪除此選票"
+
+#: lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "question"
+msgstr "問題"
+
+#: lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "vote"
+msgstr "投票"
+
+#: lib/web/components/widget_polls_closing_soon_live.ex:54
+#, elixir-autogen, elixir-format
+msgid "The list of polls will update when you reload the page, and for everyone else on their next page load."
+msgstr "重新載入頁面即可更新投票清單，其他人也會在下次載入時看到更新。"
+
+#: lib/web/components/preview/question_live.sface:437
+#, elixir-autogen, elixir-format
+msgid "this poll"
+msgstr "這項投票"
+
+#: extensions/bonfire_poll/lib/contexts/questions.ex:1
+#, elixir-autogen, elixir-format
+msgid "Delete this question"
+msgstr "刪除此問題"
+
+#: extensions/bonfire_poll/lib/contexts/votes.ex:1
+#, elixir-autogen, elixir-format
+msgid "Delete this vote"
+msgstr "刪除此選票"
+
+#: extensions/bonfire_poll/lib/contexts/questions.ex:1
+#, elixir-autogen, elixir-format
+msgid "question"
+msgstr "問題"
+
+#: extensions/bonfire_poll/lib/contexts/votes.ex:1
+#, elixir-autogen, elixir-format
+msgid "vote"
+msgstr "投票"
+
+msgid "You need to reload to see updates, if any."
+msgstr "請重新載入以查看是否有更新。"
+
+msgid "Polls have been reset."
+msgstr "投票已重設。"
+
+msgid "Some of these options are not part of this poll"
+msgstr "部分選項不屬於此投票"
+
+msgid "That score is not on the scale"
+msgstr "分數超出評分範圍"
+
+msgid "text"
+msgstr "文字"

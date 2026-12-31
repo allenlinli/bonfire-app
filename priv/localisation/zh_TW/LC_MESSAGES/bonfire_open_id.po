@@ -1,0 +1,241 @@
+#  This file is a PO Template file.
+#
+#  "msgid"s here are often extracted from source code.
+#  Add new messages manually only if they're dynamic
+#  messages that can't be statically extracted.
+#
+#  Run "mix gettext.extract" to bring this file up to
+#  date. Leave "msgstr"s empty as changing them here has no
+#  effect: edit them in PO (.po) files instead.
+#
+# Translators:
+# Poesty Li, 2026
+# Mayel de Borniol, 2026
+#
+msgid ""
+msgstr ""
+"Last-Translator: Mayel de Borniol, 2026\n"
+"Language-Team: Chinese (Taiwan) (https://app.transifex.com/bonfire/teams/138385/zh_TW/)\n"
+"Language: zh_TW\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: lib/web/views/oauth_consent_live.sface:58
+#, elixir-autogen, elixir-format
+msgid "Allow"
+msgstr "允許"
+
+#: lib/web/views/oauth_consent_live.sface:9
+#, elixir-autogen, elixir-format
+msgid "An application"
+msgstr "應用程式"
+
+#: lib/web/controllers/client/client_controller.ex:445
+#, elixir-autogen, elixir-format
+msgid "An error occurred saving the external authentication."
+msgstr "儲存外部驗證資訊時發生錯誤。"
+
+#: lib/web/controllers/client/client_controller.ex:70
+#, elixir-autogen, elixir-format
+msgid "An error occurred when trying to sign in with OAuth2"
+msgstr "使用 OAuth2 登入時發生錯誤"
+
+#: lib/web/controllers/client/client_controller.ex:42
+#, elixir-autogen, elixir-format
+msgid "An error occurred when trying to sign in with OpenID"
+msgstr "使用 OpenID 登入時發生錯誤"
+
+#: lib/web/views/oauth_consent_live.ex:62
+#, elixir-autogen, elixir-format
+msgid "Authorize access"
+msgstr "授權存取"
+
+#: lib/web/views/oauth_consent_live.sface:19
+#, elixir-autogen, elixir-format
+msgid "Authorizing as"
+msgstr "授權身分"
+
+#: lib/web/views/oauth_consent_live.sface:52
+#, elixir-autogen, elixir-format
+msgid "Deny"
+msgstr "拒絕"
+
+#: lib/integration.ex:77 lib/integration.ex:77 lib/integration.ex:77
+#, elixir-autogen, elixir-format
+msgid "Invalid email or password."
+msgstr "電子郵件地址或密碼錯誤。"
+
+#: lib/web/components/sign_in_with_external_providers_live.sface:50
+#, elixir-autogen, elixir-format
+msgid "Learn more at orcid.org"
+msgstr "前往 orcid.org 瞭解更多"
+
+#: lib/web/components/sign_in_with_external_providers_live.sface:13 lib/web/components/sign_in_with_external_providers_live.sface:18
+#, elixir-autogen, elixir-format
+msgid "Link an account you have on another service, so you can then use it to sign in to this instance."
+msgstr "連結其他服務的帳號，即可用它登入本站。"
+
+#: lib/web/components/sign_in_with_external_providers_live.sface:8
+#, elixir-autogen, elixir-format
+msgid "Link your ORCID to enrich your profile with your research data, and so you can then use it to sign in to this instance."
+msgstr "連結 ORCID 將研究資料加入個人檔案，並可用它登入本站。"
+
+#: lib/web/components/sign_in_with_external_providers_live.sface:15
+#, elixir-autogen, elixir-format
+msgid "Linking your ORCID also enriches your profile with your research data."
+msgstr "連結 ORCID 也會將研究資料加入個人檔案。"
+
+#: lib/client/client.ex:194 lib/client/client.ex:194 lib/client/client.ex:194 lib/client/client.ex:199 lib/client/client.ex:199 lib/client/client.ex:199
+#, elixir-autogen, elixir-format
+msgid "Not able to find the user profile URL in the data provided"
+msgstr "提供的資料中找不到個人檔案網址"
+
+#: lib/web/components/sign_in_with_external_providers_live.sface:48
+#, elixir-autogen, elixir-format
+msgid "ORCID is a free, unique identifier for researchers that helps you save time when signing into systems. By authenticating with ORCID, we automatically collect your correct ORCID iD, preventing errors that can occur when manually typing identifiers. This ensures accurate attribution of your work and allows you to spend more time on research and less time managing it."
+msgstr "ORCID 是免費且唯一的研究人員識別碼，能簡化登入流程。透過 ORCID 驗證即可自動取得正確的 ORCID iD，避免手動輸入錯誤，讓研究成果正確署名，節省管理時間。"
+
+#: lib/web/components/sign_in_with_external_providers_live.sface:93
+#, elixir-autogen, elixir-format
+msgid "Sign in with "
+msgstr "登入方式："
+
+#: lib/web/components/sign_in_with_external_providers_live.sface:73
+#, elixir-autogen, elixir-format
+msgid "Sign in with GitHub"
+msgstr "使用 GitHub 登入"
+
+#: lib/web/components/sign_in_with_external_providers_live.sface:37
+#, elixir-autogen, elixir-format
+msgid "Sign in with ORCID"
+msgstr "使用 ORCID 登入"
+
+#: lib/web/components/sign_in_with_external_providers_live.sface:65
+#, elixir-autogen, elixir-format
+msgid "Sign in with Zenodo"
+msgstr "使用 Zenodo 登入"
+
+#: lib/web/components/sign_in_with_external_providers_live.sface:23
+#, elixir-autogen, elixir-format
+msgid "Sign in with an external account"
+msgstr "使用外部帳號登入"
+
+#: lib/runtime_config.ex:80 lib/runtime_config.ex:131
+#, elixir-autogen, elixir-format
+msgid "Single sign-on"
+msgstr "單一登入"
+
+#: lib/web/controllers/client/client_controller.ex:268
+#, elixir-autogen, elixir-format
+msgid "There was an error."
+msgstr "發生了錯誤。"
+
+#: lib/web/views/oauth_consent_live.sface:34
+#, elixir-autogen, elixir-format
+msgid "This will allow access to:"
+msgstr "將允許存取以下內容："
+
+#: lib/web/views/oauth_consent_live.sface:27
+#, elixir-autogen, elixir-format
+msgid "Use a different profile"
+msgstr "使用其他個人檔案"
+
+#: lib/integration.ex:36 lib/integration.ex:36 lib/integration.ex:36
+#, elixir-autogen, elixir-format
+msgid "User not found."
+msgstr "找不到使用者。"
+
+#: lib/web/components/sign_in_with_external_providers_live.sface:47
+#, elixir-autogen, elixir-format
+msgid "What is ORCID ID?"
+msgstr "什麼是 ORCID iD？"
+
+#: lib/web/views/oauth_consent_live.sface:11
+#, elixir-autogen, elixir-format
+msgid "is requesting access to your account"
+msgstr "正在要求存取你的帳號"
+
+#: lib/web/components/sign_in_with_external_providers_live.sface:98
+#, elixir-autogen, elixir-format
+msgid "or"
+msgstr "或"
+
+#: lib/web/plugs/authorize.ex:100
+#, elixir-autogen, elixir-format
+msgid "The access token is invalid."
+msgstr "存取權杖無效。"
+
+#: lib/web/plugs/authorize.ex:91
+#, elixir-autogen, elixir-format
+msgid "This action is outside the authorized scopes."
+msgstr "此操作超出授權範圍。"
+
+#: lib/web/plugs/authorize.ex:95
+#, elixir-autogen, elixir-format
+msgid "This method requires a user access token."
+msgstr "此方法需要使用者存取權杖。"
+
+#: lib/web/controllers/client/client_controller.ex:541
+#, elixir-autogen, elixir-format
+msgid "New accounts on this instance are limited to certain email domains or sign-in services. If yours isn't eligible, ask an admin for an invite."
+msgstr "本站只允許使用指定電子郵件網域或登入服務註冊。不符合條件時，請向管理員申請邀請。"
+
+#: lib/web/controllers/client/client_controller.ex:537
+#, elixir-autogen, elixir-format
+msgid "New accounts on this instance need an invite. Ask an admin for one."
+msgstr "本站註冊需要邀請，請向管理員申請。"
+
+#: lib/web/controllers/client/client_controller.ex:547
+#, elixir-autogen, elixir-format
+msgid "We couldn't sign you in with that service. Please try again, or contact the instance admins."
+msgstr "無法使用該服務登入。請再試一次或聯絡本站管理員。"
+
+#: lib/web/controllers/client/client_controller.ex:374
+#, elixir-autogen, elixir-format
+msgid "Could not complete sign-in with that service."
+msgstr "無法使用該服務完成登入。"
+
+#: lib/web/controllers/client/client_controller.ex:400
+#, elixir-autogen, elixir-format
+msgid "That sign-in could not be completed. Please sign in again."
+msgstr "登入未完成，請重新登入。"
+
+#: lib/web/controllers/client/client_controller.ex:326
+#, elixir-autogen, elixir-format
+msgid "The identity returned by the sign-in service could not be verified."
+msgstr "無法驗證登入服務傳回的身分。"
+
+#: lib/web/controllers/client/client_controller.ex:115
+#, elixir-autogen, elixir-format
+msgid "That sign-in could not be completed. Please start again from the sign-in page."
+msgstr "登入未完成，請回到登入頁面重新開始。"
+
+msgid "An unexpected error occurred while trying to find or create an account for you, please contact the instance admins."
+msgstr "尋找或建立帳號時發生非預期錯誤，請聯絡站台管理員。"
+
+msgid "An unknown error occurred with OpenID Connect."
+msgstr "OpenID Connect 發生未知錯誤。"
+
+msgid "Could not find or create an account for you, sorry."
+msgstr "無法為你找到或建立帳號。"
+
+msgid "The oauth provider did not indicate an email for your account, which is not currently supported unless you first sign in to your Bonfire account and then add it in your profile settings."
+msgstr "OAuth 供應商未提供帳號的電子郵件地址。請先登入 Bonfire 帳號，再從個人檔案設定新增此登入方式。"
+
+msgid "Connect"
+msgstr "連結"
+
+msgid "Connect %{name}"
+msgstr "連結 %{name}"
+
+msgid "More information"
+msgstr "更多資訊"
+
+msgid "Sign in with it, and add your research data to your profile."
+msgstr "使用此帳號登入，並將研究資料加入個人檔案。"
+
+msgid "Then you can also sign in with it."
+msgstr "之後也可以用它登入。"
+
+msgid "Close"
+msgstr "關閉"
