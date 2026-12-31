@@ -1,0 +1,103 @@
+<section id="bf-wall" aria-label={l("照片牆")}>
+  {css()}
+  <header>
+    <nav>
+      <a href="/photos" aria-current={if @feed == :explore, do: "page"}>{l("探索")}</a>
+      <a href="/photos?feed=following" aria-current={if @feed == :my, do: "page"}>{l("追蹤中")}</a>
+      <a href="/photos?feed=articles" aria-current={if @feed == :articles, do: "page"}>{l("文章")}</a>
+    </nav>
+    <div class="pw-modes">
+      <button type="button" phx-click="layout" phx-value-mode="grid" aria-label={l("網格")} aria-pressed={to_string(@wall_mode == "grid")}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18" /></svg>
+      </button>
+      <button type="button" phx-click="layout" phx-value-mode="stream" aria-label={l("單欄")} aria-pressed={to_string(@wall_mode == "stream")}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 2h18M3 22h18" /></svg>
+      </button>
+    </div>
+  </header>
+  <p :if={@error} role="alert">{l("無法讀取貼文，請重新整理。")}</p>
+  <p :if={@tiles == [] and not @error}>{l("這一頁沒有可顯示的貼文。")}</p>
+  <div class={"pw-items pw-" <> @wall_mode}>
+    {#for tile <- @tiles}
+      {#for photo <- [Stock.pick(tile, @stock)]}
+        <article id={"pw-" <> tile.id}>
+          <div class="pw-author" :if={@wall_mode == "stream"}>
+            <a href={"/user/" <> tile.activity.subject_id}>{tile.author}</a>
+          </div>
+          <div class="pw-frame">
+          <a class="pw-link" href={"/discussion/" <> tile.id} aria-label={if tile.caption == "", do: l("查看貼文"), else: tile.caption}>
+            <div class="pw-art" style={"--h: #{tile.cover.hue}; --sun: #{tile.cover.sun}%;"}>
+              <svg class="pw-scene" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true">
+                <circle cx={tile.cover.sun * 3} cy={80 + rem(tile.cover.seed, 86)} r="47" fill="#fff4cb" />
+                <path fill="hsl(var(--h) 39% 51%)" d={"M0 230L#{tile.cover.sun * 3} 125L230 220L300 162V400H0Z"} />
+                <path fill="hsl(var(--h) 44% 35%)" d="M0 170Q95 300 300 205V400H0Z" />
+                <path fill="hsl(var(--h) 48% 19%)" d="M0 314Q100 320 300 235V400H0Z" />
+              </svg>
+              {#if tile.cover.topic in ["city", "technology", "music"]}
+                <svg class="pw-scene" viewBox="0 0 300 400" aria-hidden="true">
+                  {#for i <- 0..9}
+                    <rect x={i*31} y={110 + rem(tile.cover.seed + i*79, 124)} width="29" height="300" fill="hsl(var(--h) 50% 21%)" />
+                    <path d={"M#{i*31+6} #{124 + rem(tile.cover.seed + i*79, 124)}h17"} stroke="#ffd697" stroke-width="5" stroke-dasharray="5 6" />
+                  {/for}
+                </svg>
+              {#elseif tile.cover.topic == "flowers"}
+                <svg class="pw-scene" viewBox="0 0 300 400" aria-hidden="true">
+                  <path d="M0 0H300V400H0Z" fill="#6b1c42" />
+                  <path d="M40 340Q182 233 138 144M105 274Q217 238 250 58" fill="none" stroke="#bdcf92" stroke-width="7" />
+                  {#for {x,y,r} <- [{136,145,49},{244,60,27},{237,234,20},{35,26,31}]}
+                    {#for angle <- [0,72,144,216,288]}
+                      <ellipse cx={x} cy={y-r} rx={round(r*0.66)} ry={r} transform={"rotate(#{angle} #{x} #{y})"} fill="#ffaaba" opacity=".85" />
+                    {/for}
+                    <circle cx={x} cy={y} r={round(r*0.48)} fill="#ffc948" />
+                  {/for}
+                </svg>
+              {#elseif tile.cover.topic in ["ocean", "sunset", "travel"]}
+                <svg class="pw-scene" viewBox="0 0 300 400" aria-hidden="true">
+                  <path fill="hsl(var(--h) 52% 35%)" d="M0 190H300V400H0Z" />
+                  <path fill="#ffdfaa" d={"M#{tile.cover.sun*3} 190l35 110h-70Z"} opacity=".45" />
+                  <path fill="hsl(var(--h) 58% 22%)" d="M0 268Q50 216 160 270T300 230V400H0Z" />
+                </svg>
+              {/if}
+              <span class="pw-text">{String.slice(tile.caption, 0, 34)}</span>
+              <span :if={!tile.src and !photo} class="pw-label">{l("插畫")}</span>
+              {#if tile.src || photo}
+                <img src={tile.src || photo.src} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+              {/if}
+              <span :if={tile.count > 1} class="pw-count">▣ {tile.count}</span>
+              <span :if={photo} class="pw-label pw-stock">{l("配圖")}</span>
+              <span :if={tile.author} class="pw-by">{tile.author}</span>
+            </div>
+
+          </a>
+          <a :if={photo} class="pw-credit" href={photo.url} target="_blank" rel="noopener noreferrer" title={photo.name <> " · Pexels"}>Pexels · {photo.name}</a>
+          </div>
+          <div class="pw-actions">
+            <Bonfire.UI.Social.Activity.ActionsLive
+              id={"pw-actions-" <> tile.id}
+              activity={tile.activity}
+              object={tile.activity.object}
+              creator={tile.creator}
+              subject_user={tile.creator}
+              thread_id={tile.id}
+              object_type={Bonfire.Data.Social.Post}
+              object_type_readable={l("貼文")}
+              verb="Create"
+              showing_within={:feed}
+              feed_name={@feed}
+              object_boundary={tile.boundary}
+              reply_count={tile.replies}
+              permalink={"/discussion/" <> tile.id}
+              parent_id={"pw-" <> tile.id}
+              hide_more_actions={@wall_mode == "grid"}
+            />
+          </div>
+          <a :if={@wall_mode == "stream"} class="pw-caption" href={"/discussion/" <> tile.id}>{tile.caption}</a>
+        </article>
+      {/for}
+    {/for}
+  </div>
+  <footer>
+    <button :if={length(@history) > 1} type="button" phx-click="prev">{l("上一頁")}</button>
+    <button :if={@cursor} type="button" phx-click="next">{l("下一頁")}</button>
+  </footer>
+</section>
