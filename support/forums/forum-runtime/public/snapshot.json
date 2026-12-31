@@ -1,0 +1,23 @@
+{
+  "utc": "2026-12-30T03:12:28.602144+00:00",
+  "results": [
+    {
+      "site": "Lemmy",
+      "topic": 72346490,
+      "votes": 0,
+      "reply_linked": true
+    },
+    {
+      "site": "PieFed",
+      "topic": 533644,
+      "votes": 0,
+      "reply_linked": true
+    },
+    {
+      "site": "NodeBB",
+      "topic": "2bcd0b83-53ac-42d1-8c66-08d92ee204d8",
+      "votes": 1,
+      "reply_linked": true
+    }
+  ]
+}
