@@ -1,0 +1,1 @@
+For legacy releases only, prepend Bonfire.Forums.VotePolicy to the existing ActivityPub rewrite_policy. Retain the other policies. The extension does not alter global settings automatically. The policy rejects direct and relayed Dislike activities while preserving Like and Undo Like.
