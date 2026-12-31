@@ -10,6 +10,7 @@
 2. 可鎖定 1Password 撤銷先前的個人 CLI 授權。若不再需要個人 CLI，可在 Settings → Developer 關閉 Integrate with 1Password CLI。這不會影響使用 token 的登入流程。若個人 CLI 整合仍啟用，這個 MCP 的限制無法約束其他程式自行要求個人 CLI 授權。
 3. 從 專案根目錄重開 Codex 工作階段。Pi 使用 /reload。首次連線時核對 bonfire_login 的啟動命令，確認為本專案設定。舊版 MCP 行程需重新啟動才能使用新流程。
 4. 每次登入前請確認信任當前 localhost 的網站，核對系統提示中的項目、地址及時限，再使用 Touch ID 或系統驗證批准。登入失敗時不會切換至個人帳戶。
+5. 在專案根目錄執行 `npm --prefix login-mcp run doctor`，可查驗本機鑰匙圈是否已有項目和兩個公開表單。若要核對身分及保管庫範圍，執行 `npm --prefix login-mcp run vault:verify` 並核准系統提示。兩者都不讀取網站 Login。
 
 | MCP site | 1Password 項目標題 | Website | login_visit 快捷頁面 |
 |---|---|---|---|
@@ -76,15 +77,17 @@ demo: localSite({
 
 ## 維護
 
-需要 Node 22 以上、Swift 編譯器、1Password CLI 和 Google Chrome，首次自動建立服務帳戶另需桌面版整合。移到另一台 Mac 時，先檢查 vault.swift、policy.mjs 的執行檔路徑。在 login-mcp 下執行以下指令。
+需要 Node 22 以上、Swift 編譯器、1Password CLI 和 Google Chrome，首次自動建立服務帳戶另需桌面版整合。移到另一台 Mac 時，先檢查 vault.swift、policy.mjs、register.mjs 的執行檔路徑。在 login-mcp 下執行以下指令。
 
 ```sh
 npm ci --ignore-scripts
 npm run build
 npm test
+npm run register
+npm run doctor
 ```
 
-測試使用假的本機網站和虛構資料，不會觸發系統核准或讀取真實 Login。
+測試使用假的本機網站和虛構資料，不會觸發系統核准或讀取真實 Login。register 只新增不存在的專案檔，遇到不同內容會停止。已存在的設定需自行合併 bonfire_login 項目。移除時只刪除該項目，保留其他 MCP 設定。相關檔案為專案根目錄下的 .codex/config.toml、.pi/mcp.json 和 .pi/mcp-adapter.json。
 
 若收到 service_account_not_configured 請檢查鑰匙圈。service_account_auth_failed 或 service_account_vault_mismatch 表示服務驗證或保管庫範圍檢查未通過，可用 vault:verify 確認。login_item_unavailable 時請檢查專用庫內的標題、Login 類型、網址和帳密欄位。若收到 unexpected_login_page，檢查開發站、表單結構與連接埠。若出現 sign_in_not_verified 或 page_unavailable_or_expired，先檢查開發站是否需要額外驗證、選擇身分或是否有重導，不要反覆送出登入資料。
 

@@ -10,6 +10,8 @@
     "build": "mkdir -p bin && swiftc -module-cache-path bin/swift-cache vault.swift -o bin/approve",
     "start": "node server.mjs",
     "test": "npm run test:scope && node --test test/*.test.mjs",
+    "doctor": "node doctor.mjs",
+    "register": "node register.mjs",
     "test:liveview": "node test/liveview.mjs",
     "vault:setup": "./bin/approve setup",
     "vault:verify": "./bin/approve verify",
