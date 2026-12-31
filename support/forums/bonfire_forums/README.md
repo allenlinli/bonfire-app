@@ -43,5 +43,13 @@ config :bonfire_forums, :catalog, false
 
 - 在 /forums 或單一群組輸入關鍵字，查詢本站已收到且有權閱讀的標題、摘要及內文。百分號和底線視為一般文字。結果依活動 ID 由新到舊排列，每頁 20 筆，含回覆。搜尋不會送到 Catodon。
 - 登入後使用 /forums?joined=1&unread=1 追蹤已加入群組。Unread 可單獨切換，第一頁每 45 秒重新讀取本站。標為已讀只使用伺服器當頁的活動，沿用 Bonfire 帳號層級 Seen 記錄。搜尋與未讀模式採精簡清單，點開討論後使用原生回覆與正票。
-- 主程式使用編譯期 Dislike 排除。舊映像需要額外防護時，在既有 ActivityPub rewrite_policy 前加入 Bonfire.Forums.VotePolicy，保留原本的邊界與關鍵字政策。此設定影響該實例，擴充套件不會自行更動站台設定。
 - 跨站計票由來源站決定。作者自投可能遇到預設票或切換行為，本站不偽造遠端票數，也不以 Dislike 補償撤票。
+
+## 0.3.0 收藏與追蹤
+
+登入後 /forums 預設顯示最新討論，每頁 20 筆。Hot、Active、New 保留在「熱門與活躍動態」。訪客可使用 /forums?view=list 瀏覽已公開討論。
+
+- 「收藏」儲存個別文章或回覆，使用 Bonfire 原生 Bookmarks。/forums?view=saved 只列出自己有權閱讀的論壇收藏。
+- 「追蹤討論串」開啟首篇的 Bonfire Notify Bell。從回覆也可追蹤整串，或點「追蹤中」取消。/forums?view=following 依本站活動顯示追蹤的首篇和可讀回覆，可加上 unread=1。前往個別群組會縮小範圍。取消收藏不會取消追蹤。
+- 上述操作只變更本站狀態。追蹤沿用原生通知偏好與權限，能收到的回覆取決於本站實際接收和匯入的活動。沒有向 Lemmy 或 PieFed 代送私人追蹤名單。追蹤清單首頁每 45 秒重新查詢本站。
+- 搜尋含 Bonfire 存為 Media 的外站文章。非群組直接轉送的可讀公開回覆也能列出，限可讀首篇屬於目前群組範圍者。此版需要 bonfire_notify、bonfire_files、bonfire_social 及支援原生 Bells 的 Community 版本。

@@ -167,3 +167,44 @@ defmodule Bonfire.Forums.ReadingTest do
     assert result.redirected || result.assigns.flash != %{}
   end
 end
+
+defmodule Bonfire.Forums.LibraryTest do
+  use ExUnit.Case, async: true
+  alias Bonfire.Forums.{Library, Reading}
+
+  test "only authenticated readers can request their private views" do
+    for view <- ~w(saved following) do
+      assert Library.view(view, true) == view
+      assert Library.view(view, false) == "feed"
+    end
+
+    assert Library.view("list", false) == "list"
+    assert Library.view("unknown", true) == "feed"
+    assert Library.change(nil, [], "row", "watch") == :unavailable
+    assert Library.change(%{id: "user"}, [], "not-present", "save") == :unavailable
+  end
+
+  test "private list pagination preserves search, unread and membership" do
+    url = Reading.url("/forums", "new", "a&b", true, true, "abc", "following")
+
+    assert URI.decode_query(URI.parse(url).query) == %{
+             "sort" => "new",
+             "q" => "a&b",
+             "unread" => "1",
+             "joined" => "1",
+             "before" => "abc",
+             "view" => "following"
+           }
+  end
+
+  test "only link to HTTPS origins without embedded credentials" do
+    assert Library.source(%{uri: "https://piefed.social/post/1"}) == "piefed.social"
+
+    for uri <- [nil, "javascript:alert(1)", "https://a@host.example/post", "http://test.example"] do
+      refute Library.source(%{uri: uri})
+    end
+
+    assert Reading.label(%{summary: nil, name: "Let&#39;s explore", excerpt: nil}) ==
+             "Let's explore"
+  end
+end
