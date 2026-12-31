@@ -5,18 +5,13 @@ SPDX-License-Identifier: AGPL-3.0-only
 SPDX-License-Identifier: CC0-1.0
 -->
 
-# Hosting guide
+# Self-hosted app setup guide
 
-A short guide to running Bonfire in a production environment and setting up a digital space connected to the fediverse.
+This guide covers installing and configuring Bonfire in production, to set up a digital space connected to the fediverse. For development, see the [Installation guide](./HACKING.md) instead.
 
-> #### Status {: .info}
->  Bonfire Social 1.0 is ready! Other flavours of Bonfire are currently at alpha or beta stages and not ready to use. 
-
-_These instructions are for setting up Bonfire in production. If you want to run the backend in development, please refer to our [Installation guide](./HACKING.md) instead._
-
-> **Before you begin:**  
-> Make sure you have completed the [Setup Tutorial](./SETUP.md) to prepare your server, domain, mail, and DNS.  
-> This guide assumes your infrastructure is ready and covers installing and configuring Bonfire itself.
+> #### Before you begin {: .info}
+> - Prepare your server, domain, mail and DNS by following the [setup guide](https://bonfirenetworks.org/self-hosting/#setup).
+> - Choose a flavour: Bonfire Social and Bonfire for Communities (1.0+) are ready to use. Other flavours are still alpha or beta, and not ready.
 
 ---
 
@@ -848,7 +843,7 @@ Add `--user` to every `systemctl` and `journalctl` command for this service, for
 
 The env templates set `SEARCH_ADAPTER=sonic`. In this case, run [Sonic](https://github.com/valeriansaliou/sonic#installation) as a second service:
 
-1. Install Sonic. Copy [config/templates/sonic.cfg](../config/templates/sonic.cfg) next to it, then edit the copy. Change the `store` paths to a directory that the service's user can write to. Change `inet` to `127.0.0.1:1491` if Sonic runs on the same server as Bonfire.
+1. Install Sonic. Copy [config/templates/sonic.cfg](https://github.com/bonfire-networks/bonfire-app/blob/main/config/templates/sonic.cfg) next to it, then edit the copy. Change the `store` paths to a directory that the service's user can write to. Change `inet` to `127.0.0.1:1491` if Sonic runs on the same server as Bonfire.
 
 2. Create a unit for it. For example without root, save this as `~/.config/systemd/user/sonic.service`. Sonic reads its password from `SONIC_CHANNEL__AUTH_PASSWORD`, so the unit sets it from `SONIC_PASSWORD` in Bonfire's env file:
 

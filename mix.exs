@@ -281,6 +281,8 @@ defmodule Bonfire.Umbrella.MixProject do
           # git: "https://github.com/germsvel/phoenix_test",
           only: :test, runtime: false
         },
+        # runs PhoenixTest in a real browser, with a browser and driver of its own (see `just test-ui-browser-install`)
+        {:phoenix_test_playwright, "0.20.0-rc.3", only: :test, runtime: false},
         # {:lazy_html, ">= 0.1.0", only: :test},
         {:patch, "~> 0.16.0"},
         {:mock, "~> 0.3", only: :test},
@@ -301,6 +303,8 @@ defmodule Bonfire.Umbrella.MixProject do
         #  for phoenix_live_reload/credo compat with archeometer
         {:file_system, "~> 1.0", override: true},
         {:credo, "~> 1.7.10", only: [:dev, :test], override: true},
+        # checks for tests that can't fail, used by `just lint-bugs`
+        {:jump_credo_checks, "~> 0.7", only: [:dev, :test], runtime: false},
         # NOTE: not compatible with the credo needed for archeometer
         {:mneme, ">= 0.10.0", only: [:dev, :test]},
         # used in unfurl
@@ -422,7 +426,7 @@ defmodule Bonfire.Umbrella.MixProject do
   # TODO: put these in ENV or an external writeable config file similar to deps.*
   @config [
     # note that the flavour will automatically be added where the dash appears
-    version: "1.2.0-beta.3",
+    version: "1.2.0-rc.1",
     elixir: ">= #{System.get_env("ELIXIR_VERSION", "1.13.4")}",
     flavour: flavour,
     default_flavour: default_flavour,
@@ -613,6 +617,7 @@ defmodule Bonfire.Umbrella.MixProject do
         "docs/user_guide/assets" => "assets",
         "docs/topics/assets" => "assets"
       },
+      before_closing_body_tag: &docs_before_closing_body_tag/1,
       # Note: first match wins
       groups_for_extras: [
         "Getting Started": [
@@ -698,6 +703,23 @@ defmodule Bonfire.Umbrella.MixProject do
       ]
     ]
   end
+
+  # ExDoc turns the headings between `tabs-open` and `tabs-close` into tabs, which removes their anchors, so they can't be linked to. This opens the tab named in `?tab=`, eg. `deploy.html?tab=docker-prebuilt-image` (used by bonfirenetworks.org/self-hosting). ExDoc builds the tabs on the same `exdoc:loaded` event, so wait for it to finish.
+  defp docs_before_closing_body_tag(:html) do
+    """
+    <script>
+      window.addEventListener("exdoc:loaded", () => setTimeout(() => {
+        const wanted = new URLSearchParams(location.search).get("tab");
+        if (!wanted) return;
+        const slug = (text) => text.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-");
+        const tab = [...document.querySelectorAll(".tabset-tab")].find((el) => slug(el.textContent) === wanted);
+        if (tab) tab.click();
+      }));
+    </script>
+    """
+  end
+
+  defp docs_before_closing_body_tag(_), do: ""
 
   def project do
     project_info() ++
