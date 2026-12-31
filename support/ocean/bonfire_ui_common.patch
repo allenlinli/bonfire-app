@@ -1,0 +1,71 @@
+diff --git a/assets/js/bonfire_live.js b/assets/js/bonfire_live.js
+index ad09c28..4eb8682 100644
+--- a/assets/js/bonfire_live.js
++++ b/assets/js/bonfire_live.js
+@@ -31,7 +31,8 @@ import { setupPullToRefresh } from "./pull_to_refresh.js";
+ import { onDocumentPatch, setupViewTransitions } from "./view_transitions.js";
+ import { setupHideLeavingPage } from "./leaving_page.js";
+ import { openNotification } from "./notification_click.js";
++import "./ocean.js";
+ // the flavour's extension hooks, imported by bare paths (eg. `bonfire_geolocate/assets/js/extension`), which the build's NODE_PATH resolves from a clone in `extensions/` first, then `forks/`, then `deps/`
+ import { ExtensionHooks } from "../../../../config/current_flavour/deps.hooks.js";
+ import ComponentHooks from "../../../../config/current_flavour/assets/hooks/index.js";
+
+diff --git a/lib/components/smart_input/button/smart_input_button_live.sface b/lib/components/smart_input/button/smart_input_button_live.sface
+index 296f23a..de2907d 100644
+--- a/lib/components/smart_input/button/smart_input_button_live.sface
++++ b/lib/components/smart_input/button/smart_input_button_live.sface
+@@ -15,6 +15,7 @@
+   phx-target="#smart_input"
+   type="button"
+   data-role="composer_button"
++  data-ocean-prompt={l("Share an update…")}
+   aria-label={@aria_label || @prompt || l("Compose")}
+   class={
+     @class,
+diff --git a/assets/js/ocean.js b/assets/js/ocean.js
+new file mode 100644
+index 0000000..59cd4a0
+--- /dev/null
++++ b/assets/js/ocean.js
+@@ -0,0 +1,40 @@
++// Open the existing LiveView composer, keeping its draft and audience handling.
++;(() => {
++  const root = document.documentElement
++  const ocean = 'html:is([data-theme="ocean"], [data-theme="ocean-dark"]):not([data-ui-preset="typographic"])'
++  const trigger = '#nav_sidebar [data-role="composer_button"]'
++  // LiveView can replace the feed header on first connect and on tab changes.
++  const headerObserver = new MutationObserver(records => {
++    if (!root.matches(ocean)) return
++    for (const record of records) {
++      if ([...record.removedNodes].some(node => node.id === 'ocean-compose') ||
++          (!document.getElementById('ocean-compose') && document.getElementById('feed-tabs'))) {
++        syncComposer()
++        break
++      }
++    }
++  })
++  headerObserver.observe(root, { childList: true, subtree: true })
++  function syncComposer() {
++    const tabs = document.querySelector('#main-content #feed-tabs')
++    const existing = document.getElementById('ocean-compose')
++    const compose = document.querySelector(trigger)
++    if (!root.matches(ocean) || !tabs || !compose || !location.pathname.match(/^\/feed(\/|$)/)) {
++      existing?.remove()
++      return
++    }
++    if (existing && tabs.nextElementSibling === existing) return
++    existing?.remove()
++    const button = document.createElement('button')
++    button.id = 'ocean-compose'
++    button.type = 'button'
++    button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8M10 14l1-4 8-8 3 3-8 8z"/></svg><span></span>'
++    button.lastElementChild.textContent = compose.dataset.oceanPrompt || compose.getAttribute('aria-label')
++    button.addEventListener('click', () => document.querySelector(trigger)?.click())
++    tabs.after(button)
++  }
++  window.addEventListener('phx:page-loading-stop', syncComposer)
++  window.addEventListener('pageshow', syncComposer)
++  new MutationObserver(syncComposer).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-ui-preset'] })
++  syncComposer()
++})()
