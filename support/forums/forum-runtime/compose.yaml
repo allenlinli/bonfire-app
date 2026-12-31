@@ -1,0 +1,50 @@
+name: bonfire-forums
+services:
+  db:
+    image: ghcr.io/baosystems/postgis:17-3.5
+    env_file: db.env
+    volumes: [forumsdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD","pg_isready","-U","postgres","-d","bonfire_db"]
+      interval: 3s
+      retries: 30
+  web:
+    image: bonfirenetworks/bonfire:latest-community-aarch64
+    env_file: web.env
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SERVER_PORT: "4092"
+      SSRF_ALLOW_HOSTS: localhost:4096
+    ports: ["127.0.0.1:4092:4092","127.0.0.1:4096:4096"]
+    volumes: ["../bonfire_forums:/forums:ro","./scripts:/scripts:ro"]
+    entrypoint: ["./bin/bonfire","start"]
+  peerdb:
+    image: ghcr.io/baosystems/postgis:17-3.5
+    env_file: peerdb.env
+    volumes: [peerdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD","pg_isready","-U","postgres","-d","bonfire_db"]
+      interval: 3s
+      retries: 30
+  peer:
+    image: bonfirenetworks/bonfire:latest-community-aarch64
+    network_mode: service:web
+    env_file: peer.env
+    environment:
+      PUBLIC_PORT: "4096"
+      SERVER_PORT: "4096"
+      POSTGRES_HOST: peerdb
+      SSRF_ALLOW_HOSTS: localhost:4092
+      RELEASE_NODE: forumspeer
+    depends_on:
+      peerdb:
+        condition: service_healthy
+      web:
+        condition: service_started
+    volumes: ["./scripts:/scripts:ro"]
+    entrypoint: ["./bin/bonfire","start"]
+volumes:
+  peerdata:
+  forumsdata:
