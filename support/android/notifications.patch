@@ -1,0 +1,72 @@
+diff --git a/assets/static/tauri/assets/tauri-init.js b/assets/static/tauri/assets/tauri-init.js
+index 62a52b5..25e26df 100644
+--- a/assets/static/tauri/assets/tauri-init.js
++++ b/assets/static/tauri/assets/tauri-init.js
+@@ -180,9 +180,20 @@ window.shadowQ = function(selector) {
+
+     // Request notification permission early so it's granted when needed
+     var notif = window.__TAURI__.notification;
+-    if (notif && notif.isPermissionGranted) {
++    function requestNotifications() {
++        if (!notif || !notif.isPermissionGranted) return;
+         notif.isPermissionGranted().then(function (granted) {
+-            if (!granted) notif.requestPermission();
+-        }).catch(function () {});
++            if (!granted) return notif.requestPermission();
++        }).catch(function () {
++            console.warn('Notifications unavailable; continuing without them.');
++        });
++    }
++    if (window.__BONFIRE_PLATFORM__ === 'android') {
++        // Only prompt from the initial local page, never during an OAuth return.
++        if (location.origin === 'http://tauri.localhost' && !location.search) {
++            window.addEventListener('load', requestNotifications, { once: true });
++        }
++    } else {
++        requestNotifications();
+     }
+ })();
+diff --git a/assets/static/tauri/tests/android-notifications.test.mjs b/assets/static/tauri/tests/android-notifications.test.mjs
+new file mode 100644
+index 0000000..02d4caa
+--- /dev/null
++++ b/assets/static/tauri/tests/android-notifications.test.mjs
+@@ -0,0 +1,38 @@
++import test from 'node:test'
++import assert from 'node:assert/strict'
++import { readFileSync } from 'node:fs'
++import { runInNewContext } from 'node:vm'
++
++const script = readFileSync(new URL('../assets/tauri-init.js', import.meta.url), 'utf8')
++async function loadShell(origin, search, granted = false) {
++    const events = new Map()
++    const calls = []
++    const window = {
++        __BONFIRE_PLATFORM__: 'android',
++        __TAURI__: {
++            core: { invoke: async () => {} },
++            http: { fetch: async () => {} },
++            notification: {
++                isPermissionGranted: async () => { calls.push('check'); return granted },
++                requestPermission: async () => { calls.push('request'); throw Error('denied') }
++            }
++        },
++        addEventListener: (name, fn) => events.set(name, fn)
++    }
++    runInNewContext(script, {window, location:{origin,search}})
++    assert.deepEqual(calls, [])
++    events.get('load')?.()
++    await new Promise(resolve => setImmediate(resolve))
++    return calls
++}
++const local = 'http://tauri.localhost'
++test('Local load tolerates denied notification permission',async()=>{
++    assert.deepEqual(await loadShell(local,''),['check','request'])
++})
++test('Do not prompt again when permission granted',async()=>{
++    assert.deepEqual(await loadShell(local,'',true),['check'])
++})
++test('Do not prompt during OAuth callback or on instance pages',async()=>{
++    assert.deepEqual(await loadShell(local,'?code=test&state=test'),[])
++    assert.deepEqual(await loadShell('https://example.test',''),[])
++})
