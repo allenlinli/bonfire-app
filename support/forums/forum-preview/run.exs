@@ -89,6 +89,20 @@ defmodule Bonfire.UI.Social.FeedLive do
   """
  end
 end
+# Keep this sample feed independent of Bonfire's database and account services.
+defmodule Bonfire.Forums.Library do
+ def view(_, _), do: "feed"
+ def source(_), do: nil
+ def change(_, _, _, _), do: :unavailable
+end
+
+defmodule Bonfire.Forums.Reading do
+ def term(_), do: ""
+ def page(_, _, _, _, _, _view \\ "feed"), do: {[], nil}
+ def label(_), do: ""
+ def url(base, sort, _, _, _, _cursor \\ nil, _view \\ "feed"), do: base <> "?sort=" <> sort
+end
+
 Code.require_file("lib/catalog.ex")
 Code.require_file("lib/forums.ex")
 Code.require_file("lib/web/forums_live.ex")
