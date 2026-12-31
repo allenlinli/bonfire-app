@@ -1,0 +1,23 @@
+{
+  "utc": "2026-12-30T03:50:35.059661+00:00",
+  "results": [
+    {
+      "site": "Lemmy",
+      "id": 72347084,
+      "root": "https://22cefa7a0a5807.app.lhr.life/pub/objects/01MB2GSQ0V9GV8FW7ADK3Z7TMZ",
+      "votes": 2,
+      "reply": null
+    },
+    {
+      "site": "PieFed",
+      "error": "CalledProcessError(7, ['curl', '-q', '-fsS', '--max-time', '22', 'https://tarte.nuage-libre.fr/api/alpha/post/list?community_name=testpiefed&sort=New&limit=10'])"
+    },
+    {
+      "site": "NodeBB",
+      "id": "23ee45e0-5f6a-4c03-8180-0630e3641375",
+      "root": "https://22cefa7a0a5807.app.lhr.life/pub/objects/01MB2GSQ81G330NSQ4DCHXNE4F",
+      "votes": 0,
+      "reply": null
+    }
+  ]
+}

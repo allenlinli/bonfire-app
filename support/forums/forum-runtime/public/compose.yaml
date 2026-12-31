@@ -1,0 +1,24 @@
+name: bonfire-interop
+services:
+  db:
+    image: ghcr.io/baosystems/postgis:17-3.5
+    env_file: db.env
+    volumes: [dbdata:/var/lib/postgresql/data]
+    networks: [backend]
+  origin:
+    image: bonfirenetworks/bonfire:latest-community-aarch64
+    env_file: origin.env
+    entrypoint: ["./bin/bonfire","start"]
+    networks: [backend]
+    volumes: ["./scripts:/lab:ro"]
+    depends_on: [db]
+  gateway:
+    image: nginx:alpine
+    ports: ["127.0.0.1:4917:8080"]
+    volumes: ["./nginx.conf:/etc/nginx/conf.d/default.conf:ro"]
+    networks: [front,backend]
+networks:
+  backend:
+  front:
+volumes:
+  dbdata:
