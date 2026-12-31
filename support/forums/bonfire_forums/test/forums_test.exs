@@ -125,3 +125,45 @@ defmodule Bonfire.ForumsTest do
     assert html =~ "phx-value-uri"
   end
 end
+
+defmodule Bonfire.Forums.ReadingTest do
+  use ExUnit.Case, async: true
+  alias Bonfire.Forums.Reading
+
+  test "literal query and scopes survive pagination" do
+    url = Reading.url("/forums", "active", "a&b %_", true, true, "abc")
+
+    assert URI.decode_query(URI.parse(url).query) ==
+             %{
+               "sort" => "active",
+               "q" => "a&b %_",
+               "unread" => "1",
+               "joined" => "1",
+               "before" => "abc"
+             }
+
+    assert Reading.term(["malformed"]) == ""
+    assert String.length(Reading.term(String.duplicate("台", 150))) == 120
+    assert Reading.page(nil, nil, "keyword", true, nil) == {[], nil}
+  end
+
+  test "content warnings precede body text" do
+    assert Reading.label(%{summary: "CW", name: "hidden", excerpt: "hidden"}) == "CW"
+    assert Reading.label(%{summary: nil, name: "", excerpt: "<p>abc</p>"}) == "abc"
+  end
+
+  test "guest cannot mark an arbitrary activity read" do
+    socket = %Phoenix.LiveView.Socket{
+      assigns: %{__changed__: %{}, flash: %{}, signed_in: false, unread: true}
+    }
+
+    assert {:noreply, result} =
+             Bonfire.Forums.Web.ForumsLive.handle_event(
+               "mark-forum-read",
+               %{"row" => "page"},
+               socket
+             )
+
+    assert result.redirected || result.assigns.flash != %{}
+  end
+end

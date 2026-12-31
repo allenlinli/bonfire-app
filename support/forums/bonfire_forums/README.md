@@ -38,3 +38,10 @@ config :bonfire_forums, :catalog, false
 
 
 若要開放訪客讀取公開討論，請在主程式編譯前設定 `config :bonfire_forums, :public_read, true`。訪客仍受 Bonfire 閱讀權限限制，只能從目錄前往來源網站，不能觸發遠端群組匯入。Lemmy 的群組轉送使用 Announce，因此三種排序都保留群組轉送活動。遠端轉送的排序時間和互動數以本站收到的活動為準。
+
+## 0.2.0 閱讀與搜尋
+
+- 在 /forums 或單一群組輸入關鍵字，查詢本站已收到且有權閱讀的標題、摘要及內文。百分號和底線視為一般文字。結果依活動 ID 由新到舊排列，每頁 20 筆，含回覆。搜尋不會送到 Catodon。
+- 登入後使用 /forums?joined=1&unread=1 追蹤已加入群組。Unread 可單獨切換，第一頁每 45 秒重新讀取本站。標為已讀只使用伺服器當頁的活動，沿用 Bonfire 帳號層級 Seen 記錄。搜尋與未讀模式採精簡清單，點開討論後使用原生回覆與正票。
+- 主程式使用編譯期 Dislike 排除。舊映像需要額外防護時，在既有 ActivityPub rewrite_policy 前加入 Bonfire.Forums.VotePolicy，保留原本的邊界與關鍵字政策。此設定影響該實例，擴充套件不會自行更動站台設定。
+- 跨站計票由來源站決定。作者自投可能遇到預設票或切換行為，本站不偽造遠端票數，也不以 Dislike 補償撤票。

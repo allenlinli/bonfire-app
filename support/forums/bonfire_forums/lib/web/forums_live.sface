@@ -56,9 +56,46 @@
         {/if}
       </div>
     {/if}
+    <form action={@base} method="get" class="my-3 flex gap-2">
+      <input type="hidden" name="sort" value={@sort} />
+      <input :if={@joined} type="hidden" name="joined" value="1" />
+      <input :if={@unread} type="hidden" name="unread" value="1" />
+      <input name="q" type="search" value={@term} maxlength="120" class="input input-bordered min-w-0 flex-1"
+        placeholder={if @group, do: l("Search this forum"), else: l("Search discussions")}
+        aria-label={l("Search titles and posts")} />
+      <button class="btn btn-primary">{l("Search")}</button>
+    </form>
+    <nav class="my-3 flex flex-wrap gap-2" aria-label={l("Reading filters")}>
+      <a :if={@signed_in && !@group} class={"btn btn-sm", "btn-primary": @joined}
+        href={Reading.url(@base, @sort, @term, @unread, !@joined)}>{l("My groups")}</a>
+      <a :if={@signed_in} class={"btn btn-sm", "btn-primary": @unread}
+        href={Reading.url(@base, @sort, @term, !@unread, @joined)}>{l("Unread")}</a>
+      <a :if={@rows != nil || @joined} class="btn btn-sm btn-ghost" href={@base}>{l("Clear filters")}</a>
+    </nav>
+    {#if @rows != nil}
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="font-semibold">{l("Posts and replies · newest first")}</h2>
+        <button :if={@unread && @rows != []} class="btn btn-sm" phx-click="mark-forum-read" phx-value-row="page">{l("Mark page as read")}</button>
+      </div>
+      <p :if={@unread && !@before_id} class="text-sm opacity-70">{l("Checks for new activity every 45 seconds.")}</p>
+      <p :if={@rows == []} class="my-4">{l("No matching discussions.")}</p>
+      {#for row <- @rows}
+        <article class="flex items-center gap-2 border-b border-base-300 py-4">
+          <a class="min-w-0 flex-1 break-words hover:underline" href={"/discussion/#{row.object}"}>
+            {case Reading.label(row) do
+              "" -> l("Open discussion")
+              label -> label
+            end}
+          </a>
+          <button :if={@unread} class="btn btn-sm btn-ghost" phx-click="mark-forum-read" phx-value-row={row.id}>{l("Mark read")}</button>
+        </article>
+      {/for}
+      <a :if={@next} class="btn my-3" href={Reading.url(@base, @sort, @term, @unread, @joined, @next)}>{l("Older posts")}</a>
+      <a :if={@before_id} class="btn my-3" href={Reading.url(@base, @sort, @term, @unread, @joined)}>{l("Newest posts")}</a>
+    {#else}
     <nav class="flex gap-2" aria-label={l("Discussion order")}>
       {#for {key, label} <- [{"hot", l("Hot")}, {"active", l("Active")}, {"new", l("New")}]}
-        <a class={"btn btn-sm", "btn-primary": @sort == key} href={"#{@base}?sort=#{key}"}
+        <a class={"btn btn-sm", "btn-primary": @sort == key} href={Reading.url(@base, key, "", false, @joined)}
           aria-current={if @sort == key, do: "page"}>{label}</a>
       {/for}
     </nav>
@@ -72,6 +109,7 @@
       id={"forums-#{if @group, do: @group.id, else: "all"}-#{@sort}"}
       feed_name={:known_groups} feed_filters={@filters} runtime_filters={@scope}
       hide_filters loading feed={nil} page_title={@page_title}
-      current_url={"#{@base}?sort=#{@sort}"} showing_within={:feed} />
+      current_url={Reading.url(@base, @sort, "", false, @joined)} showing_within={:feed} />
+    {/if}
   {/if}
 </main>
