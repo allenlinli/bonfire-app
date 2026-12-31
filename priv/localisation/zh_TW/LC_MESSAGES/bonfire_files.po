@@ -1,0 +1,607 @@
+#  This file is a PO Template file.
+#
+#  "msgid"s here are often extracted from source code.
+#  Add new messages manually only if they're dynamic
+#  messages that can't be statically extracted.
+#
+#  Run "mix gettext.extract" to bring this file up to
+#  date. Leave "msgstr"s empty as changing them here has no
+#  effect: edit them in PO (.po) files instead.
+#
+# Translators:
+# Poesty Li, 2025
+# Mayel de Borniol, 2026
+#
+msgid ""
+msgstr ""
+"Last-Translator: Mayel de Borniol, 2026\n"
+"Language-Team: Chinese (Taiwan) (https://app.transifex.com/bonfire/teams/138385/zh_TW/)\n"
+"Language: zh_TW\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: lib/web/components/upload_emoji_live.sface:62
+#, elixir-autogen, elixir-format
+msgid "Add custom emoji"
+msgstr "新增自定義表情符號"
+
+#: lib/web/components/upload_emoji_live.sface:111
+#, elixir-autogen, elixir-format
+msgid "Archive"
+msgstr "歸檔"
+
+#: lib/web/components/upload_emoji_live.sface:97
+#, elixir-autogen, elixir-format
+msgid "Archive this emoji (remove from the emoji picker, but keep the image in storage so it doesn't break in places where it is already in use)."
+msgstr "封存此表情符號（從表情選擇器中移除，但保留圖片在儲存空間中，以免在已使用的地方顯示異常）。"
+
+#: lib/web/components/upload_emoji_live.sface:81
+#, elixir-autogen, elixir-format
+msgid "Archived"
+msgstr "已封存"
+
+#: lib/definitions/banner_uploader.ex:40
+#, elixir-autogen, elixir-format
+msgid "Banner max height"
+msgstr "橫幅最大高度"
+
+#: lib/definitions/banner_uploader.ex:32
+#, elixir-autogen, elixir-format
+msgid "Banner max width"
+msgstr "橫幅最大寬度"
+
+#: lib/web/components/upload_emoji_live.sface:103
+#, elixir-autogen, elixir-format
+msgid "Cancel"
+msgstr "取消"
+
+#: lib/web/components/upload_emoji_live.sface:35
+#, elixir-autogen, elixir-format
+msgid "Choose a shortcode to enter when inserting this emoji"
+msgstr "插入此表情符號時選擇一個短程式碼"
+
+#: lib/media.ex:1293 lib/media.ex:1293 lib/media.ex:1293
+#, elixir-autogen, elixir-format
+msgid "Could not fetch or save media from URI"
+msgstr "無法從此 URI 取得或儲存媒體"
+
+#: lib/media.ex:1297
+#, elixir-autogen, elixir-format
+msgid "Could not process media URI"
+msgstr "無法處理媒體 URI"
+
+#: lib/web/components/upload_emoji_live.sface:100
+#, elixir-autogen, elixir-format
+msgid "Delete it permanently (remove from picker and delete the image from storage)."
+msgstr "永久刪除（從選擇器中移除，並從儲存空間中刪除圖片）。"
+
+#: lib/web/components/upload_emoji_live.sface:118
+#, elixir-autogen, elixir-format
+msgid "Delete permanently"
+msgstr "永久刪除"
+
+#: lib/web/components/upload_emoji_live.sface:20
+#, elixir-autogen, elixir-format
+msgid "Enter a label or description of the emoji"
+msgstr "輸入表情符號的標籤或描述"
+
+#: lib/web/components/upload_emoji_live.sface:68
+#, elixir-autogen, elixir-format
+msgid "Existing custom emoji"
+msgstr "現有自定義表情符號"
+
+#: lib/definitions/icon_uploader.ex:25
+#, elixir-autogen, elixir-format
+msgid "Icon/avatar max size"
+msgstr "圖示/頭像最大尺寸"
+
+#: lib/media_edit.ex:272
+#, elixir-autogen, elixir-format
+msgid "Image quality"
+msgstr "圖片品質"
+
+#: lib/web/components/media_feed_live.ex:4
+#, elixir-autogen, elixir-format
+msgid "Media"
+msgstr "媒體"
+
+#: lib/web/controllers/upload_redirect.ex:47
+#, elixir-autogen, elixir-format
+msgid "Not found"
+msgstr "未找到"
+
+#: lib/media_edit.ex:207
+#, elixir-autogen, elixir-format
+msgid "PDF preview max size"
+msgstr "PDF 預覽最大尺寸"
+
+#: lib/web/components/upload_banner_live.sface:44
+#, elixir-autogen, elixir-format
+msgid "PNG, JPG, GIF up to %{size} MB"
+msgstr "PNG、JPG、GIF，最大 %{size} MB"
+
+#: lib/media_edit.ex:273
+#, elixir-autogen, elixir-format
+msgid "Quality (1-100) used when re-encoding resized JPEG/WebP uploads"
+msgstr "調整已上傳的 JPEG 或 WebP 圖片大小後，重新編碼的品質（1–100）"
+
+#: lib/web/components/upload_emoji_live.sface:87
+#, elixir-autogen, elixir-format
+msgid "Remove Emoji"
+msgstr "移除表情符號"
+
+#: lib/media.ex:1269 lib/media.ex:1269 lib/media.ex:1302 lib/media.ex:1302
+#, elixir-autogen, elixir-format
+msgid "Saving a media requires a creator"
+msgstr "儲存媒體時必須指定建立者"
+
+#: lib/web/components/upload_emoji_live.sface:53
+#, elixir-autogen, elixir-format
+msgid "Select or drop a file (eg. SVG or PNG) to upload"
+msgstr "選擇或拖放檔案（例如 SVG 或 PNG）進行上傳"
+
+#: lib/definitions/banner_uploader.ex:41
+#, elixir-autogen, elixir-format
+msgid "Set a maximum height for automatically resizing banner images"
+msgstr "為自動調整大小的橫幅圖片設定最大高度"
+
+#: lib/definitions/banner_uploader.ex:33
+#, elixir-autogen, elixir-format
+msgid "Set a maximum width for automatically resizing banner images"
+msgstr "為自動調整大小的橫幅圖片設定最大寬度"
+
+#: lib/definitions/icon_uploader.ex:27
+#, elixir-autogen, elixir-format
+msgid "Set a maximum width/height for automatically resizing avatar or icon images"
+msgstr "為自動調整大小的頭像或圖示圖片設定最大寬度/高度"
+
+#: lib/media_edit.ex:208
+#, elixir-autogen, elixir-format
+msgid "Set a maximum width/height for preview images generated for PDFs"
+msgstr "為生成的 PDF 預覽圖片設定最大寬度/高度"
+
+#: lib/web/components/upload_icon_live.sface:78
+#, elixir-autogen, elixir-format
+msgid "Upload"
+msgstr "上傳"
+
+#: lib/web/components/upload_banner_live.sface:19
+#, elixir-autogen, elixir-format
+msgid "Upload a background image"
+msgstr "上傳背景圖片"
+
+#: lib/web/components/upload_emoji_live.sface:50
+#, elixir-autogen, elixir-format
+msgid "Upload an emoji image"
+msgstr "上傳表情圖片"
+
+#: lib/web/components/upload_icon_live.sface:47
+#, elixir-autogen, elixir-format
+msgid "Upload or drop"
+msgstr "上傳或拖放"
+
+#: lib/definitions/video_uploader.ex:73
+#, elixir-autogen, elixir-format
+msgid "Video thumbnail generation max height"
+msgstr "影片縮圖生成最大高度"
+
+#: lib/definitions/video_uploader.ex:65
+#, elixir-autogen, elixir-format
+msgid "Video thumbnail generation max width"
+msgstr "影片縮圖生成最大寬度"
+
+#: lib/definitions/video_uploader.ex:35 lib/definitions/video_uploader.ex:42
+#, elixir-autogen, elixir-format
+msgid "Video thumbnail generation scrubbing"
+msgstr "影片縮圖生成拖動"
+
+#: lib/web/components/upload_emoji_live.sface:95
+#, elixir-autogen, elixir-format
+msgid "You can either:"
+msgstr "你可以選擇："
+
+#: lib/web/components/upload_icon_live.sface:48
+#, elixir-autogen, elixir-format
+msgid "avatar"
+msgstr "頭像"
+
+#: lib/web/components/upload_emoji_live.sface:24
+#, elixir-autogen, elixir-format
+msgid "e.g: animation of a molotov cocktail being thrown"
+msgstr "例如：投擲汽油彈的動畫"
+
+#: lib/web/components/upload_banner_live.sface:20
+#, elixir-autogen, elixir-format
+msgid "or drag and drop"
+msgstr "或拖放"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "Delete this media"
+msgstr "刪除此媒體"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "media"
+msgstr "媒體"
+
+#: lib/media_edit.ex:381
+#, elixir-autogen, elixir-format
+msgid "Also remove the copyright and artist tags when resizing an uploaded image"
+msgstr "調整上傳圖片大小時一併移除版權與作者標記"
+
+#: lib/definitions/instance_icon_uploader.ex:29
+#, elixir-autogen, elixir-format
+msgid "Instance icon max size"
+msgstr "站台圖示大小上限"
+
+#: lib/definitions/instance_icon_uploader.ex:30
+#, elixir-autogen, elixir-format
+msgid "Set a maximum width/height for automatically resizing the instance icon"
+msgstr "設定站台圖示自動縮放的最大寬度和高度"
+
+#: lib/media_edit.ex:380
+#, elixir-autogen, elixir-format
+msgid "Strip author metadata"
+msgstr "移除作者中繼資料"
+
+#: lib/files.ex:114 lib/files.ex:114 lib/files.ex:114
+#, elixir-autogen, elixir-format
+msgid "This URL cannot be fetched."
+msgstr "無法擷取此網址。"
+
+#: lib/files.ex:232
+#, elixir-autogen, elixir-format
+msgid "This image has too many pixels."
+msgstr "此圖片的像素數量過多。"
+
+#: lib/web/components/upload_emoji_live.ex:132
+#, elixir-autogen, elixir-format
+msgid "You are not allowed to delete this emoji."
+msgstr "你無權刪除此表情符號。"
+
+msgid "Files with an unrecognised format or size are not allowed"
+msgstr "不允許上傳格式或大小不明的檔案"
+
+msgid "Files with the format of %{type} are not allowed"
+msgstr "不允許上傳 %{type} 格式的檔案"
+
+msgid "This file exceeds the maximum upload size of %{size}"
+msgstr "檔案超過上傳大小上限 %{size}"
+
+#: lib/media_edit.ex:748
+#, elixir-autogen, elixir-format
+msgid "%{file} is a %{format} image, which this instance could not convert. Please upload a JPEG or PNG instead, or ask the instance admins to install Vips or ImageMagick with %{format} support."
+msgstr "本站無法轉換 %{format} 格式的圖片 %{file}。請改傳 JPEG 或 PNG，或請站台管理員安裝支援 %{format} 的 Vips 或 ImageMagick。"
+
+#: lib/files.ex:460
+#, elixir-autogen, elixir-format
+msgid "A tool needed to process the file is not installed"
+msgstr "尚未安裝處理此檔案所需的工具"
+
+#: lib/runtime_config.ex:222
+#, elixir-autogen, elixir-format
+msgid "All known audio"
+msgstr "所有已知音訊"
+
+#: lib/runtime_config.ex:232
+#, elixir-autogen, elixir-format
+msgid "All known documents"
+msgstr "所有已知文件"
+
+#: lib/runtime_config.ex:202
+#, elixir-autogen, elixir-format
+msgid "All known images"
+msgstr "所有已知圖片"
+
+#: lib/runtime_config.ex:192
+#, elixir-autogen, elixir-format
+msgid "All known research publications"
+msgstr "所有已知研究文獻"
+
+#: lib/runtime_config.ex:212
+#, elixir-autogen, elixir-format
+msgid "All known videos"
+msgstr "所有已知影片"
+
+#: lib/runtime_config.ex:242
+#, elixir-autogen, elixir-format
+msgid "All media shared on the local instance"
+msgstr "本站分享的所有媒體"
+
+#: lib/runtime_config.ex:220
+#, elixir-autogen, elixir-format
+msgid "Audio"
+msgstr "音訊"
+
+#: lib/files.ex:471
+#, elixir-autogen, elixir-format
+msgid "Could not process %{name}. It may be damaged, or not the type of file it claims to be."
+msgstr "無法處理 %{name}。檔案可能已損毀或與標示的類型不符。"
+
+#: extensions/bonfire_files/lib/media.ex:1
+#, elixir-autogen, elixir-format
+msgid "Delete this media"
+msgstr "刪除此媒體"
+
+#: lib/runtime_config.ex:230
+#, elixir-autogen, elixir-format
+msgid "Documents"
+msgstr "文件"
+
+#: lib/runtime_config.ex:200
+#, elixir-autogen, elixir-format
+msgid "Images"
+msgstr "圖片"
+
+#: lib/runtime_config.ex:240
+#, elixir-autogen, elixir-format
+msgid "Local Media"
+msgstr "本地媒體"
+
+#: lib/runtime_config.ex:281
+#, elixir-autogen, elixir-format
+msgid "Media you shared"
+msgstr "你分享的媒體"
+
+#: lib/runtime_config.ex:254
+#, elixir-autogen, elixir-format
+msgid "Most boosted posts with links"
+msgstr "轉發次數最多的連結貼文"
+
+#: lib/runtime_config.ex:279
+#, elixir-autogen, elixir-format
+msgid "My media"
+msgstr "我的媒體"
+
+#: lib/media_edit.ex:891
+#, elixir-autogen, elixir-format
+msgid "No image processing tool available. Please ask the instance admins to install Vips and/or ImageMagick tools."
+msgstr "沒有可用的圖片處理工具。請站台管理員安裝 Vips 或 ImageMagick。"
+
+#: lib/runtime_config.ex:272
+#, elixir-autogen, elixir-format
+msgid "No trending links yet"
+msgstr "目前沒有熱門連結"
+
+#: lib/runtime_config.ex:190
+#, elixir-autogen, elixir-format
+msgid "Research"
+msgstr "研究"
+
+#: lib/runtime_config.ex:273
+#, elixir-autogen, elixir-format
+msgid "Share interesting links to see them here"
+msgstr "分享有趣的連結後就會在這裡顯示"
+
+#: lib/media_edit.ex:521
+#, elixir-autogen, elixir-format
+msgid "This SVG file could not be made safe (it may be malformed or too big). Please upload a different file, or a PNG or JPEG version of it."
+msgstr "無法安全處理此 SVG，可能是格式有誤或檔案太大。請改傳其他檔案，或轉為 PNG 或 JPEG。"
+
+#: lib/media_edit.ex:674
+#, elixir-autogen, elixir-format
+msgid "This animated PNG is bigger than %{width}x%{height} pixels, and can't be made smaller without losing its animation. Please upload a smaller animated image (at most %{width}x%{height} pixels), or a still one."
+msgstr "這張動態 PNG 超過 %{width}×%{height} 像素，縮小後將無法保留動畫。請上傳不超過 %{width}×%{height} 像素的動圖或靜態圖片。"
+
+#: lib/files.ex:375
+#, elixir-autogen, elixir-format
+msgid "This file contains location data (the place where it was made). Please clean the file of its location data and upload it again, or remove it."
+msgstr "檔案含有製作地點資訊。請清除位置資訊後重新上傳，或移除此檔案。"
+
+#: lib/media_edit.ex:537
+#, elixir-autogen, elixir-format
+msgid "This instance can't make SVG files safe, so it doesn't accept them. Please upload a PNG or JPEG instead, or ask the instance admins."
+msgstr "本站無法安全處理 SVG，因此不接受此格式。請改傳 PNG 或 JPEG，或洽站台管理員。"
+
+#: lib/runtime_config.ex:252 lib/runtime_config.ex:271
+#, elixir-autogen, elixir-format
+msgid "Trending links"
+msgstr "熱門連結"
+
+#: lib/runtime_config.ex:210
+#, elixir-autogen, elixir-format
+msgid "Videos"
+msgstr "影片"
+
+#: extensions/bonfire_files/lib/media.ex:1
+#, elixir-autogen, elixir-format
+msgid "media"
+msgstr "媒體"
+
+msgid "A post image or emoji reuses the largest stored size as its own file when that has fewer than this many times its pixels, so the image is stored once. At 1 only an identical size is reused."
+msgstr "若已儲存的最大圖片像素數低於貼文圖片或表情符號像素數的指定倍數，便共用該檔案，只儲存一次。設為 1 時僅重用相同尺寸。"
+
+msgid "An emoji bigger than this is shrunk to fit it."
+msgstr "超過此尺寸的表情符號會縮小。"
+
+msgid "An image bigger than this is automatically resized to fit."
+msgstr "超過此尺寸的圖片會自動縮小。"
+
+msgid "An image file up to this size keeps its original quality: it is served as uploaded, without being resized or re-saved, if its width and height are close to the size it is shown at. A bigger image is resized, so it loads faster but can look a little softer. For example, at 0.5 MB a phone photo (often 2 to 5 MB) is resized, and an image already compressed for the web is kept as it is."
+msgstr "未超過此大小且長寬接近顯示尺寸的圖片會以原檔傳送，保留原始畫質。較大圖片會縮小以加快載入，可能略為模糊。例如設為 0.5 MB 時，手機照片（通常為 2 至 5 MB）會縮小，已壓縮的網頁圖片則可保留原檔。"
+
+msgid "An image that declares more pixels than this is refused before it is decoded."
+msgstr "標示像素數超過此值的圖片會在解碼前遭拒。"
+
+msgid "An image whose long side is more than this many times its short side is cropped. For example, with a ratio of 6 here, a 1000 x 6000 image would be kept whole, but a longer one of 1000 x 8000 would be cut to 1000 x 6000."
+msgstr "圖片長邊超過短邊的指定倍數時會裁切。例如設為 6 時，1000 × 6000 的圖片會完整保留，1000 × 8000 則會裁成 1000 × 6000。"
+
+msgid "Custom emoji"
+msgstr "自定義表情"
+
+msgid "Custom, set per kind of media"
+msgstr "依媒體類型自訂"
+
+msgid "Details in photos"
+msgstr "照片詳細資訊"
+
+msgid "Files & media"
+msgstr "檔案與媒體"
+
+msgid "For photos served as they are (see \"Largest image file served as it is\"). Bigger photos are resized, which removes their details."
+msgstr "適用於原檔傳送的照片（見「原檔傳送的圖片大小上限」）。較大照片會縮小並移除詳細資訊。"
+
+msgid "How big a file members can upload."
+msgstr "成員可上傳的檔案大小。"
+
+msgid "How long and thin an image can be"
+msgstr "圖片長寬比上限"
+
+msgid "Image sizes"
+msgstr "圖片尺寸"
+
+msgid "Image upload limit, as a multiple of the largest image file served"
+msgstr "圖片上傳上限相對於原檔上限的倍數"
+
+msgid "Keep a copy of all media here"
+msgstr "在本站保留所有媒體的副本"
+
+msgid "Keep details like the camera and the date, which anyone who downloads a photo can read. A photo that shows where it was taken is re-saved without any details."
+msgstr "保留相機和日期等資訊，下載者皆可讀取。含拍攝地點的照片會移除所有資訊後重新儲存。"
+
+msgid "Keep private media here, load public media from where it was posted, never through a media service"
+msgstr "私密媒體存放於本站，公開媒體直接從原始位置載入，不透過媒體服務"
+
+msgid "Keep private media here, load public media through a media service that supports it, or else from where it was posted"
+msgstr "私密媒體存放於本站，公開媒體透過支援的媒體服務載入，若無則從原始位置載入"
+
+msgid "Keep them, so the credit stays with an image when someone downloads it"
+msgstr "保留資訊，讓下載者也能看到署名"
+
+msgid "Kept only where this server's image tools can keep them."
+msgstr "僅在本站圖片工具支援時保留。"
+
+msgid "Label or description of the emoji"
+msgstr "表情符號的標籤或說明"
+
+msgid "Largest image file served as it is"
+msgstr "原檔傳送的圖片大小上限"
+
+msgid "Load all media from where it was posted"
+msgstr "從原始位置載入所有媒體"
+
+msgid "Maximum file size of uploads like documents"
+msgstr "文件等檔案的上傳大小上限"
+
+msgid "Maximum file size of video uploads"
+msgstr "影片上傳大小上限"
+
+msgid "Maximum height of banner images"
+msgstr "橫幅圖片高度上限"
+
+msgid "Maximum height of images in posts"
+msgstr "貼文圖片高度上限"
+
+msgid "Maximum height of video thumbnails"
+msgstr "影片縮圖高度上限"
+
+msgid "Maximum size of uploaded images"
+msgstr "上傳圖片的像素上限"
+
+msgid "Maximum width and height of avatar or icon images"
+msgstr "頭像或圖示的寬高上限"
+
+msgid "Maximum width and height of custom emoji"
+msgstr "自訂表情符號寬高上限"
+
+msgid "Maximum width and height of the instance icon"
+msgstr "本站圖示寬高上限"
+
+msgid "Maximum width of banner images"
+msgstr "橫幅圖片寬度上限"
+
+msgid "Maximum width of images in posts"
+msgstr "貼文圖片寬度上限"
+
+msgid "Maximum width of video thumbnails"
+msgstr "影片縮圖寬度上限"
+
+msgid "Photographer's name and copyright in images"
+msgstr "圖片中的攝影者姓名與著作權資訊"
+
+msgid "Remote media"
+msgstr "遠端媒體"
+
+msgid "Remote media, per kind"
+msgstr "各類遠端媒體"
+
+msgid "Remove all details, like the camera, the date and the place. To do this, a photo is sometimes re-saved at a slightly lower quality."
+msgstr "移除相機、日期和地點等所有資訊。部分照片會以稍低畫質重新儲存。"
+
+msgid "Remove them, with all other details"
+msgstr "與其他詳細資訊一併移除"
+
+msgid "Replace"
+msgstr "取代"
+
+msgid "Reuse factor of post images"
+msgstr "貼文圖片重用倍數"
+
+msgid "Set a maximum height for automatically resizing banner images."
+msgstr "設定自動縮放橫幅圖片時的高度上限。"
+
+msgid "Set a maximum width for automatically resizing banner images."
+msgstr "設定自動縮放橫幅圖片時的寬度上限。"
+
+msgid "Set a maximum width/height for automatically resizing avatar or icon images."
+msgstr "設定自動縮放頭像或圖示時的寬高上限。"
+
+msgid "Set a maximum width/height for automatically resizing the instance icon."
+msgstr "設定自動縮放本站圖示時的寬高上限。"
+
+msgid "Shortcode"
+msgstr "簡碼"
+
+msgid "The height that the thumbnail generated for a video is resized to fit."
+msgstr "產生影片縮圖時的高度上限。"
+
+msgid "The image upload limit is \"Largest image file served as it is\" times this number. For example, with that set to 0.5 MB and this one to 20, people can upload images up to 10 MB, and the server resizes anything over 0.5 MB. A higher number lets people post higher quality photos straight from their phone or camera, but each one takes the server more work to resize."
+msgstr "「原檔傳送的圖片大小上限」乘以此倍數即為上傳上限。例如前者為 0.5 MB、倍數為 20 時，可上傳 10 MB 以內的圖片，超過 0.5 MB 的圖片會縮小。倍數越高，越方便直接上傳手機或相機的高畫質照片，但伺服器處理負擔也越大。"
+
+msgid "The limit for each video a member uploads."
+msgstr "成員上傳每部影片的大小限制。"
+
+msgid "The limit for the files attached to a post that are not images or videos."
+msgstr "貼文附件中圖片和影片以外的檔案大小上限。"
+
+msgid "The sizes that uploaded images are resized to."
+msgstr "上傳圖片調整後的尺寸。"
+
+msgid "The width that the thumbnail generated for a video is resized to fit."
+msgstr "產生影片縮圖時的寬度上限。"
+
+msgid "Upload limits"
+msgstr "上傳限制"
+
+msgid "Where the media of other servers is kept: loaded from where it was posted, or stored on this instance."
+msgstr "其他伺服器的媒體可從原始位置載入，或儲存在本站。"
+
+msgid "e.g: :light_my_fire:"
+msgstr "例如 :light_my_fire:"
+
+msgid "megapixels"
+msgstr "百萬像素"
+
+msgid "pixels"
+msgstr "像素"
+
+msgid "Limits on the files members upload."
+msgstr "成員上傳檔案的限制。"
+
+msgid "Not Found"
+msgstr "找不到內容"
+
+msgid "This media is being prepared."
+msgstr "正在準備此媒體。"
+
+msgid "Try again in a moment."
+msgstr "請稍後再試。"
+
+msgid "Where each kind of media from other servers is kept, for direct messages, non-public posts and public posts."
+msgstr "私訊、非公開貼文與公開貼文中各類遠端媒體的存放位置。"
+
+msgid "text"
+msgstr "文字"

@@ -1,0 +1,33 @@
+#
+msgid ""
+msgstr ""
+"Language: zh_TW\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "A time-limited web IEx console for admins"
+msgstr "供管理員限時使用的網頁版 IEx 主控台"
+
+msgid "Console"
+msgstr "主控台"
+
+msgid "Each command in the session is recorded in the server logs, attributed to you."
+msgstr "此工作階段中的每個指令都會記錄在伺服器日誌中，並註明由你執行。"
+
+msgid "Ends all sessions instance-wide until restart. Closing this tab just ends your own."
+msgstr "結束全站所有主控台工作階段，直到重新啟動。關閉分頁只會結束你自己的工作階段。"
+
+msgid "Open console"
+msgstr "開啟主控台"
+
+msgid "Revoke console access"
+msgstr "撤銷主控台存取權"
+
+msgid "This ends every console session on this instance, and no new one can be opened until the app restarts. Continue?"
+msgstr "這會結束本站所有主控台工作階段，應用程式重新啟動前無法開啟新的工作階段。確定要繼續嗎？"
+
+msgid "Token"
+msgstr "權杖"
+
+msgid "Unable to open a console"
+msgstr "無法開啟主控台"

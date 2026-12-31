@@ -1,0 +1,1059 @@
+#
+msgid ""
+msgstr ""
+"Language: zh_TW\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: lib/web/components/preview/event_rsvp_live.ex:45
+#, elixir-autogen, elixir-format
+msgid "%{count} going"
+msgstr "%{count} 人參加"
+
+#: lib/web/components/preview/event_rsvp_live.ex:46
+#, elixir-autogen, elixir-format
+msgid "%{count} interested"
+msgstr "%{count} 人有興趣"
+
+#: lib/web/live_handler.ex:177
+#, elixir-autogen, elixir-format
+msgid "%{count} person invited"
+msgid_plural "%{count} people invited"
+msgstr[0] "已邀請 %{count} 人"
+
+#: lib/web/components/settings/nearby_default_setting_live.ex:20 lib/web/components/settings/nearby_default_setting_live.ex:20
+#, elixir-autogen, elixir-format
+msgid "%{radius} km or mi"
+msgstr "%{radius} 公里或英里"
+
+#: lib/web/components/create_event_live.sface:74 lib/web/components/create_event_live.sface:93 lib/web/components/invite/invite_field_live.sface:3
+#, elixir-autogen, elixir-format
+msgid "(optional)"
+msgstr "（選填）"
+
+#: lib/web/components/preview/event_live.sface:154
+#, elixir-autogen, elixir-format
+msgid "About"
+msgstr "關於"
+
+#: lib/web/components/preview/event_rsvp_live.sface:94
+#, elixir-autogen, elixir-format
+msgid "Accept"
+msgstr "接受"
+
+#: lib/web/components/invite/invite_field_live.sface:41
+#, elixir-autogen, elixir-format
+msgid "Add people"
+msgstr "新增參與者"
+
+#: lib/web/views/events/events_live.sface:155
+#, elixir-autogen, elixir-format
+msgid "All"
+msgstr "全部"
+
+#: lib/web/components/preview/event_live.sface:60 lib/web/components/preview/event_row_live.sface:26 lib/web/components/preview/parts/event_cover_live.sface:66 lib/web/components/preview/parts/event_when_where_live.sface:9
+#, elixir-autogen, elixir-format
+msgid "All day"
+msgstr "全天"
+
+#: lib/web/components/create_event_live.sface:102
+#, elixir-autogen, elixir-format
+msgid "An address or the name of a place"
+msgstr "地址或地點名稱"
+
+#: lib/runtime_config.ex:52
+#, elixir-autogen, elixir-format
+msgid "Anyone can see the event and attend."
+msgstr "任何人都能查看並參加活動。"
+
+#: lib/runtime_config.ex:59
+#, elixir-autogen, elixir-format
+msgid "Anyone can see the event, and you approve who attends."
+msgstr "任何人都能查看活動，參加者需由你核准。"
+
+#: lib/contexts/event_presets.ex:169 lib/web/components/settings/default_who_can_invite_live.ex:13 lib/web/components/settings/default_who_can_invite_live.ex:13
+#, elixir-autogen, elixir-format
+msgid "Anyone invited"
+msgstr "所有受邀者"
+
+#: lib/web/components/settings/nearby_default_setting_live.ex:18 lib/web/components/settings/nearby_default_setting_live.ex:18
+#, elixir-autogen, elixir-format
+msgid "Anywhere"
+msgstr "不限地點"
+
+#: lib/runtime_config.ex:95
+#, elixir-autogen, elixir-format
+msgid "Arts"
+msgstr "藝術"
+
+#: lib/runtime_config.ex:58 lib/web/components/preview/event_rsvp_live.ex:42 lib/web/components/settings/default_event_preset_live.ex:13 lib/web/components/settings/default_event_preset_live.ex:13
+#, elixir-autogen, elixir-format
+msgid "Ask to attend"
+msgstr "申請參加"
+
+#: lib/web/components/preview/event_rsvp_live.sface:81
+#, elixir-autogen, elixir-format
+msgid "Asked to attend"
+msgstr "已申請參加"
+
+#: lib/runtime_config.ex:169
+#, elixir-autogen, elixir-format
+msgid "Auto, Boat & Air"
+msgstr "汽車、船舶與航空"
+
+#: lib/runtime_config.ex:161
+#, elixir-autogen, elixir-format
+msgid "Book Clubs"
+msgstr "讀書會"
+
+#: lib/web/components/preview/event_rsvp_live.sface:54
+#, elixir-autogen, elixir-format
+msgid "Boost"
+msgstr "轉發"
+
+#: lib/runtime_config.ex:118
+#, elixir-autogen, elixir-format
+msgid "Business"
+msgstr "商業"
+
+#: lib/web/components/preview/event_live.sface:37 lib/web/components/preview/event_row_live.sface:73 lib/web/components/preview/parts/event_when_where_live.sface:21
+#, elixir-autogen, elixir-format
+msgid "By %{name}"
+msgstr "由 %{name} 主辦"
+
+#: lib/runtime_config.ex:119
+#, elixir-autogen, elixir-format
+msgid "Causes"
+msgstr "公益倡議"
+
+#: lib/contexts/event_presets.ex:104
+#, elixir-autogen, elixir-format
+msgid "Choose who can see the event and who can attend it."
+msgstr "選擇誰能查看及參加活動。"
+
+#: lib/runtime_config.ex:121
+#, elixir-autogen, elixir-format
+msgid "Climate & Environment"
+msgstr "氣候與環境"
+
+#: lib/runtime_config.ex:162
+#, elixir-autogen, elixir-format
+msgid "Comedy"
+msgstr "喜劇"
+
+#: lib/runtime_config.ex:99
+#, elixir-autogen, elixir-format
+msgid "Community"
+msgstr "社群"
+
+#: lib/web/live_handler.ex:152
+#, elixir-autogen, elixir-format
+msgid "Could not create your event"
+msgstr "無法建立活動"
+
+#: lib/contexts/rsvps.ex:355
+#, elixir-autogen, elixir-format
+msgid "Could not find the event"
+msgstr "找不到活動"
+
+#: lib/web/live_handler.ex:184
+#, elixir-autogen, elixir-format
+msgid "Could not invite %{people}"
+msgstr "無法邀請 %{people}"
+
+#: lib/web/live_handler.ex:84
+#, elixir-autogen, elixir-format
+msgid "Could not invite them"
+msgstr "無法邀請對方"
+
+#: lib/web/live_handler.ex:37
+#, elixir-autogen, elixir-format
+msgid "Could not save your answer"
+msgstr "無法儲存你的回覆"
+
+#: lib/web/live_handler.ex:63
+#, elixir-autogen, elixir-format
+msgid "Could not save your decision"
+msgstr "無法儲存你的決定"
+
+#: lib/runtime_config.ex:147
+#, elixir-autogen, elixir-format
+msgid "Crafts"
+msgstr "手工藝"
+
+#: lib/web/live_handler.ex:102
+#, elixir-autogen, elixir-format
+msgid "Creating events is not enabled on this instance"
+msgstr "本站未啟用建立活動功能"
+
+#: lib/runtime_config.ex:148
+#, elixir-autogen, elixir-format
+msgid "Creative Jam"
+msgstr "創作聚會"
+
+#: lib/contexts/event_presets.ex:103
+#, elixir-autogen, elixir-format
+msgid "Custom"
+msgstr "自訂"
+
+#: lib/runtime_config.ex:150
+#, elixir-autogen, elixir-format
+msgid "DIY & Maker Spaces"
+msgstr "手作與創客空間"
+
+#: lib/web/views/events/events_live.ex:391 lib/web/views/events/events_live.ex:400
+#, elixir-autogen, elixir-format
+msgid "Date unknown"
+msgstr "日期不明"
+
+#: lib/web/components/preview/event_rsvp_live.sface:103
+#, elixir-autogen, elixir-format
+msgid "Decline"
+msgstr "拒絕"
+
+#: lib/web/components/settings/default_event_preset_live.ex:8 lib/web/components/settings/default_event_preset_live.ex:25 lib/web/components/settings/default_event_preset_live.ex:25
+#, elixir-autogen, elixir-format
+msgid "Default event preset"
+msgstr "活動預設值"
+
+#: lib/web/components/settings/default_who_can_invite_live.ex:18 lib/web/components/settings/default_who_can_invite_live.ex:18
+#, elixir-autogen, elixir-format
+msgid "Default setting for who can invite more people to the private events you organise."
+msgstr "設定你舉辦私人活動時，預設誰能邀請其他人。"
+
+#: extensions/bonfire_gatherings/lib/contexts/events.ex:1
+#, elixir-autogen, elixir-format
+msgid "Delete this event"
+msgstr "刪除此活動"
+
+#: lib/web/components/create_event_live.sface:35
+#, elixir-autogen, elixir-format
+msgid "Description"
+msgstr "說明"
+
+#: lib/web/views/events/events_live.sface:12
+#, elixir-autogen, elixir-format
+msgid "Discover"
+msgstr "探索"
+
+#: lib/web/components/create_event_live.sface:74
+#, elixir-autogen, elixir-format
+msgid "Ends"
+msgstr "結束時間"
+
+#: lib/web/components/create_event_live.ex:33 lib/web/components/preview/event_live.sface:5 lib/web/components/preview/parts/event_cover_live.sface:34
+#, elixir-autogen, elixir-format
+msgid "Event"
+msgstr "事件"
+
+#: lib/contexts/events.ex:202
+#, elixir-autogen, elixir-format
+msgid "Event category filters"
+msgstr "活動類別篩選器"
+
+#: lib/runtime_config.ex:6
+#, elixir-autogen, elixir-format
+msgid "Event publishing"
+msgstr "發布活動"
+
+#: lib/apactivity_events/event_categories.ex:183 lib/web/views/events/events_live.ex:28 lib/web/views/events/events_live.ex:48
+#, elixir-autogen, elixir-format
+msgid "Events"
+msgstr "活動"
+
+#: lib/web/views/events/events_live.sface:286
+#, elixir-autogen, elixir-format
+msgid "Events from people you follow and federated platforms like Mobilizon will appear here."
+msgstr "你追蹤的使用者和 Mobilizon 等聯邦平台的活動會顯示在這裡。"
+
+#: lib/web/components/settings/nearby_default_setting_live.ex:15
+#, elixir-autogen, elixir-format
+msgid "Events near me"
+msgstr "附近的活動"
+
+#: lib/contexts/event_presets.ex:171
+#, elixir-autogen, elixir-format
+msgid "Everyone invited can invite others, who can invite others in turn: you do not control who gets invited."
+msgstr "所有受邀者都能繼續邀請其他人，你將無法控制受邀名單。"
+
+#: lib/runtime_config.ex:132
+#, elixir-autogen, elixir-format
+msgid "Family & Education"
+msgstr "家庭與教育"
+
+#: lib/runtime_config.ex:159
+#, elixir-autogen, elixir-format
+msgid "Fashion & Beauty"
+msgstr "時尚與美容"
+
+#: lib/runtime_config.ex:98
+#, elixir-autogen, elixir-format
+msgid "Festivals"
+msgstr "節慶"
+
+#: lib/runtime_config.ex:109
+#, elixir-autogen, elixir-format
+msgid "Film & Media"
+msgstr "電影與媒體"
+
+#: lib/web/views/events/events_live.sface:145
+#, elixir-autogen, elixir-format
+msgid "Filter events by category"
+msgstr "依類別篩選活動"
+
+#: lib/web/views/events/events_live.sface:243
+#, elixir-autogen, elixir-format
+msgid "Filter events by label"
+msgstr "依標籤篩選活動"
+
+#: lib/web/components/events/events_layout_switch_live.sface:12
+#, elixir-autogen, elixir-format
+msgid "Filters"
+msgstr "篩選條件"
+
+#: lib/runtime_config.ex:96
+#, elixir-autogen, elixir-format
+msgid "Food & Drink"
+msgstr "美食與飲品"
+
+#: lib/runtime_config.ex:116
+#, elixir-autogen, elixir-format
+msgid "Games"
+msgstr "遊戲"
+
+#: lib/web/live_handler.ex:330
+#, elixir-autogen, elixir-format
+msgid "Give the event a name"
+msgstr "為活動命名"
+
+#: lib/web/components/preview/event_rsvp_live.ex:34
+#, elixir-autogen, elixir-format
+msgid "Going"
+msgstr "參加"
+
+#: lib/web/components/preview/event_rsvp_live.sface:43
+#, elixir-autogen, elixir-format
+msgid "Hide"
+msgstr "隱藏"
+
+#: lib/web/components/settings/nearby_default_setting_live.ex:25 lib/web/components/settings/nearby_default_setting_live.ex:25
+#, elixir-autogen, elixir-format
+msgid "How far from your saved location to include in events listings. In kilometres, or miles if your measurement units are imperial."
+msgstr "列出距離你儲存的地點多遠以內的活動。預設以公里計算，若使用英制則以英里計算。"
+
+#: lib/contexts/events.ex:204
+#, elixir-autogen, elixir-format
+msgid "How long the categories offered as filters on the events page are kept before being counted again."
+msgstr "活動頁面的篩選類別在重新統計前保留多久。"
+
+#: lib/contexts/events.ex:192
+#, elixir-autogen, elixir-format
+msgid "How long the categories offered as filters on the past events page are kept before being counted again."
+msgstr "過往活動頁面的篩選類別在重新統計前保留多久。"
+
+#: lib/runtime_config.ex:143
+#, elixir-autogen, elixir-format
+msgid "Inclusive Spaces"
+msgstr "多元共融空間"
+
+#: lib/web/components/preview/event_rsvp_live.ex:35
+#, elixir-autogen, elixir-format
+msgid "Interested"
+msgstr "有興趣"
+
+#: lib/web/components/invite/invite_action_live.sface:10 lib/web/components/invite/invite_action_live.sface:22
+#, elixir-autogen, elixir-format
+msgid "Invite"
+msgstr "邀請"
+
+#: lib/web/components/invite/invite_action_live.sface:9 lib/web/components/invite/invite_field_live.sface:3 lib/web/components/invite/invite_field_live.sface:26 lib/web/components/invite/invite_field_live.sface:27 lib/web/components/invite/invite_picker_live.sface:5
+#, elixir-autogen, elixir-format
+msgid "Invite people"
+msgstr "邀請參加"
+
+#: lib/web/components/preview/event_live.sface:135
+#, elixir-autogen, elixir-format
+msgid "Join on their site"
+msgstr "前往對方站台參加"
+
+#: lib/runtime_config.ex:141
+#, elixir-autogen, elixir-format
+msgid "LGBTQ"
+msgstr "LGBTQ"
+
+#: lib/runtime_config.ex:137
+#, elixir-autogen, elixir-format
+msgid "Language & Culture"
+msgstr "語言與文化"
+
+#: lib/web/components/events/events_layout_switch_live.sface:17
+#, elixir-autogen, elixir-format
+msgid "Layout"
+msgstr "版面配置"
+
+#: lib/runtime_config.ex:107
+#, elixir-autogen, elixir-format
+msgid "Learning"
+msgstr "學習"
+
+#: lib/web/components/events/events_layout_switch_live.sface:20 lib/web/components/events/events_layout_switch_live.sface:32
+#, elixir-autogen, elixir-format
+msgid "List"
+msgstr "清單"
+
+#: lib/web/views/events/events_live.sface:355
+#, elixir-autogen, elixir-format
+msgid "Load more"
+msgstr "載入更多"
+
+#: lib/runtime_config.ex:65 lib/web/components/settings/default_event_preset_live.ex:14 lib/web/components/settings/default_event_preset_live.ex:14
+#, elixir-autogen, elixir-format
+msgid "Local community"
+msgstr "本站社群"
+
+#: lib/web/components/events/events_layout_switch_live.sface:55 lib/web/components/events/events_layout_switch_live.sface:67
+#, elixir-autogen, elixir-format
+msgid "Map"
+msgstr "地圖"
+
+#: lib/runtime_config.ex:126
+#, elixir-autogen, elixir-format
+msgid "Meditation & Wellbeing"
+msgstr "冥想與身心健康"
+
+#: lib/runtime_config.ex:100
+#, elixir-autogen, elixir-format
+msgid "Meeting"
+msgstr "會議"
+
+#: lib/runtime_config.ex:102
+#, elixir-autogen, elixir-format
+msgid "Movements & Politics"
+msgstr "社會運動與政治"
+
+#: lib/runtime_config.ex:94
+#, elixir-autogen, elixir-format
+msgid "Music"
+msgstr "音樂"
+
+#: lib/web/views/events/events_live.sface:19
+#, elixir-autogen, elixir-format
+msgid "My events"
+msgstr "我的活動"
+
+#: lib/runtime_config.ex:117
+#, elixir-autogen, elixir-format
+msgid "Networking"
+msgstr "交流聯誼"
+
+#: lib/web/components/new_event_button_live.sface:5
+#, elixir-autogen, elixir-format
+msgid "New event"
+msgstr "新增活動"
+
+#: lib/web/views/events/events_live.sface:284
+#, elixir-autogen, elixir-format
+msgid "No past events"
+msgstr "沒有過去的活動"
+
+#: lib/web/views/events/events_live.sface:284
+#, elixir-autogen, elixir-format
+msgid "No upcoming events"
+msgstr "目前沒有即將舉行的活動"
+
+#: lib/web/components/preview/event_rsvp_live.ex:36
+#, elixir-autogen, elixir-format
+msgid "Not going"
+msgstr "不參加"
+
+#: lib/web/components/preview/event_row_live.sface:20
+#, elixir-autogen, elixir-format
+msgid "Now"
+msgstr "現在"
+
+#: lib/web/components/preview/event_live.sface:115 lib/web/components/preview/event_row_live.sface:70 lib/web/components/preview/parts/event_when_where_live.sface:54
+#, elixir-autogen, elixir-format
+msgid "Online"
+msgstr "線上"
+
+#: lib/contexts/event_presets.ex:156 lib/web/components/settings/default_who_can_invite_live.ex:11 lib/web/components/settings/default_who_can_invite_live.ex:11
+#, elixir-autogen, elixir-format
+msgid "Only organisers"
+msgstr "僅限主辦人"
+
+#: lib/runtime_config.ex:66
+#, elixir-autogen, elixir-format
+msgid "Only people on this instance can see the event and attend."
+msgstr "只有本站使用者能查看並參加活動。"
+
+#: lib/runtime_config.ex:73
+#, elixir-autogen, elixir-format
+msgid "Only the people you invite or mention can see the event and attend."
+msgstr "只有你邀請或提及的人能查看並參加活動。"
+
+#: lib/contexts/event_presets.ex:157
+#, elixir-autogen, elixir-format
+msgid "Only you and the other organisers can invite people."
+msgstr "只有你和其他主辦人能邀請別人。"
+
+#: lib/runtime_config.ex:51 lib/web/components/settings/default_event_preset_live.ex:12 lib/web/components/settings/default_event_preset_live.ex:12
+#, elixir-autogen, elixir-format
+msgid "Open"
+msgstr "開啟"
+
+#: lib/web/views/events/events_live.ex:17 lib/web/views/events/events_live.ex:17
+#, elixir-autogen, elixir-format
+msgid "Organisation of events"
+msgstr "籌辦活動"
+
+#: lib/contexts/event_presets.ex:162 lib/web/components/settings/default_who_can_invite_live.ex:12 lib/web/components/settings/default_who_can_invite_live.ex:12
+#, elixir-autogen, elixir-format
+msgid "Organisers and the people they invite"
+msgstr "主辦人及其邀請的對象"
+
+#: lib/runtime_config.ex:130
+#, elixir-autogen, elixir-format
+msgid "Outdoors & Adventure"
+msgstr "戶外與冒險"
+
+#: lib/contexts/events.ex:1076
+#, elixir-autogen, elixir-format
+msgid "Parent of event category topics"
+msgstr "活動類別的上層主題"
+
+#: lib/runtime_config.ex:97
+#, elixir-autogen, elixir-format
+msgid "Party"
+msgstr "派對"
+
+#: lib/web/views/events/events_live.sface:109 lib/web/views/events/events_live.sface:128
+#, elixir-autogen, elixir-format
+msgid "Past"
+msgstr "過去"
+
+#: lib/contexts/events.ex:190
+#, elixir-autogen, elixir-format
+msgid "Past event category filters"
+msgstr "過往活動類別篩選器"
+
+#: lib/contexts/event_presets.ex:164
+#, elixir-autogen, elixir-format
+msgid "People you invite can invite others too, but those they invite cannot."
+msgstr "你邀請的人也能邀請別人，但經他們邀請的人無法再邀請其他人。"
+
+#: lib/runtime_config.ex:111
+#, elixir-autogen, elixir-format
+msgid "Performing & Visual Arts"
+msgstr "表演與視覺藝術"
+
+#: lib/runtime_config.ex:163
+#, elixir-autogen, elixir-format
+msgid "Pets"
+msgstr "寵物"
+
+#: lib/runtime_config.ex:160
+#, elixir-autogen, elixir-format
+msgid "Photography"
+msgstr "攝影"
+
+#: lib/web/live_handler.ex:333
+#, elixir-autogen, elixir-format
+msgid "Pick when the event starts"
+msgstr "選擇活動開始時間"
+
+#: lib/web/live_handler.ex:80
+#, elixir-autogen, elixir-format
+msgid "Pick who to invite"
+msgstr "選擇邀請對象"
+
+#: lib/web/components/create_event_live.sface:93
+#, elixir-autogen, elixir-format
+msgid "Place"
+msgstr "地點"
+
+#: lib/web/components/create_event_live.sface:30
+#, elixir-autogen, elixir-format
+msgid "Post event"
+msgstr "發布活動"
+
+#: lib/web/live_handler.ex:143
+#, elixir-autogen, elixir-format
+msgid "Posted!"
+msgstr "已發佈！"
+
+#: lib/runtime_config.ex:72 lib/web/components/settings/default_event_preset_live.ex:15 lib/web/components/settings/default_event_preset_live.ex:15
+#, elixir-autogen, elixir-format
+msgid "Private"
+msgstr "私人"
+
+#: lib/web/components/preview/event_rsvp_live.ex:41
+#, elixir-autogen, elixir-format
+msgid "Requested"
+msgstr "已提出請求"
+
+#: lib/web/components/settings/default_event_preset_live.ex:11 lib/web/components/settings/default_event_preset_live.ex:11
+#, elixir-autogen, elixir-format
+msgid "Same as my default boundary"
+msgstr "使用我的預設可見範圍"
+
+#: lib/runtime_config.ex:108
+#, elixir-autogen, elixir-format
+msgid "Science & Tech"
+msgstr "科學與科技"
+
+#: lib/web/views/events/events_live.sface:69 lib/web/views/events/events_live.sface:76
+#, elixir-autogen, elixir-format
+msgid "Search events"
+msgstr "搜尋活動"
+
+#: lib/web/components/invite/invite_picker_live.sface:8
+#, elixir-autogen, elixir-format
+msgid "Search for people to invite"
+msgstr "搜尋要邀請的人"
+
+#: lib/web/components/invite/invite_picker_live.sface:7
+#, elixir-autogen, elixir-format
+msgid "Search people or your circles..."
+msgstr "搜尋使用者或你的圈子…"
+
+#: lib/web/components/invite/invite_picker_live.sface:6
+#, elixir-autogen, elixir-format
+msgid "Send invitations"
+msgstr "傳送邀請"
+
+#: lib/web/live_handler.ex:143
+#, elixir-autogen, elixir-format
+msgid "Show"
+msgstr "顯示"
+
+#: lib/contexts/rsvps.ex:126
+#, elixir-autogen, elixir-format
+msgid "Sorry, %{name} cannot see this event"
+msgstr "%{name} 無法查看此活動"
+
+#: lib/contexts/rsvps.ex:82
+#, elixir-autogen, elixir-format
+msgid "Sorry, only the organiser can answer for someone"
+msgstr "只有主辦人能代他人回覆"
+
+#: lib/contexts/rsvps.ex:301 lib/contexts/rsvps.ex:326
+#, elixir-autogen, elixir-format
+msgid "Sorry, only the organiser can decide"
+msgstr "只有主辦人能決定"
+
+#: lib/contexts/rsvps.ex:558 lib/contexts/rsvps.ex:563
+#, elixir-autogen, elixir-format
+msgid "Sorry, only the organiser can see who answered"
+msgstr "只有主辦人能查看回覆名單"
+
+#: lib/contexts/rsvps.ex:382 lib/contexts/rsvps.ex:387
+#, elixir-autogen, elixir-format
+msgid "Sorry, only the organiser can see who asked"
+msgstr "只有主辦人能查看申請名單"
+
+#: lib/contexts/rsvps.ex:59
+#, elixir-autogen, elixir-format
+msgid "Sorry, the host of this event does not take answers from other instances"
+msgstr "活動主辦方不接受其他站台的回覆"
+
+#: lib/contexts/rsvps.ex:45 lib/contexts/rsvps.ex:63 lib/contexts/rsvps.ex:87
+#, elixir-autogen, elixir-format
+msgid "Sorry, you cannot answer this event"
+msgstr "你無法回覆此活動"
+
+#: lib/contexts/rsvps.ex:118 lib/contexts/rsvps.ex:134
+#, elixir-autogen, elixir-format
+msgid "Sorry, you cannot invite people to this event"
+msgstr "你無法邀請他人參加此活動"
+
+#: lib/contexts/rsvps.ex:115
+#, elixir-autogen, elixir-format
+msgid "Sorry, you cannot invite yourself"
+msgstr "你無法邀請自己"
+
+#: lib/contexts/rsvps.ex:56
+#, elixir-autogen, elixir-format
+msgid "Sorry, you may not attend this event"
+msgstr "你無法參加此活動"
+
+#: lib/contexts/rsvps.ex:121
+#, elixir-autogen, elixir-format
+msgid "Sorry, you may not invite people to this event"
+msgstr "你沒有權限邀請他人參加此活動"
+
+#: lib/runtime_config.ex:165
+#, elixir-autogen, elixir-format
+msgid "Spirituality & Beliefs"
+msgstr "心靈與信仰"
+
+#: lib/runtime_config.ex:106
+#, elixir-autogen, elixir-format
+msgid "Sports"
+msgstr "運動"
+
+#: lib/web/components/create_event_live.sface:56
+#, elixir-autogen, elixir-format
+msgid "Starts"
+msgstr "開始時間"
+
+#: lib/web/live_handler.ex:336
+#, elixir-autogen, elixir-format
+msgid "The event cannot end before it starts"
+msgstr "活動結束時間不能早於開始時間"
+
+#: lib/contexts/events.ex:1078
+#, elixir-autogen, elixir-format
+msgid "The username of a topic that the topics made for event categories (eg. Music) are put under. None by default."
+msgstr "活動類別主題（例如音樂）所屬上層主題的使用者名稱。預設不指定。"
+
+#: lib/runtime_config.ex:115
+#, elixir-autogen, elixir-format
+msgid "Theatre"
+msgstr "劇場"
+
+#: lib/web/views/events/events_live.ex:612
+#, elixir-autogen, elixir-format
+msgid "There are no upcoming events, so past events are shown."
+msgstr "目前沒有即將舉行的活動，以下顯示過去的活動。"
+
+#: lib/web/components/events/events_layout_switch_live.sface:37 lib/web/components/events/events_layout_switch_live.sface:49
+#, elixir-autogen, elixir-format
+msgid "Tiles"
+msgstr "格狀"
+
+#: lib/web/components/preview/event_live.sface:8 lib/web/components/preview/event_live.sface:31 lib/web/components/preview/event_live.sface:186 lib/web/components/preview/event_row_live.sface:40 lib/web/components/preview/event_tile_live.sface:34 lib/web/views/events/events_live.ex:221
+#, elixir-autogen, elixir-format
+msgid "Untitled event"
+msgstr "未命名事件"
+
+#: lib/web/views/events/events_live.sface:109 lib/web/views/events/events_live.sface:119
+#, elixir-autogen, elixir-format
+msgid "Upcoming"
+msgstr "即將舉行"
+
+#: lib/runtime_config.ex:9 lib/runtime_config.ex:9
+#, elixir-autogen, elixir-format
+msgid "Users can create events on this instance."
+msgstr "允許使用者在本站建立活動。"
+
+#: lib/web/components/create_event_live.sface:42
+#, elixir-autogen, elixir-format
+msgid "What is it, and who is it for?"
+msgstr "這是什麼活動？適合誰參加？"
+
+#: lib/web/views/events/events_live.sface:112
+#, elixir-autogen, elixir-format
+msgid "When"
+msgstr "時間"
+
+#: lib/contexts/event_presets.ex:123
+#, elixir-autogen, elixir-format
+msgid "Who can attend"
+msgstr "誰能參加"
+
+#: lib/contexts/event_presets.ex:152
+#, elixir-autogen, elixir-format
+msgid "Who can invite"
+msgstr "誰能邀請"
+
+#: lib/web/components/settings/default_who_can_invite_live.ex:8
+#, elixir-autogen, elixir-format
+msgid "Who can invite people"
+msgstr "誰能邀請其他人"
+
+#: lib/contexts/event_presets.ex:101
+#, elixir-autogen, elixir-format
+msgid "Who can see and attend"
+msgstr "誰能查看及參加"
+
+#: lib/web/components/settings/default_event_preset_live.ex:20 lib/web/components/settings/default_event_preset_live.ex:20
+#, elixir-autogen, elixir-format
+msgid "Who can see and attend the events you create, unless you choose otherwise in the composer. By default it follows your default boundary for posts: public gives Open, local gives Local community, anything else gives Private."
+msgstr "設定誰能查看及參加你建立的活動。預設沿用貼文的可見範圍，公開貼文對應開放參加，本站貼文限本站社群，其他則設為私人。建立活動時可另行調整。"
+
+#: lib/runtime_config.ex:155
+#, elixir-autogen, elixir-format
+msgid "Workshops & Skill-sharing"
+msgstr "工作坊與技能分享"
+
+#: extensions/bonfire_gatherings/lib/contexts/events.ex:1
+#, elixir-autogen, elixir-format
+msgid "event"
+msgstr "活動"
+
+#: lib/web/live_handler.ex:167
+#, elixir-autogen, elixir-format
+msgid "not available"
+msgstr "無法使用"
+
+#: lib/web/live_handler.ex:174
+#, elixir-autogen, elixir-format
+msgid "not possible"
+msgstr "無法執行"
+
+#: lib/web/live_handler.ex:167 lib/web/live_handler.ex:171
+#, elixir-autogen, elixir-format
+msgid "someone"
+msgstr "某人"
+
+#: lib/contexts/rsvps.ex:145
+#, elixir-autogen, elixir-format
+msgid "this person"
+msgstr "此人"
+
+msgid "Calendar menus"
+msgstr "行事曆選單"
+
+msgid "Change"
+msgstr "更改"
+
+msgid "Copy link"
+msgstr "複製連結"
+
+msgid "Desktop app"
+msgstr "桌面應用程式"
+
+msgid "Download iCal"
+msgstr "下載 iCal"
+
+msgid "Events stay in your synced calendars for this many days after they end. 0 keeps only upcoming events."
+msgstr "活動結束後會在同步的行事曆中保留指定天數。設為 0 只保留即將舉行的活動。"
+
+msgid "Following"
+msgstr "追蹤中"
+
+msgid "For \"Add to calendar\" on an event and \"Subscribe in calendar\". Choosing an item in a menu moves it to the top of your own list."
+msgstr "用於活動的「加入行事曆」和「在行事曆中訂閱」。選取的項目會移到個人清單頂端。"
+
+msgid "Gatherings"
+msgstr "聚會"
+
+msgid "How many days of past events to sync with external calendars"
+msgstr "與外部行事曆同步過去幾天的活動"
+
+msgid "Invite only"
+msgstr "僅限受邀者"
+
+msgid "Loading..."
+msgstr "載入中…"
+
+msgid "Maximum number of events to sync with external calendars"
+msgstr "與外部行事曆同步的活動數上限"
+
+msgid "Next month"
+msgstr "下個月"
+
+msgid "Nothing to import in it"
+msgstr "沒有可匯入的內容"
+
+msgid "Pick a day"
+msgstr "選擇日期"
+
+msgid "Previous month"
+msgstr "上個月"
+
+msgid "Subscribe in calendar"
+msgstr "在行事曆中訂閱"
+
+msgid "Upcoming events"
+msgstr "即將舉行的活動"
+
+msgid "Upcoming events come first, then the most recent past ones."
+msgstr "優先同步即將舉行的活動，再同步最近結束的活動。"
+
+msgid "Withdraw request"
+msgstr "撤回申請"
+
+msgid "Work or school"
+msgstr "公司或學校"
+
+msgid "You need to reload to see updates, if any."
+msgstr "請重新載入以查看是否有更新。"
+
+msgid "%{count} already imported"
+msgid_plural "%{count} already imported"
+msgstr[0] "已有 %{count} 項匯入過"
+
+msgid "%{count} recurring event is imported as its next date only"
+msgid_plural "%{count} recurring events are imported as their next date only"
+msgstr[0] "%{count} 個週期性活動僅匯入下次日期"
+
+msgid "%{count} skipped, cancelled"
+msgid_plural "%{count} skipped, cancelled"
+msgstr[0] "略過 %{count} 個已取消的活動"
+
+msgid "%{count} skipped, ended more than %{days} days ago"
+msgid_plural "%{count} skipped, ended more than %{days} days ago"
+msgstr[0] "略過 %{count} 個已結束超過 %{days} 天的活動"
+
+msgid "%{count} skipped, no start date"
+msgid_plural "%{count} skipped, no start date"
+msgstr[0] "略過 %{count} 個沒有開始日期的活動"
+
+msgid "%{date}, has events"
+msgstr "%{date} 有活動"
+
+msgid "10 km or mi"
+msgstr "10 公里或英里"
+
+msgid "100 km or mi"
+msgstr "100 公里或英里"
+
+msgid "25 km or mi"
+msgstr "25 公里或英里"
+
+msgid "50 km or mi"
+msgstr "50 公里或英里"
+
+msgid "Add to calendar"
+msgstr "加入行事曆"
+
+msgid "All categories and labels"
+msgstr "所有類別與標籤"
+
+msgid "All events"
+msgstr "所有活動"
+
+msgid "Answer from your own account, here or on another instance."
+msgstr "使用你在本站或其他站台的帳號回覆。"
+
+msgid "Anyone who can see it"
+msgstr "所有能查看的人"
+
+msgid "Calendar (iCal)"
+msgstr "行事曆（iCal）"
+
+msgid "Could not read this page"
+msgstr "無法讀取此頁面"
+
+msgid "Download event images"
+msgstr "下載活動圖片"
+
+msgid "Eventbrite didn't answer as expected: it may have changed or blocked this import"
+msgstr "Eventbrite 回應異常，可能已變更或封鎖此次匯入"
+
+msgid "Eventbrite organiser"
+msgstr "Eventbrite 主辦單位"
+
+msgid "Events posted or shared by accounts you follow will appear here."
+msgstr "你追蹤的帳號發佈或分享的活動會顯示在這裡。"
+
+msgid "Events you organise or mark as Going or Interested will appear here."
+msgstr "你主辦或標記為參加、有興趣的活動會顯示在這裡。"
+
+msgid "Everyone who can see the event can invite others to it, without being invited."
+msgstr "能查看活動的人即使未受邀，也可以邀請其他人。"
+
+msgid "External app"
+msgstr "外部應用程式"
+
+msgid "Give the link of the page"
+msgstr "輸入頁面連結"
+
+msgid "Give the link of the venue on Spektrix, or its name"
+msgstr "輸入 Spektrix 場地連結或名稱"
+
+msgid "Hide this event"
+msgstr "隱藏此活動"
+
+msgid "Hosted by %{name}"
+msgstr "由%{name}主辦"
+
+msgid "Importing event"
+msgstr "正在匯入活動"
+
+msgid "Local members only"
+msgstr "僅限本站成員"
+
+msgid "No events on these dates"
+msgstr "這些日期沒有活動"
+
+msgid "Not interested"
+msgstr "沒興趣"
+
+msgid "Only people the organiser invites can attend."
+msgstr "僅限主辦人邀請的對象參加。"
+
+msgid "Only people with an account on this instance can attend."
+msgstr "僅限在本站有帳號的人參加。"
+
+msgid "Places are handled on %{host}."
+msgstr "地點由 %{host} 處理。"
+
+msgid "Register on their site"
+msgstr "前往對方網站報名"
+
+msgid "See more event details"
+msgstr "查看更多活動詳情"
+
+msgid "See the event on its own site for how to attend."
+msgstr "請至活動網站查看參加方式。"
+
+msgid "Spektrix did not answer with this venue's events"
+msgstr "Spektrix 未回傳此場地的活動"
+
+msgid "Spektrix venue"
+msgstr "Spektrix 場地"
+
+msgid "The booking site must be a web address, eg. https://tickets.example.com"
+msgstr "訂票網站需填寫網址，例如 https://tickets.example.com"
+
+msgid "The organiser approves who attends."
+msgstr "由主辦人核准參加資格。"
+
+msgid "The organiser had already approved your request, so you're going."
+msgstr "主辦人已核准你的請求，你已列入參加名單。"
+
+msgid "This event has ended"
+msgstr "此活動已結束"
+
+msgid "This file isn't a calendar"
+msgstr "此檔案並非行事曆"
+
+msgid "This isn't a Spektrix link: give the link of the venue on Spektrix, or its name"
+msgstr "請提供 Spektrix 場地的連結或名稱，此連結無效"
+
+msgid "This isn't an Eventbrite organiser: give the link of the organiser on Eventbrite, or its id"
+msgstr "請提供 Eventbrite 主辦單位的連結或識別碼"
+
+msgid "This page has no events to import"
+msgstr "此頁面沒有可匯入的活動"
+
+msgid "Upcoming events have been reset."
+msgstr "已重設近期活動。"
+
+msgid "Waiting for the organiser"
+msgstr "等待主辦人核准"
+
+msgid "Web page with events"
+msgstr "含活動的網頁"
+
+msgid "You asked to attend"
+msgstr "你已申請參加"
+
+msgid "You can't answer from here"
+msgstr "無法在此回覆"
+
+msgid "You couldn't go"
+msgstr "你當時無法參加"
+
+msgid "You said you were going"
+msgstr "你曾表示會參加"
+
+msgid "You were interested"
+msgstr "你曾表示有興趣"
+
+msgid "You're going"
+msgstr "你會參加"
+
+msgid "You're interested"
+msgstr "你有興趣"
+
+msgid "You're not going"
+msgstr "你不會參加"
+
+msgid "You're not interested"
+msgstr "你沒興趣"
+
+msgid "text"
+msgstr "文字"

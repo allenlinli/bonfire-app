@@ -1,21 +1,22 @@
 #  This file is a PO Template file.
-# 
+#
 #  "msgid"s here are often extracted from source code.
 #  Add new messages manually only if they're dynamic
 #  messages that can't be statically extracted.
-# 
+#
 #  Run "mix gettext.extract" to bring this file up to
 #  date. Leave "msgstr"s empty as changing them here has no
 #  effect: edit them in PO (.po) files instead.
-# 
+#
 # Translators:
 # Mayel de Borniol, 2026
-# 
+#
 msgid ""
 msgstr ""
 "Last-Translator: Mayel de Borniol, 2026\n"
 "Language-Team: Chinese (Taiwan) (https://app.transifex.com/bonfire/teams/138385/zh_TW/)\n"
 "Language: zh_TW\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. URLs: https://campground.bonfire.cafe/about
@@ -33,14 +34,14 @@ msgstr "關於 Bonfire"
 #: lib/bonfire/web/views/dashboard_live.ex:106
 #, elixir-autogen, elixir-format
 msgid "Active discussions"
-msgstr ""
+msgstr "活躍討論"
 
 #. URLs: https://campground.bonfire.cafe/index.html
 #. https://campground.bonfire.cafe/about https://campground.bonfire.cafe/
 #: lib/bonfire/web/components/community_glance_live.sface:7
 #, elixir-autogen, elixir-format
 msgid "At a glance"
-msgstr ""
+msgstr "概覽"
 
 #: lib/bonfire/web/views/changelog_live.ex:31
 #, elixir-autogen, elixir-format
@@ -49,8 +50,7 @@ msgstr "更新日誌"
 
 #. URLs: https://campground.bonfire.cafe/conduct/index.html
 #. https://campground.bonfire.cafe/conduct
-#: lib/bonfire/web/views/code_of_conduct_live.ex:17
-#: lib/bonfire/web/views/code_of_conduct_live.sface:4
+#: lib/bonfire/web/views/code_of_conduct_live.ex:17 lib/bonfire/web/views/code_of_conduct_live.sface:4
 #, elixir-autogen, elixir-format
 msgid "Code of conduct"
 msgstr "行為準則"
@@ -60,7 +60,7 @@ msgstr "行為準則"
 #: lib/bonfire/web/components/community_links_live.sface:4
 #, elixir-autogen, elixir-format
 msgid "Community links"
-msgstr ""
+msgstr "社群連結"
 
 #: lib/bonfire/web/views/changelog_live.ex:18
 #, elixir-autogen, elixir-format
@@ -77,55 +77,53 @@ msgid "Home"
 msgstr "首頁"
 
 #. URLs: https://campground.bonfire.cafe/impressum
-#: lib/bonfire/web/views/impressum_live.ex:21
-#: lib/bonfire/web/views/impressum_live.sface:4
+#: lib/bonfire/web/views/impressum_live.ex:21 lib/bonfire/web/views/impressum_live.sface:4
 #, elixir-autogen, elixir-format
 msgid "Impressum"
-msgstr ""
+msgstr "網站資訊"
 
 #. URLs: https://campground.bonfire.cafe/about
 #. https://campground.bonfire.cafe/
 #: lib/bonfire/web/components/invite_request_live.ex:16
 #, elixir-autogen, elixir-format
 msgid "Invite request"
-msgstr ""
+msgstr "邀請申請"
 
 #. URLs: https://campground.bonfire.cafe/
 #: lib/bonfire/web/components/home_hero_live.sface:4
 #, elixir-autogen, elixir-format
 msgid "Join the community"
-msgstr ""
+msgstr "加入社群"
 
 #. URLs: https://campground.bonfire.cafe/index.html
 #. https://campground.bonfire.cafe/about https://campground.bonfire.cafe/
 #: lib/bonfire/web/components/community_admins_live.sface:7
 #, elixir-autogen, elixir-format
 msgid "Moderators"
-msgstr ""
+msgstr "管理團隊"
 
 #. URLs: https://campground.bonfire.cafe/index.html
 #. https://campground.bonfire.cafe/ https://campground.bonfire.cafe/about
 #: lib/bonfire/web/components/signup_note_live.ex:9
 #, elixir-autogen, elixir-format
 msgid "New accounts are created on %{site}"
-msgstr ""
+msgstr "新帳號會在 %{site} 建立"
 
 #. URLs: https://campground.bonfire.cafe/about
 #: lib/bonfire/web/components/signup_note_live.ex:12
 #, elixir-autogen, elixir-format
 msgid "New accounts are limited to certain email domains or sign-in services"
-msgstr ""
+msgstr "新帳號只能使用指定的電子郵件網域或登入服務"
 
 #. URLs: https://campground.bonfire.cafe/about
 #. https://campground.bonfire.cafe/
 #: lib/bonfire/web/components/signup_note_live.ex:15
 #, elixir-autogen, elixir-format
 msgid "New accounts by invitation only"
-msgstr ""
+msgstr "註冊採邀請制"
 
 #. URLs: https://campground.bonfire.cafe/privacy
-#: lib/bonfire/web/views/privacy_policy_live.ex:16
-#: lib/bonfire/web/views/privacy_policy_live.sface:4
+#: lib/bonfire/web/views/privacy_policy_live.ex:16 lib/bonfire/web/views/privacy_policy_live.sface:4
 #, elixir-autogen, elixir-format
 msgid "Privacy policy"
 msgstr "隱私政策"
@@ -135,27 +133,27 @@ msgstr "隱私政策"
 #: lib/bonfire/web/components/community_glance_live.sface:20
 #, elixir-autogen, elixir-format
 msgid "Public posts readable without an account"
-msgstr ""
+msgstr "無須帳號即可閱讀公開貼文"
 
 #. URLs: https://campground.bonfire.cafe/dashboard
 #: lib/bonfire/web/views/dashboard_live.ex:68
 #, elixir-autogen, elixir-format
 msgid "Recent Articles"
-msgstr ""
+msgstr "近期文章"
 
 #. URLs: https://campground.bonfire.cafe/index.html
 #. https://campground.bonfire.cafe/
 #: lib/bonfire/web/views/home_live.sface:57
 #, elixir-autogen, elixir-format
 msgid "Recent activity"
-msgstr ""
+msgstr "近期動態"
 
 #. URLs: https://campground.bonfire.cafe/about
 #. https://campground.bonfire.cafe/
 #: lib/bonfire/web/components/invite_request_live.ex:22
 #, elixir-autogen, elixir-format
 msgid "Request an invite"
-msgstr ""
+msgstr "申請邀請"
 
 #. URLs: https://campground.bonfire.cafe/index.html
 #. https://campground.bonfire.cafe/ https://campground.bonfire.cafe/about
@@ -167,33 +165,86 @@ msgstr "註冊"
 #. URLs: https://campground.bonfire.cafe/conduct
 #: lib/bonfire/web/views/code_of_conduct_live.ex:22
 #, elixir-autogen, elixir-format
-msgid ""
-"The instance operator(s) have not yet added a code of conduct. Please use "
-"your best judgment, and consult the [code of conduct of the Bonfire "
-"project](https://bonfirenetworks.org/conduct) as a reference."
-msgstr ""
+msgid "The instance operator(s) have not yet added a code of conduct. Please use your best judgment, and consult the [code of conduct of the Bonfire project](https://bonfirenetworks.org/conduct) as a reference."
+msgstr "本站營運者尚未提供行為準則。請自行審慎判斷，也可參考 [Bonfire 專案的行為準則](https://bonfirenetworks.org/conduct)。"
 
 #. URLs: https://campground.bonfire.cafe/privacy
 #: lib/bonfire/web/views/privacy_policy_live.ex:21
 #, elixir-autogen, elixir-format
-msgid ""
-"The instance operator(s) have not yet added a privacy policy. You can "
-"consult the [privacy policy of the Bonfire "
-"project](https://bonfirenetworks.org/privacy) as a reference."
-msgstr ""
+msgid "The instance operator(s) have not yet added a privacy policy. You can consult the [privacy policy of the Bonfire project](https://bonfirenetworks.org/privacy) as a reference."
+msgstr "本站營運者尚未提供隱私權政策。你可以參考 [Bonfire 專案的隱私權政策](https://bonfirenetworks.org/privacy)。"
 
 #. URLs: https://campground.bonfire.cafe/impressum
 #: lib/bonfire/web/views/impressum_live.ex:26
 #, elixir-autogen, elixir-format
 msgid "The instance operator(s) have not yet added an impressum."
-msgstr ""
+msgstr "本站營運者尚未提供網站資訊。"
 
 #: lib/bonfire/web/router/routes.ex:279
 #, elixir-autogen, elixir-format
 msgid "Your session expired, please try again."
-msgstr ""
+msgstr "登入階段已過期，請再試一次。"
 
 #: lib/bonfire/web/views/admins_live.ex:17
 #, elixir-autogen, elixir-format
 msgid "admins"
-msgstr ""
+msgstr "管理員"
+
+#: lib/bonfire/web/views/about_live.ex:16
+#, elixir-autogen, elixir-format
+msgid "About "
+msgstr "關於 "
+
+msgid "Open"
+msgstr "開啟"
+
+msgid "Show the instance defaults on the About page"
+msgstr "在關於頁面顯示本站預設值"
+
+msgid "The defaults members start with, listed at the end of the About page."
+msgstr "在關於頁面底部列出新成員的預設設定。"
+
+msgid "An instance of %{app}"
+msgstr "使用 %{app} 的站台"
+
+msgid "Extra"
+msgstr "其他"
+
+msgid "File"
+msgstr "檔案"
+
+msgid "Open Browser"
+msgstr "開啟瀏覽器"
+
+msgid "Order of the About page's main widgets"
+msgstr "關於頁面主要小工具順序"
+
+msgid "Order of the About page's sidebar widgets"
+msgstr "關於頁面側邊欄小工具順序"
+
+msgid "Order of the dashboard's main widgets"
+msgstr "控制台主要小工具順序"
+
+msgid "Order of the dashboard's sidebar widgets"
+msgstr "控制台側邊欄小工具順序"
+
+msgid "Order of the guest Home's widgets"
+msgstr "訪客首頁小工具順序"
+
+msgid "Quit"
+msgstr "結束"
+
+msgid "Sample Elixir Desktop App!"
+msgstr "Elixir 桌面應用程式範例！"
+
+msgid "Show Notification"
+msgstr "顯示通知"
+
+msgid "Show Observer"
+msgstr "顯示監控工具"
+
+msgid "Show this widget on the guest Home"
+msgstr "在訪客首頁顯示此小工具"
+
+msgid "Where this widget sits on the guest Home"
+msgstr "此小工具在訪客首頁的位置"

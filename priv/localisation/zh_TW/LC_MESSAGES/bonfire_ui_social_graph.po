@@ -1,0 +1,450 @@
+#  This file is a PO Template file.
+#
+#  "msgid"s here are often extracted from source code.
+#  Add new messages manually only if they're dynamic
+#  messages that can't be statically extracted.
+#
+#  Run "mix gettext.extract" to bring this file up to
+#  date. Leave "msgstr"s empty as changing them here has no
+#  effect: edit them in PO (.po) files instead.
+#
+# Translators:
+# Poesty Li, 2026
+# Mayel de Borniol, 2026
+#
+msgid ""
+msgstr ""
+"Last-Translator: Mayel de Borniol, 2026\n"
+"Language-Team: Chinese (Taiwan) (https://app.transifex.com/bonfire/teams/138385/zh_TW/)\n"
+"Language: zh_TW\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: lib/components/profile_follows/profile_follow_indicator.sface:14
+#, elixir-autogen, elixir-format
+msgid "Accept"
+msgstr "接受"
+
+#: lib/components/aliases/edit_aliases_live.sface:77
+#, elixir-autogen, elixir-format
+msgid "Add"
+msgstr "新增"
+
+#: lib/components/move_away/move_away_live.sface:124
+#, elixir-autogen, elixir-format
+msgid "Add alias"
+msgstr "新增別名"
+
+#: lib/components/aliases/edit_aliases_live.sface:63
+#, elixir-autogen, elixir-format
+msgid "Add an external account"
+msgstr "連結外部帳號"
+
+#: lib/live_handlers/aliases_live_handler.ex:28
+#, elixir-autogen, elixir-format
+msgid "Added the alias!"
+msgstr "已新增別名！"
+
+#: lib/live_handlers/aliases_live_handler.ex:46
+#, elixir-autogen, elixir-format
+msgid "Added the alias! If you have also added this user (%{username}) as an alias on the instance you want to migrate to, you can proceed by clicking the big red *Migrate* button."
+msgstr "已新增別名！若你已在目的站台將 %{username} 設為別名，即可點選紅色的「移轉」按鈕繼續。"
+
+#: lib/live_handlers/aliases_live_handler.ex:12
+#, elixir-autogen, elixir-format
+msgid "Added the alias! You can now proceed with moving your profile, by triggering the migration on your old instance."
+msgstr "已新增別名！請到原站台啟動移轉，將個人檔案搬到這裡。"
+
+#: lib/live_handlers/follows_live_handler.ex:20
+#, elixir-autogen, elixir-format
+msgid "Attempted to follow them all..."
+msgstr "已嘗試追蹤所有人…"
+
+#: lib/components/follow/follow_button_live.sface:115
+#, elixir-autogen, elixir-format
+msgid "Cancel"
+msgstr "取消"
+
+#: lib/live_handlers/follows_live_handler.ex:164 lib/live_handlers/follows_live_handler.ex:203
+#, elixir-autogen, elixir-format
+msgid "Could not load more"
+msgstr "無法載入更多內容"
+
+#: lib/components/aliases/edit_aliases_live.sface:74
+#, elixir-autogen, elixir-format
+msgid "Enter here"
+msgstr "在此輸入"
+
+#: lib/components/move_away/move_away_live.sface:75
+#, elixir-autogen, elixir-format
+msgid "Enter password to confirm"
+msgstr "輸入密碼確認"
+
+#: lib/components/move_away/move_away_live.sface:49
+#, elixir-autogen, elixir-format
+msgid "Enter the username@domain of the account you want to move to"
+msgstr "輸入目的帳號的使用者名稱@網域"
+
+#: lib/components/move_away/move_away_live.sface:120
+#, elixir-autogen, elixir-format
+msgid "Enter your fediverse username@domain.name"
+msgstr "輸入你在聯邦宇宙的使用者名稱@網域"
+
+#: lib/components/follow/follow_button_live.sface:23 lib/components/follow/follow_button_live.sface:42 lib/components/follow/follow_button_live.sface:61 lib/components/follow/follow_button_live.sface:79
+#, elixir-autogen, elixir-format
+msgid "Follow back"
+msgstr "回追"
+
+#: lib/components/profile_follows/profile_follows_live.sface:13 lib/runtime_config.ex:42 lib/runtime_config.ex:46
+#, elixir-autogen, elixir-format
+msgid "Followers"
+msgstr "關注者"
+
+#. URLs: https://campground.bonfire.cafe/group/01M7MPHS3HH7AYEBKFS0SHNV38
+#. https://campground.bonfire.cafe/@Bell_Author
+#: lib/components/follow/follow_button_live.sface:123 lib/components/profile_follows/profile_follows_live.sface:18 lib/runtime_config.ex:43 lib/runtime_config.ex:48
+#, elixir-autogen, elixir-format
+msgid "Following"
+msgstr "正在關注"
+
+#: lib/components/profile_follows/profile_follow_indicator.sface:21
+#, elixir-autogen, elixir-format
+msgid "Follows you"
+msgstr "正在追蹤你"
+
+#: lib/components/move_away/move_away_live.sface:77
+#, elixir-autogen, elixir-format
+msgid "For security purposes please enter the password of your account"
+msgstr "出於安全考慮，請輸入您的帳戶密碼"
+
+#: lib/components/move_away/move_away_live.sface:113
+#, elixir-autogen, elixir-format
+msgid "If your new profile isn't already listed above, you can add it by adding it here:"
+msgstr "若上方未列出你的新個人檔案，可在此新增："
+
+#: lib/components/aliases/edit_aliases_live.sface:5
+#, elixir-autogen, elixir-format
+msgid "Link your accounts on other Bonfire instances or any fediverse platforms (Mastodon, PeerTube, Pixelfed, Mobilizon…), as well as your personal website, blog, etc. They'll be shown on your profile so people can easily follow your online presence. Any ActivityPub-compatible username should work, and you can add plain URL links for anything else."
+msgstr "連結其他 Bonfire 站台、聯邦平台（如 Mastodon、PeerTube、Pixelfed、Mobilizon）上的帳號，以及個人網站、部落格等。這些連結會顯示在個人檔案，方便大家追蹤你。支援相容 ActivityPub 的使用者名稱，其他服務可直接輸入網址。"
+
+#: lib/components/move_away/move_away_live.sface:98
+#, elixir-autogen, elixir-format
+msgid "Migrate"
+msgstr "移轉"
+
+#: lib/components/move_away/move_away_live.sface:70
+#, elixir-autogen, elixir-format
+msgid "Migrate followers to"
+msgstr "將追蹤者移轉至"
+
+#: lib/components/move_away/move_away_live.sface:105
+#, elixir-autogen, elixir-format
+msgid "Migrate to %{username} now"
+msgstr "立即移轉到 %{username}"
+
+#: lib/components/move_away/move_away_live.sface:66
+#, elixir-autogen, elixir-format
+msgid "Migration is not currently available (because federation is turned off)"
+msgstr "聯邦功能已關閉，目前無法移轉"
+
+#: lib/components/move_away/move_away_live.sface:8
+#, elixir-autogen, elixir-format
+msgid "Move to a different profile"
+msgstr "移轉至其他個人檔案"
+
+#: lib/components/follow/follow_button_live.sface:123
+#, elixir-autogen, elixir-format
+msgid "Mutual follower"
+msgstr "互相追蹤"
+
+#: lib/components/profile_follows/profile_follows_live.sface:99
+#, elixir-autogen, elixir-format
+msgid "Nobody following"
+msgstr "無人追蹤"
+
+#: lib/components/profile_follows/profile_follows_live.sface:54
+#, elixir-autogen, elixir-format
+msgid "Not following anyone"
+msgstr "尚未追蹤任何人"
+
+#: lib/components/aliases/edit_aliases_live.sface:4
+#, elixir-autogen, elixir-format
+msgid "Other accounts & links"
+msgstr "其他帳號和連結"
+
+#: lib/live_handlers/aliases_live_handler.ex:60
+#, elixir-autogen, elixir-format
+msgid "Removed the alias!"
+msgstr "已移除別名！"
+
+#: lib/components/follow/follow_button_live.sface:112
+#, elixir-autogen, elixir-format
+msgid "Requested"
+msgstr "已提出請求"
+
+#: lib/components/profile_follows/profile_follow_indicator.sface:6
+#, elixir-autogen, elixir-format
+msgid "Requested to follow you"
+msgstr "要求追蹤你"
+
+#: lib/components/aliases/edit_aliases_live.sface:70
+#, elixir-autogen, elixir-format
+msgid "Specify the *@username@domain.com* of the account, or paste a URL"
+msgstr "輸入帳號的 *@使用者名稱@網域* 或貼上網址"
+
+#: lib/components/move_away/move_away_live.sface:43
+#, elixir-autogen, elixir-format
+msgid "Specify your new profile"
+msgstr "指定新的個人檔案"
+
+#: lib/components/profile_follows/profile_follows_live.sface:68 lib/components/profile_follows/profile_follows_live.sface:113
+#, elixir-autogen, elixir-format
+msgid "That's everyone!"
+msgstr "已顯示所有人！"
+
+#: lib/live_handlers/aliases_live_handler.ex:76
+#, elixir-autogen, elixir-format
+msgid "The move is underway... Followers will be transferred over the next few hours..."
+msgstr "正在移轉，追蹤者將在未來幾小時內陸續移轉…"
+
+#: lib/live_handlers/follows_live_handler.ex:120 lib/live_handlers/follows_live_handler.ex:120 lib/live_handlers/follows_live_handler.ex:120 lib/live_handlers/follows_live_handler.ex:147 lib/live_handlers/follows_live_handler.ex:147 lib/live_handlers/follows_live_handler.ex:147
+#, elixir-autogen, elixir-format
+msgid "There was an error when trying to accept the request"
+msgstr "接受請求時發生錯誤"
+
+#: lib/components/move_away/move_away_live.sface:83
+#, elixir-autogen, elixir-format
+msgid "Type here"
+msgstr "在此輸入"
+
+#: lib/components/profile_follows/profile_follows_live.ex:4
+#, elixir-autogen, elixir-format
+msgid "UI for social graph"
+msgstr "社交關係介面"
+
+#: lib/components/profile_follows/profile_follows_live.ex:9 lib/components/profile_follows/profile_follows_live.ex:9
+#, elixir-autogen, elixir-format
+msgid "User interfaces for following users, managing aliases, importing/exporting follows, and the like."
+msgstr "追蹤使用者、管理別名和匯入或匯出追蹤清單等操作介面。"
+
+#: lib/live_handlers/follows_live_handler.ex:158
+#, elixir-autogen, elixir-format
+msgid "User not found"
+msgstr "找不到使用者"
+
+#: lib/components/move_away/move_away_live.sface:51
+#, elixir-autogen, elixir-format
+msgid "You can migrate to one of your existing aliases, or enter a new one below"
+msgstr "可移轉至現有別名，或在下方輸入新別名"
+
+#: lib/components/move_away/move_away_live.sface:9
+#, elixir-autogen, elixir-format
+msgid "You can redirect this profile to a different one, and bring your followers with you (works across instances, and also with other fediverse tools like Mastodon or Akkoma)"
+msgstr "可將這份個人檔案重新導向其他檔案，並一併移轉追蹤者。支援跨站移轉，也適用於 Mastodon 或 Akkoma 等聯邦平台。"
+
+#: lib/live_handlers/follows_live_handler.ex:312
+#, elixir-autogen, elixir-format
+msgid "You can't interact with this user due to this instance's current federation settings."
+msgstr "本站目前的聯邦設定不允許你與此使用者互動。"
+
+#: lib/live_handlers/aliases_live_handler.ex:86
+#, elixir-autogen, elixir-format
+msgid "You need to first add this user (%{username}) as an alias on the instance you want to migrate to. If you have already done so please try again in an hour or so."
+msgstr "請先在目的站台將 %{username} 加入別名。若已完成，請在約一小時後再試。"
+
+#: lib/components/move_away/move_away_live.sface:92
+#, elixir-autogen, elixir-format
+msgid "Reset password"
+msgstr "重設密碼"
+
+#: lib/components/follow/follow_button_live.sface:93
+#, elixir-autogen, elixir-format
+msgid "Cancel follow request"
+msgstr "取消追蹤請求"
+
+#: lib/runtime_config.ex:22
+#, elixir-autogen, elixir-format
+msgid "Find people"
+msgstr "尋找使用者"
+
+#: lib/runtime_config.ex:20
+#, elixir-autogen, elixir-format
+msgid "Follow someone"
+msgstr "追蹤使用者"
+
+#: lib/runtime_config.ex:21
+#, elixir-autogen, elixir-format
+msgid "Your feed comes alive once you follow a few people. Start with one."
+msgstr "追蹤幾個人後，動態牆就會開始顯示他們的貼文。先找一個人試試。"
+
+#: lib/live_handlers/follows_live_handler.ex:102
+#, elixir-autogen, elixir-format
+msgid "Could not update this request. Please try again."
+msgstr "無法更新此請求，請再試一次。"
+
+#: lib/live_handlers/follows_live_handler.ex:91
+#, elixir-autogen, elixir-format
+msgid "Join request approved"
+msgstr "已核准加入申請"
+
+#: lib/live_handlers/follows_live_handler.ex:130
+#, elixir-autogen, elixir-format
+msgid "Request ignored"
+msgstr "已忽略請求"
+
+#: lib/live_handlers/follows_live_handler.ex:133 lib/live_handlers/follows_live_handler.ex:133 lib/live_handlers/follows_live_handler.ex:133
+#, elixir-autogen, elixir-format
+msgid "There was an error when trying to ignore the request"
+msgstr "忽略請求時發生錯誤"
+
+msgid "Cannot follow a remote actor when federation is disabled."
+msgstr "停用聯邦互通時無法追蹤遠端帳號。"
+
+msgid "Existing aliases"
+msgstr "現有別名"
+
+msgid "Follow"
+msgstr "追蹤"
+
+msgid "Here are a few sources to get started (you can download the CSV files from any of those to import here):"
+msgstr "以下是一些入門資源（您可以從任意來源下載 CSV 檔案進行匯入）："
+
+msgid "If you want to move from another profile to this one (%{username}), here you can create an alias, which you must do *before* you can proceed with moving followers from the old account to this new one. This action by itself is harmless and reversible. After adding the alias here, you need to trigger the actual account migration from the old account."
+msgstr "若要從其他個人資料遷移至此（%{username}），可在此建立別名，此操作必須在將關注者從舊帳戶遷移至新帳戶之前完成。該操作本身無害且可逆。在此新增別名後，需從舊帳戶觸發實際帳戶遷移。"
+
+msgid "List of profiles to follow"
+msgstr "要追蹤的帳號清單"
+
+msgid "List of profiles/instances to block"
+msgstr "要封鎖的帳號或站台清單"
+
+msgid "List of profiles/instances to block (instance-wide)"
+msgstr "全站封鎖的帳號或站台清單"
+
+msgid "List of profiles/instances to ghost"
+msgstr "要向其隱身的帳號或站台清單"
+
+msgid "List of profiles/instances to ghost (instance-wide)"
+msgstr "全站要向其隱身的帳號或站台清單"
+
+msgid "List of profiles/instances to silence"
+msgstr "要靜音的帳號或站台清單"
+
+msgid "List of profiles/instances to silence (instance-wide)"
+msgstr "全站靜音的帳號或站台清單"
+
+msgid "Move from a different profile"
+msgstr "從其他個人資料遷移"
+
+msgid "Move from another profile to this one (works across instances, and also with other fediverse tools like Mastodon or Akkoma)"
+msgstr "將其他個人資料的內容遷移至此（支援跨站台操作，也適用於 Mastodon 或 Akkoma 等其他聯邦宇宙工具）"
+
+msgid "Name of your old account"
+msgstr "舊帳戶名稱"
+
+msgid "Other profiles"
+msgstr "其他個人檔案"
+
+msgid "Select the file you want to import"
+msgstr "選擇要匯入的檔案"
+
+msgid "Select what kind of data you want to import"
+msgstr "選擇要匯入的資料類型"
+
+msgid "Specify the *@username@domain.com* of the account you want to move from"
+msgstr "請指定您要遷移帳戶的*@使用者名稱@域名.com*"
+
+msgid "This feature is not available (because federation is turned off)"
+msgstr "此功能不可用（因為聯盟功能已關閉）"
+
+msgid "Unfollow"
+msgstr "取消追蹤"
+
+msgid "Upload"
+msgstr "上傳"
+
+msgid "Upload or drop"
+msgstr "上傳或拖放"
+
+msgid "You can import a blocklist of users or instances you want to silence or ghost for all users of this instance."
+msgstr "您可以匯入要為此站台所有使用者靜默或遮蔽的使用者或站台的阻止列表。"
+
+msgid "You can import a blocklist of users or instances you want to silence or ghost."
+msgstr "您可以匯入要靜默或遮蔽的使用者或站台的阻止列表。"
+
+msgid "You can import data that you have previously exported from another instance in CVS format"
+msgstr "可匯入先前從其他站台匯出的 CSV 資料"
+
+msgid "You can import your web of relationships from others compatible platforms, this is a key feature of the fediverse."
+msgstr "你可以從其他相容平台匯入社交關係，這是聯邦宇宙的重要功能。"
+
+msgid "You can indicate your different profiles across the fediverse (including on other apps like Peertube, Pixelfed or Mobilizon), or your personal website, blogs, etc"
+msgstr "你可以列出在聯邦宇宙其他平台的個人檔案（例如 PeerTube、Pixelfed 或 Mobilizon），或個人網站、部落格等"
+
+msgid "You don't have any alias yet"
+msgstr "你還沒有別名"
+
+msgid "follow"
+msgstr "關注"
+
+msgid "loading..."
+msgstr "載入中…"
+
+#: lib/components/follow/follow_button_live.sface:31
+#, elixir-autogen, elixir-format
+msgid "Loading…"
+msgstr "載入中…"
+
+msgid "Add an account or link"
+msgstr "新增帳號或連結"
+
+msgid "Move"
+msgstr "遷移"
+
+msgid "Shown on your profile, so people can follow you elsewhere: an account on another fediverse platform (Mastodon, PeerTube, Pixelfed, Mobilizon…), or a website."
+msgstr "在個人檔案上顯示其他聯邦平台（Mastodon、PeerTube、Pixelfed、Mobilizon 等）的帳號或網站，方便大家在其他地方追蹤你。"
+
+msgid "Account or URL to link"
+msgstr "要連結的帳號或網址"
+
+msgid "Added the alias! If you have also added this user (%{username}) as an alias on the instance you want to migrate to, you can proceed with *Migrate*, under “Move to a different profile”."
+msgstr "已新增別名！若已在目標站台將此使用者（%{username}）設為別名，可在「移至其他個人檔案」下選擇「遷移」。"
+
+msgid "All your followers move to the new profile. No other data moves automatically."
+msgstr "所有追蹤者會移至新個人檔案。其他資料不會自動移轉。"
+
+msgid "Alternatively, you can just put up a redirect on your profile."
+msgstr "也可以只在個人檔案上設定重新導向。"
+
+msgid "An @username@domain.com, or a URL."
+msgstr "輸入 @username@domain.com 或網址。"
+
+msgid "Before you move"
+msgstr "遷移之前"
+
+msgid "Move to one of your aliases"
+msgstr "移至你的其中一個別名"
+
+msgid "Network"
+msgstr "網路"
+
+msgid "Redirect this profile to another one, and bring your followers with you. It works across instances, and with other fediverse tools like Mastodon or Akkoma."
+msgstr "將此個人檔案重新導向另一個檔案，並移轉追蹤者。支援跨站台及 Mastodon、Akkoma 等其他聯邦平台。"
+
+msgid "Remove %{name}"
+msgstr "移除%{name}"
+
+msgid "Set up the new profile first: in its settings, under “Move from a different profile”, add %{username}."
+msgstr "請先設定新個人檔案，在設定的「從其他個人檔案移入」下新增 %{username}。"
+
+msgid "This profile will show a redirect notice, and won't be fully usable. You can still export its data or re-activate it."
+msgstr "此個人檔案將顯示重新導向通知，部分功能將停用。你仍可匯出資料或重新啟用。"
+
+msgid "You may have to wait a while before you can move again."
+msgstr "你可能需要稍候才能再次遷移。"
+
+msgid "Your new profile"
+msgstr "你的新個人檔案"
+
+msgid "text"
+msgstr "文字"

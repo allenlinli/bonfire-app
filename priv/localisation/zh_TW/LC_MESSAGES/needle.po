@@ -1,0 +1,24 @@
+#
+msgid ""
+msgstr ""
+"Language: zh_TW\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "object"
+msgid "Delete this pointer"
+msgstr "刪除此指標"
+
+msgctxt "object"
+msgid "pointer"
+msgstr "指標"
+
+#: forks/needle/lib/pointer.ex:1
+#, elixir-autogen, elixir-format
+msgid "Delete this pointer"
+msgstr "刪除此指標"
+
+#: forks/needle/lib/pointer.ex:1
+#, elixir-autogen, elixir-format
+msgid "pointer"
+msgstr "指標"
