@@ -1,0 +1,476 @@
+#  This file is a PO Template file.
+#
+#  "msgid"s here are often extracted from source code.
+#  Add new messages manually only if they're dynamic
+#  messages that can't be statically extracted.
+#
+#  Run "mix gettext.extract" to bring this file up to
+#  date. Leave "msgstr"s empty as changing them here has no
+#  effect: edit them in PO (.po) files instead.
+#
+# Translators:
+# Poesty Li, 2026
+# Mayel de Borniol, 2026
+#
+msgid ""
+msgstr ""
+"Last-Translator: Mayel de Borniol, 2026\n"
+"Language-Team: Chinese (Taiwan) (https://app.transifex.com/bonfire/teams/138385/zh_TW/)\n"
+"Language: zh_TW\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: lib/web/components/rules_section_live.sface:122
+#, elixir-autogen, elixir-format
+msgid "Add"
+msgstr "新增"
+
+#: lib/web/components/rules_section_live.sface:139
+#, elixir-autogen, elixir-format
+msgid "Add custom rule"
+msgstr "新增自訂規則"
+
+#: lib/web/components/rules_section_live.sface:139
+#, elixir-autogen, elixir-format
+msgid "Add rule"
+msgstr "新增規則"
+
+#: lib/runtime_config.ex:11
+#, elixir-autogen, elixir-format
+msgid "Allowed"
+msgstr "允許"
+
+#: lib/runtime_config.ex:13
+#, elixir-autogen, elixir-format
+msgid "Allowed with labeling / disclosure"
+msgstr "標示或揭露後允許"
+
+#: lib/runtime_config.ex:14
+#, elixir-autogen, elixir-format
+msgid "Approval required"
+msgstr "需要核准"
+
+#: lib/runtime_config.ex:18
+#, elixir-autogen, elixir-format
+msgid "Behavior"
+msgstr "行為"
+
+#: lib/web/components/rules_section_live.sface:129 lib/web/components/rules_template_rule_live.sface:64
+#, elixir-autogen, elixir-format
+msgid "Cancel"
+msgstr "取消"
+
+#: lib/web/components/rules_builder_live.sface:167
+#, elixir-autogen, elixir-format
+msgid "Close"
+msgstr "關閉"
+
+#: lib/integration.ex:15 lib/web/components/rules_builder_live.sface:14
+#, elixir-autogen, elixir-format
+msgid "Community Rules"
+msgstr "社群規範"
+
+#: lib/integration.ex:17 lib/integration.ex:17
+#, elixir-autogen, elixir-format
+msgid "Community governance extension"
+msgstr "社群治理擴充套件"
+
+#: lib/runtime_config.ex:127
+#, elixir-autogen, elixir-format
+msgid "Content"
+msgstr "內容"
+
+#: lib/web/components/rules_builder_live.sface:161
+#, elixir-autogen, elixir-format
+msgid "Copy"
+msgstr "複製"
+
+#: lib/web/components/rules_builder_live.ex:295
+#, elixir-autogen, elixir-format
+msgid "Could not save rules"
+msgstr "無法儲存規則"
+
+#: lib/web/components/rules_custom_rule_live.sface:44 lib/web/components/rules_template_rule_live.sface:32
+#, elixir-autogen, elixir-format
+msgid "Delete rule"
+msgstr "刪除規則"
+
+#: lib/web/components/rules_template_rule_live.sface:19
+#, elixir-autogen, elixir-format
+msgid "Edit rule"
+msgstr "編輯規則"
+
+#: lib/web/components/rules_entity_rule_live.sface:28
+#, elixir-autogen, elixir-format
+msgid "Enforcement"
+msgstr "執行方式"
+
+#: lib/web/components/rules_builder_live.sface:102
+#, elixir-autogen, elixir-format
+msgid "Export JSON"
+msgstr "匯出 JSON"
+
+#: lib/web/components/rules_builder_live.sface:147
+#, elixir-autogen, elixir-format
+msgid "Export as Elixir config"
+msgstr "匯出為 Elixir 設定"
+
+#: lib/web/components/rules_builder_live.sface:147
+#, elixir-autogen, elixir-format
+msgid "Export as JSON"
+msgstr "匯出為 JSON"
+
+#: lib/web/components/rules_builder_live.sface:111
+#, elixir-autogen, elixir-format
+msgid "Export config"
+msgstr "匯出設定"
+
+#: lib/web/components/settings/instance_rules_live.ex:5 lib/web/views/instance_rules_view_live.ex:10
+#, elixir-autogen, elixir-format
+msgid "Instance Rules"
+msgstr "站台規則"
+
+#: lib/web/components/rules_builder_live.sface:22
+#, elixir-autogen, elixir-format
+msgid "Manage the template rules that communities can choose from."
+msgstr "管理可供社群選用的規則範本。"
+
+#: lib/web/components/rules_builder_live.sface:39
+#, elixir-autogen, elixir-format
+msgid "No rules selected yet."
+msgstr "尚未選擇規則。"
+
+#: lib/runtime_config.ex:12
+#, elixir-autogen, elixir-format
+msgid "Not allowed"
+msgstr "不允許"
+
+#: lib/web/components/rules_custom_rule_live.sface:23 lib/web/components/rules_section_live.sface:107 lib/web/components/rules_section_live.sface:113 lib/web/components/rules_template_rule_live.sface:55
+#, elixir-autogen, elixir-format
+msgid "Rule name..."
+msgstr "規則名稱…"
+
+#: lib/web/components/rules_display_live.sface:17
+#, elixir-autogen, elixir-format
+msgid "Rules"
+msgstr "規則"
+
+#: lib/web/components/rules_builder_live.sface:11
+#, elixir-autogen, elixir-format
+msgid "Rules Template"
+msgstr "規則範本"
+
+#: lib/web/components/rules_custom_rule_live.sface:33 lib/web/components/rules_template_rule_live.sface:57
+#, elixir-autogen, elixir-format
+msgid "Save"
+msgstr "儲存"
+
+#: lib/web/components/rules_builder_live.sface:125
+#, elixir-autogen, elixir-format
+msgid "Save template"
+msgstr "儲存範本"
+
+#: lib/web/components/rules_builder_live.sface:24
+#, elixir-autogen, elixir-format
+msgid "Select which rules apply and how each one is enforced."
+msgstr "選擇適用的規則及各項規則的執行方式。"
+
+#: lib/web/components/rules_builder_live.sface:43
+#, elixir-autogen, elixir-format
+msgid "Selected rules"
+msgstr "已選規則"
+
+#: lib/web/components/settings/instance_rules_live.ex:7 lib/web/components/settings/instance_rules_live.ex:7 lib/web/components/settings/instance_rules_live.ex:7
+#, elixir-autogen, elixir-format
+msgid "Set the active rules for this instance"
+msgstr "設定本站採用的規則"
+
+#: lib/web/components/rules_builder_live.ex:269
+#, elixir-autogen, elixir-format
+msgid "Template saved"
+msgstr "已儲存範本"
+
+#: lib/web/components/rules_section_live.sface:20
+#, elixir-autogen, elixir-format
+msgid "none selected"
+msgstr "尚未選取"
+
+#: lib/web/components/rules_section_live.sface:119 lib/web/components/rules_template_rule_live.sface:12
+#, elixir-autogen, elixir-format
+msgid "qualifier"
+msgstr "限定條件"
+
+#: lib/web/components/rules_section_live.sface:22
+#, elixir-autogen, elixir-format
+msgid "selected"
+msgstr "已選取"
+
+#: lib/web/components/rules_section_live.sface:25
+#, elixir-autogen, elixir-format
+msgid "%{count} rule"
+msgid_plural "%{count} rules"
+msgstr[0] "%{count} 條規則"
+
+msgid "AI-generated media"
+msgstr "AI 生成媒體"
+
+msgid "AI-generated media, attribution, and copyright"
+msgstr "AI 生成媒體、署名與著作權"
+
+msgid "Adult / explicit content rules"
+msgstr "成人與露骨內容規範"
+
+msgid "Adult content is allowed if labeled"
+msgstr "成人內容須加註標示才能發布"
+
+msgid "Affiliate links"
+msgstr "聯盟行銷連結"
+
+msgid "Alt text for image posts"
+msgstr "圖片貼文的替代文字"
+
+msgid "Authenticity and account integrity"
+msgstr "身分真實性與帳號誠信"
+
+msgid "Be respectful to other members"
+msgstr "尊重其他成員"
+
+msgid "Bot accounts"
+msgstr "機器人帳號"
+
+msgid "Civility & good-faith participation"
+msgstr "禮貌與善意參與"
+
+msgid "Commercial advertising"
+msgstr "商業廣告"
+
+msgid "Content warning for disturbing or traumatic topics"
+msgstr "令人不安或可能引發創傷的主題須加註內容警告"
+
+msgid "Content warning for graphic violence / gore"
+msgstr "血腥或暴力畫面須加註內容警告"
+
+msgid "Content warning for sexual content"
+msgstr "性相關內容須加註內容警告"
+
+msgid "Content warning for spoilers"
+msgstr "劇透須加註內容警告"
+
+msgid "Content warnings & sensitive media labeling"
+msgstr "內容警告與敏感媒體標示"
+
+msgid "Credit original creators"
+msgstr "註明原創作者"
+
+msgid "Discrimination and hateful conduct"
+msgstr "歧視與仇恨行為"
+
+msgid "Edit the template of rules that communities can choose from"
+msgstr "編輯供社群選用的規範範本"
+
+msgid "Explicit sexual content"
+msgstr "露骨性內容"
+
+msgid "Extremist propaganda"
+msgstr "極端主義宣傳"
+
+msgid "Fanworks / derivatives must be credited where relevant"
+msgstr "同人或衍生作品應註明相關原作者"
+
+msgid "Fundraising or donation requests"
+msgstr "募資或捐款請求"
+
+msgid "Harassment and personal safety"
+msgstr "騷擾與人身安全"
+
+msgid "Illegal / jurisdiction-specific prohibited content"
+msgstr "違法或特定司法管轄區禁止的內容"
+
+msgid "Instance access & onboarding constraints"
+msgstr "站台存取與加入條件"
+
+msgid "Mass-following or mass-replying"
+msgstr "大量追蹤或回覆"
+
+msgid "NSFW avatars / header images"
+msgstr "不宜在公開場合顯示的頭像或封面"
+
+msgid "No AI impersonation of real people"
+msgstr "禁止使用 AI 冒充真人"
+
+msgid "No Islamophobia"
+msgstr "禁止仇視或歧視穆斯林"
+
+msgid "No ableism"
+msgstr "禁止歧視身心障礙者"
+
+msgid "No antisemitism"
+msgstr "禁止反猶太主義"
+
+msgid "No block evasion"
+msgstr "禁止規避封鎖"
+
+msgid "No bullying"
+msgstr "禁止霸凌"
+
+msgid "No casteism"
+msgstr "禁止種姓歧視"
+
+msgid "No copyright infringement"
+msgstr "禁止侵害著作權"
+
+msgid "No dehumanizing language toward protected groups"
+msgstr "禁止以貶低人格的言詞描述受保護群體"
+
+msgid "No dogpiling"
+msgstr "禁止集體圍攻"
+
+msgid "No doxxing"
+msgstr "禁止公開他人個資"
+
+msgid "No harassment"
+msgstr "禁止騷擾"
+
+msgid "No hate speech"
+msgstr "禁止仇恨言論"
+
+msgid "No homophobia"
+msgstr "禁止恐同言行"
+
+msgid "No illegal content under applicable local law"
+msgstr "禁止發布違反當地適用法律的內容"
+
+msgid "No impersonation"
+msgstr "禁止冒充他人"
+
+msgid "No misinformation / fake news"
+msgstr "禁止不實資訊或假新聞"
+
+msgid "No personal attacks or insults"
+msgstr "禁止人身攻擊或侮辱"
+
+msgid "No posting private information without consent"
+msgstr "未經同意不得發布私人資訊"
+
+msgid "No racism"
+msgstr "禁止種族歧視"
+
+msgid "No repeated unwanted contact"
+msgstr "禁止在對方拒絕後反覆聯絡"
+
+msgid "No reposting without permission"
+msgstr "未經許可不得轉載"
+
+msgid "No scraped or stolen creative work"
+msgstr "禁止擅自擷取或盜用他人作品"
+
+msgid "No sexism or misogyny"
+msgstr "禁止性別歧視或厭女言行"
+
+msgid "No spam"
+msgstr "禁止垃圾訊息"
+
+msgid "No stalking"
+msgstr "禁止跟蹤"
+
+msgid "No targeted misgendering or deadnaming"
+msgstr "禁止刻意以錯誤性別或舊名稱呼他人"
+
+msgid "No threats or intimidation"
+msgstr "禁止威脅或恐嚇"
+
+msgid "No transphobia"
+msgstr "禁止仇視跨性別者"
+
+msgid "No trolling, flamebait, or deliberately disruptive behavior"
+msgstr "禁止挑釁、引戰或蓄意擾亂秩序"
+
+msgid "No unwanted sexual advances"
+msgstr "禁止違反對方意願的性示好"
+
+msgid "No xenophobia"
+msgstr "禁止排外言行"
+
+msgid "Non-consensual sexual content"
+msgstr "未經同意的性相關內容"
+
+msgid "Nudity"
+msgstr "裸露內容"
+
+msgid "Parody accounts"
+msgstr "戲仿帳號"
+
+msgid "Personal project / non-commercial / non-profit promotion"
+msgstr "個人專案、非商業或非營利宣傳"
+
+msgid "Primary language expectation"
+msgstr "主要使用語言要求"
+
+msgid "Real-person explicit content"
+msgstr "真人露骨內容"
+
+msgid "Registrations are manually reviewed"
+msgstr "註冊申請由人工審核"
+
+msgid "Respect moderator instructions & Code of Conduct"
+msgstr "遵守管理員指示與行為準則"
+
+msgid "Respect names, pronouns, and boundaries"
+msgstr "尊重他人姓名、代名詞與個人界線"
+
+msgid "Revenge porn / intimate media"
+msgstr "報復性色情與私密影像"
+
+msgid "SEO / link-farming accounts"
+msgstr "搜尋引擎最佳化或大量交換連結的帳號"
+
+msgid "Self-harm / suicidal content"
+msgstr "自傷或自殺相關內容"
+
+msgid "Sexualized depictions of minors"
+msgstr "將未成年人性化的描繪"
+
+msgid "Spam, advertising, and platform misuse"
+msgstr "垃圾訊息、廣告與平台濫用"
+
+msgid "Terrorist content"
+msgstr "恐怖主義內容"
+
+msgid "This server is for a specific community or interest"
+msgstr "本站服務特定社群或興趣群體"
+
+msgid "Unsolicited advertising & unsolicited DMs for promotion"
+msgstr "未經同意的廣告與推銷私訊"
+
+msgid "Users must be 18+"
+msgstr "使用者須年滿 18 歲"
+
+msgid "Users must complete profile information"
+msgstr "使用者須填妥個人檔案"
+
+msgid "Users must provide a reason for joining"
+msgstr "使用者須提供加入理由"
+
+msgid "Violence, threats, extremism, and self-harm"
+msgstr "暴力、威脅、極端主義與自傷"
+
+msgid "Violent content"
+msgstr "暴力內容"
+
+msgid "All rules"
+msgstr "所有規範"
+
+msgid "Community rules"
+msgstr "社群規範"
+
+msgid "Read the full code of conduct"
+msgstr "閱讀完整行為準則"
+
+msgid "Show all %{count} rules"
+msgstr "顯示全部 %{count} 條規範"
+
+msgid "Show fewer"
+msgstr "顯示較少"
+
+msgid "text"
+msgstr "文字"

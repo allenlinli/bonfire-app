@@ -1,0 +1,2634 @@
+#  This file is a PO Template file.
+#
+#  "msgid"s here are often extracted from source code.
+#  Add new messages manually only if they're dynamic
+#  messages that can't be statically extracted.
+#
+#  Run "mix gettext.extract" to bring this file up to
+#  date. Leave "msgstr"s empty as changing them here has no
+#  effect: edit them in PO (.po) files instead.
+#
+# Translators:
+# Poesty Li, 2026
+# Mayel de Borniol, 2026
+#
+msgid ""
+msgstr ""
+"Last-Translator: Mayel de Borniol, 2026\n"
+"Language-Team: Chinese (Taiwan) (https://app.transifex.com/bonfire/teams/138385/zh_TW/)\n"
+"Language: zh_TW\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: lib/runtime_config.ex:860
+#, elixir-autogen, elixir-format
+msgid "(Curated activities)"
+msgstr "（精選活動）"
+
+#: lib/runtime_config.ex:689
+#, elixir-autogen, elixir-format
+msgid "A specific user's activities"
+msgstr "指定使用者的動態"
+
+#: lib/runtime_config.ex:660
+#, elixir-autogen, elixir-format
+msgid "Activities I've shared"
+msgstr "我分享的活動"
+
+#: lib/runtime_config.ex:467
+#, elixir-autogen, elixir-format
+msgid "Activities from the fediverse"
+msgstr "來自聯邦宇宙的動態"
+
+#: lib/runtime_config.ex:846
+#, elixir-autogen, elixir-format
+msgid "Activities with a specific @ mention"
+msgstr "提及指定 @帳號的動態"
+
+#: lib/runtime_config.ex:838
+#, elixir-autogen, elixir-format
+msgid "Activities with a specific hashtag"
+msgstr "帶特定標籤的活動"
+
+#: lib/runtime_config.ex:398 lib/runtime_config.ex:429
+#, elixir-autogen, elixir-format
+msgid "All activities"
+msgstr "所有活動"
+
+#: lib/runtime_config.ex:752
+#, elixir-autogen, elixir-format
+msgid "All known articles"
+msgstr "所有已知文章"
+
+#: lib/runtime_config.ex:869
+#, elixir-autogen, elixir-format
+msgid "All known books"
+msgstr "所有已知書籍"
+
+#: lib/runtime_config.ex:781
+#, elixir-autogen, elixir-format
+msgid "All known research publications"
+msgstr "所有已知研究文獻"
+
+#: lib/runtime_config.ex:1085
+#, elixir-autogen, elixir-format
+msgid "All media shared on the local instance"
+msgstr "本站分享的所有媒體"
+
+#: lib/requests.ex:97 lib/requests.ex:97 lib/requests.ex:97
+#, elixir-autogen, elixir-format
+msgid "An error occurred while accepting the request"
+msgstr "接受請求時發生錯誤"
+
+#: lib/runtime_config.ex:750 lib/runtime_config.ex:761
+#, elixir-autogen, elixir-format
+msgid "Articles"
+msgstr "文章"
+
+#: lib/import.ex:956
+#, elixir-autogen, elixir-format
+msgid "Automatically fetch replies when importing posts."
+msgstr "匯入貼文時自動獲取回覆。"
+
+#. URLs: https://campground.bonfire.cafe/settings/instance/extensions
+#: lib/integration.ex:14 lib/integration.ex:14
+#, elixir-autogen, elixir-format
+msgid "Basic social networking functionality, such as feeds and discussions."
+msgstr "基礎社交功能，如動態和討論。"
+
+#: lib/runtime_config.ex:612
+#, elixir-autogen, elixir-format
+msgid "Bookmarked"
+msgstr "書籤"
+
+#: lib/runtime_config.ex:625
+#, elixir-autogen, elixir-format
+msgid "Bookmarks"
+msgstr "書籤"
+
+#: lib/runtime_config.ex:867 lib/runtime_config.ex:878
+#, elixir-autogen, elixir-format
+msgid "Books"
+msgstr "書籍"
+
+#: lib/runtime_config.ex:658 lib/runtime_config.ex:679
+#, elixir-autogen, elixir-format
+msgid "Boosted"
+msgstr "已助推"
+
+#: lib/runtime_config.ex:614
+#, elixir-autogen, elixir-format
+msgid "Content I've bookmarked"
+msgstr "我收藏的內容"
+
+#: lib/runtime_config.ex:930
+#, elixir-autogen, elixir-format
+msgid "Content I've flagged"
+msgstr "我檢舉的內容"
+
+#: lib/runtime_config.ex:967
+#, elixir-autogen, elixir-format
+msgid "Content flagged by anyone (for mods only)"
+msgstr "所有人檢舉的內容（僅限管理員）"
+
+#. URLs: https://campground.bonfire.cafe/messages
+#. https://campground.bonfire.cafe/events
+#. https://campground.bonfire.cafe/feed/my
+#. https://campground.bonfire.cafe/dashboard
+#: lib/feeds/feed_loader.ex:2659
+#, elixir-autogen, elixir-format
+msgid "Context Preload Rules"
+msgstr "上下文預先載入規則"
+
+#. URLs: https://campground.bonfire.cafe/post/01M941YNZH6DQK9FDB61RX61CA
+#. https://campground.bonfire.cafe/group/Open_elsewhere
+#. https://campground.bonfire.cafe/post/01M968GNH699245TB04W98DA88
+#. https://campground.bonfire.cafe/post/01M985M8G7FABTNJBF0TJ7N5G6
+#: lib/quotes.ex:888
+#, elixir-autogen, elixir-format
+msgid "Could not federate the quote request"
+msgstr "無法聯合引用請求"
+
+#: lib/runtime_config.ex:852
+#, elixir-autogen, elixir-format
+msgid "Curated"
+msgstr "精選"
+
+#: lib/runtime_config.ex:854
+#, elixir-autogen, elixir-format
+msgid "Curated activities"
+msgstr "精選活動"
+
+#: lib/runtime_config.ex:559
+#, elixir-autogen, elixir-format
+msgid "Did you know you can customise which activities you want to be notified for in your settings ?"
+msgstr "您知道可以在設定中自定義接收哪些活動的通知嗎？"
+
+#: lib/runtime_config.ex:888 lib/runtime_config.ex:899
+#, elixir-autogen, elixir-format
+msgid "Events"
+msgstr "活動"
+
+#: lib/runtime_config.ex:890
+#, elixir-autogen, elixir-format
+msgid "Events and gatherings"
+msgstr "活動與聚會"
+
+#: lib/runtime_config.ex:396
+#, elixir-autogen, elixir-format
+msgid "Explore"
+msgstr "探索"
+
+#: lib/runtime_config.ex:407
+#, elixir-autogen, elixir-format
+msgid "Explore activities"
+msgstr "探索動態"
+
+#: lib/runtime_config.ex:449
+#, elixir-autogen, elixir-format
+msgid "Explore local activities"
+msgstr "本站動態"
+
+#. URLs: https://campground.bonfire.cafe/feed/my
+#. https://campground.bonfire.cafe/dashboard
+#. https://campground.bonfire.cafe/feed/local https://campground.bonfire.cafe/
+#: lib/feeds/feed_loader.ex:2822
+#, elixir-autogen, elixir-format
+msgid "Feed Preload Presets"
+msgstr "動態預先載入預設"
+
+#. URLs: https://campground.bonfire.cafe/feed/my
+#. https://campground.bonfire.cafe/dashboard
+#. https://campground.bonfire.cafe/feed/local https://campground.bonfire.cafe/
+#: lib/feeds/feeds.ex:70 lib/feeds/feeds.ex:75
+#, elixir-autogen, elixir-format
+msgid "Feed Presets"
+msgstr "動態預設"
+
+#. URLs: https://campground.bonfire.cafe/feed/my
+#. https://campground.bonfire.cafe/dashboard
+#. https://campground.bonfire.cafe/feed/local https://campground.bonfire.cafe/
+#: lib/feeds/feed_loader.ex:543 lib/feeds/feed_loader.ex:550
+#, elixir-autogen, elixir-format
+msgid "Feeds"
+msgstr "動態"
+
+#: lib/import.ex:955
+#, elixir-autogen, elixir-format
+msgid "Fetch thread replies on import"
+msgstr "匯入時獲取主題回覆"
+
+#: lib/runtime_config.ex:928
+#, elixir-autogen, elixir-format
+msgid "Flagged"
+msgstr "已標記"
+
+#: lib/runtime_config.ex:965
+#, elixir-autogen, elixir-format
+msgid "Flagged (all)"
+msgstr "已標記（全部）"
+
+#: lib/runtime_config.ex:701
+#, elixir-autogen, elixir-format
+msgid "Followers"
+msgstr "關注者"
+
+#: lib/runtime_config.ex:703
+#, elixir-autogen, elixir-format
+msgid "Followers of a specific user"
+msgstr "指定使用者的追蹤者"
+
+#: lib/runtime_config.ex:378 lib/runtime_config.ex:391 lib/runtime_config.ex:709
+#, elixir-autogen, elixir-format
+msgid "Following"
+msgstr "追蹤中"
+
+#: lib/runtime_config.ex:836
+#, elixir-autogen, elixir-format
+msgid "Hashtag"
+msgstr "主題標籤"
+
+#: lib/runtime_config.ex:627
+#, elixir-autogen, elixir-format
+msgid "Have you not bookmarked anything yet?"
+msgstr "尚未收藏任何內容？"
+
+#: lib/runtime_config.ex:681
+#, elixir-autogen, elixir-format
+msgid "Have you not boosted anything yet?"
+msgstr "尚未轉發任何內容？"
+
+#: lib/runtime_config.ex:608
+#, elixir-autogen, elixir-format
+msgid "Have you not liked anything yet?"
+msgstr "尚未按讚任何內容？"
+
+#. URLs: https://campground.bonfire.cafe/feed/local
+#. https://campground.bonfire.cafe/notifications
+#. https://campground.bonfire.cafe/feed
+#. https://campground.bonfire.cafe/feed/my
+#: lib/feeds/feeds.ex:964 lib/feeds/feeds.ex:964 lib/feeds/feeds.ex:964
+#, elixir-autogen, elixir-format
+msgid "Include Followed Categories"
+msgstr "包含關注的分類"
+
+#. URLs: https://campground.bonfire.cafe/feed/local
+#. https://campground.bonfire.cafe/notifications
+#. https://campground.bonfire.cafe/feed
+#. https://campground.bonfire.cafe/feed/my
+#: lib/feeds/feeds.ex:948 lib/feeds/feeds.ex:948 lib/feeds/feeds.ex:948
+#, elixir-autogen, elixir-format
+msgid "Include Notifications"
+msgstr "包含通知"
+
+#. URLs: https://campground.bonfire.cafe/feed/local
+#. https://campground.bonfire.cafe/notifications
+#. https://campground.bonfire.cafe/feed
+#. https://campground.bonfire.cafe/feed/my
+#: lib/feeds/feeds.ex:965 lib/feeds/feeds.ex:965 lib/feeds/feeds.ex:965
+#, elixir-autogen, elixir-format
+msgid "Include content from categories you follow in your feed."
+msgstr "在動態中包含您關注的分類內容。"
+
+#. URLs: https://campground.bonfire.cafe/feed/local
+#. https://campground.bonfire.cafe/notifications
+#. https://campground.bonfire.cafe/feed
+#. https://campground.bonfire.cafe/feed/my
+#: lib/feeds/feeds.ex:937 lib/feeds/feeds.ex:937 lib/feeds/feeds.ex:937
+#, elixir-autogen, elixir-format
+msgid "Include my content"
+msgstr "包含我的內容"
+
+#. URLs: https://campground.bonfire.cafe/feed/local
+#. https://campground.bonfire.cafe/notifications
+#. https://campground.bonfire.cafe/feed
+#. https://campground.bonfire.cafe/feed/my
+#: lib/feeds/feeds.ex:938 lib/feeds/feeds.ex:938 lib/feeds/feeds.ex:938
+#, elixir-autogen, elixir-format
+msgid "Include my own posts in your feed."
+msgstr "在動態中包含您自己的貼文。"
+
+#. URLs: https://campground.bonfire.cafe/feed/local
+#. https://campground.bonfire.cafe/notifications
+#. https://campground.bonfire.cafe/feed
+#. https://campground.bonfire.cafe/feed/my
+#: lib/feeds/feeds.ex:949 lib/feeds/feeds.ex:949 lib/feeds/feeds.ex:949
+#, elixir-autogen, elixir-format
+msgid "Include notifications in my main feed."
+msgstr "在主動態中包含通知。"
+
+#: lib/runtime_config.ex:410
+#, elixir-autogen, elixir-format
+msgid "It seems like the paint is still fresh and there are no activities to explore..."
+msgstr "看起來這裡還沒有活動可供探索..."
+
+#: lib/runtime_config.ex:451
+#, elixir-autogen, elixir-format
+msgid "It seems like the paint is still fresh on this instance..."
+msgstr "看起來這個站台剛剛建立..."
+
+#: lib/runtime_config.ex:470
+#, elixir-autogen, elixir-format
+msgid "It seems you and other local users do not follow anyone on a different federated instance"
+msgstr "看起來您和其他本地使用者尚未關注其他聯邦站台的使用者"
+
+#: lib/runtime_config.ex:585
+#, elixir-autogen, elixir-format
+msgid "Liked"
+msgstr "已按讚"
+
+#: lib/runtime_config.ex:606
+#, elixir-autogen, elixir-format
+msgid "Likes"
+msgstr "按讚"
+
+#: lib/runtime_config.ex:437
+#, elixir-autogen, elixir-format
+msgid "Local"
+msgstr "本站"
+
+#: lib/runtime_config.ex:1083
+#, elixir-autogen, elixir-format
+msgid "Local Media"
+msgstr "本地媒體"
+
+#: lib/runtime_config.ex:50 lib/runtime_config.ex:844
+#, elixir-autogen, elixir-format
+msgid "Mentions"
+msgstr "提及"
+
+#: lib/runtime_config.ex:762
+#, elixir-autogen, elixir-format
+msgid "No articles found"
+msgstr "未找到文章"
+
+#: lib/runtime_config.ex:879
+#, elixir-autogen, elixir-format
+msgid "No books found"
+msgstr "未找到書籍"
+
+#: lib/runtime_config.ex:900
+#, elixir-autogen, elixir-format
+msgid "No events found"
+msgstr "未找到活動"
+
+#: lib/runtime_config.ex:922
+#, elixir-autogen, elixir-format
+msgid "No polls yet"
+msgstr "尚無投票"
+
+#: lib/runtime_config.ex:862
+#, elixir-autogen, elixir-format
+msgid "Nothing curated yet?"
+msgstr "尚無精選內容？"
+
+#: lib/runtime_config.ex:537 lib/runtime_config.ex:556
+#, elixir-autogen, elixir-format
+msgid "Notifications"
+msgstr "通知"
+
+#: lib/runtime_config.ex:539
+#, elixir-autogen, elixir-format
+msgid "Notifications for me"
+msgstr "我的通知"
+
+#: lib/objects.ex:869 lib/objects.ex:869 lib/objects.ex:869
+#, elixir-autogen, elixir-format
+msgid "Object not found or you have no permission to delete it"
+msgstr "未找到物件或您無權刪除"
+
+#. URLs: https://campground.bonfire.cafe/feed/my
+#. https://campground.bonfire.cafe/dashboard
+#. https://campground.bonfire.cafe/feed/local https://campground.bonfire.cafe/
+#: lib/feeds/feed_loader.ex:551
+#, elixir-autogen, elixir-format
+msgid "Object types to exclude by default"
+msgstr "預設排除的物件型別"
+
+#: lib/runtime_config.ex:652
+#, elixir-autogen, elixir-format
+msgid "Pending requests for me"
+msgstr "我的待處理請求"
+
+#: lib/runtime_config.ex:909 lib/runtime_config.ex:921
+#, elixir-autogen, elixir-format
+msgid "Polls"
+msgstr "投票"
+
+#: lib/runtime_config.ex:911
+#, elixir-autogen, elixir-format
+msgid "Polls and group decisions"
+msgstr "投票與群組決策"
+
+#: lib/runtime_config.ex:740
+#, elixir-autogen, elixir-format
+msgid "Posts"
+msgstr "貼文"
+
+#: lib/runtime_config.ex:741
+#, elixir-autogen, elixir-format
+msgid "Posts (not including replies)"
+msgstr "貼文（不含回覆）"
+
+#: lib/runtime_config.ex:719
+#, elixir-autogen, elixir-format
+msgid "Posts by a specific user"
+msgstr "指定使用者的貼文"
+
+#. URLs: https://campground.bonfire.cafe/events
+#. https://campground.bonfire.cafe/dashboard
+#. https://campground.bonfire.cafe/feed/local https://campground.bonfire.cafe/
+#: lib/feeds/feeds.ex:76
+#, elixir-autogen, elixir-format
+msgid "Predefined feed configurations available to users."
+msgstr "使用者可用的預定義動態配置。"
+
+#. URLs: https://campground.bonfire.cafe/notifications
+#. https://campground.bonfire.cafe/events
+#. https://campground.bonfire.cafe/feed/my
+#. https://campground.bonfire.cafe/dashboard
+#: lib/feeds/feeds.ex:71
+#, elixir-autogen, elixir-format
+msgid "Predefined feed configurations."
+msgstr "預定義動態配置。"
+
+#. URLs: https://campground.bonfire.cafe/feed/my
+#. https://campground.bonfire.cafe/dashboard
+#. https://campground.bonfire.cafe/feed/local https://campground.bonfire.cafe/
+#: lib/feeds/feed_loader.ex:2823
+#, elixir-autogen, elixir-format
+msgid "Predefined preload settings for feeds (technical setting)."
+msgstr "動態的預定義預先載入設定（技術設定）。"
+
+#. URLs: https://campground.bonfire.cafe/feed/my
+#. https://campground.bonfire.cafe/dashboard
+#. https://campground.bonfire.cafe/feed/local https://campground.bonfire.cafe/
+#: lib/feeds/feed_loader.ex:2651
+#, elixir-autogen, elixir-format
+msgid "Preload Rules"
+msgstr "預先載入規則"
+
+#: lib/runtime_config.ex:1010
+#, elixir-autogen, elixir-format
+msgid "Recent discussions"
+msgstr "近期討論"
+
+#: lib/runtime_config.ex:456
+#, elixir-autogen, elixir-format
+msgid "Remote"
+msgstr "遠端"
+
+#: lib/runtime_config.ex:458
+#, elixir-autogen, elixir-format
+msgid "Remote activities from other federated instances"
+msgstr "來自其它聯邦站台的遠端活動"
+
+#: lib/runtime_config.ex:93 lib/runtime_config.ex:650
+#, elixir-autogen, elixir-format
+msgid "Requests"
+msgstr "請求"
+
+#: lib/runtime_config.ex:779
+#, elixir-autogen, elixir-format
+msgid "Research"
+msgstr "研究"
+
+#. URLs: https://campground.bonfire.cafe/messages
+#. https://campground.bonfire.cafe/events
+#. https://campground.bonfire.cafe/feed/my
+#. https://campground.bonfire.cafe/dashboard
+#: lib/feeds/feed_loader.ex:2660
+#, elixir-autogen, elixir-format
+msgid "Rules for preloading data based on context (technical setting)."
+msgstr "基於上下文的預先載入資料規則（技術設定）。"
+
+#. URLs: https://campground.bonfire.cafe/feed/my
+#. https://campground.bonfire.cafe/dashboard
+#. https://campground.bonfire.cafe/feed/local https://campground.bonfire.cafe/
+#: lib/feeds/feed_loader.ex:2652
+#, elixir-autogen, elixir-format
+msgid "Rules for preloading data based on filters (technical setting)."
+msgstr "基於篩選器的預先載入資料規則（技術設定）。"
+
+#. URLs: https://campground.bonfire.cafe/settings/instance/extensions
+#: lib/integration.ex:11
+#, elixir-autogen, elixir-format
+msgid "Social"
+msgstr "社群"
+
+#: lib/objects.ex:1814
+#, elixir-autogen, elixir-format
+msgid "Sorry, that language code is not supported, please select another or ask the instance operators or app maintainers if they can add it."
+msgstr "目前不支援此語言代碼。請選擇其他語言，或洽詢站台營運者或應用程式維護者能否新增。"
+
+#: lib/boosts.ex:127 lib/boosts.ex:127 lib/boosts.ex:145 lib/boosts.ex:145
+#, elixir-autogen, elixir-format
+msgid "Sorry, you cannot boost this"
+msgstr "抱歉，您無法轉發此內容"
+
+#: lib/activities.ex:1831
+#, elixir-autogen, elixir-format
+msgid "Sorry, you cannot currently combine these filters (%{types_list}), please try removing the last filter you added."
+msgstr "抱歉，當前無法組合這些篩選條件（%{types_list}），請嘗試移除您最後新增的篩選條件。"
+
+#: lib/pins.ex:332 lib/pins.ex:332 lib/pins.ex:349 lib/pins.ex:349 lib/pins.ex:363 lib/pins.ex:363
+#, elixir-autogen, elixir-format
+msgid "Sorry, you cannot pin this"
+msgstr "抱歉，您無法置頂此內容"
+
+#: lib/pins.ex:325 lib/pins.ex:325 lib/pins.ex:462 lib/pins.ex:462
+#, elixir-autogen, elixir-format
+msgid "Sorry, you cannot pin to the instance"
+msgstr "抱歉，您無法在站台中置頂"
+
+#: lib/likes.ex:172 lib/likes.ex:172 lib/likes.ex:190 lib/likes.ex:190
+#, elixir-autogen, elixir-format
+msgid "Sorry, you cannot react to this"
+msgstr "抱歉，您無法回應此內容"
+
+#. URLs: https://campground.bonfire.cafe/feed/my
+#. https://campground.bonfire.cafe/dashboard
+#. https://campground.bonfire.cafe/feed/local https://campground.bonfire.cafe/
+#: lib/feeds/feed_loader.ex:840 lib/feeds/feed_loader.ex:840 lib/feeds/feed_loader.ex:840
+#, elixir-autogen, elixir-format
+msgid "Technical setting for query performance optimization."
+msgstr "用於查詢效能最佳化的技術設定。"
+
+#: lib/runtime_config.ex:408
+#, elixir-autogen, elixir-format
+msgid "There are no activities to explore"
+msgstr "暫無動態可探索"
+
+#: lib/runtime_config.ex:764
+#, elixir-autogen, elixir-format
+msgid "There are no known articles to show. Articles from other federated platforms like WriteFreely or Ghost will appear here."
+msgstr "暫無已知文章可顯示。來自其它聯邦平臺（如 WriteFreely 或 Ghost）的文章將在此處展示。"
+
+#: lib/runtime_config.ex:881
+#, elixir-autogen, elixir-format
+msgid "There are no known books to show. Books from other federated platforms like BookWyrm will appear here."
+msgstr "暫無已知書籍可顯示。來自其它聯邦平臺（如 BookWyrm）的書籍將在此處展示。"
+
+#: lib/runtime_config.ex:923
+#, elixir-autogen, elixir-format
+msgid "There are no polls to show. Create one to start a vote!"
+msgstr "目前沒有投票。建立一個投票吧！"
+
+#: lib/runtime_config.ex:902
+#, elixir-autogen, elixir-format
+msgid "There are no upcoming events to show. Events from other federated platforms like Mobilizon will appear here."
+msgstr "暫無即將舉辦的活動。來自其它聯邦平臺（如 Mobilizon）的活動將在此處展示。"
+
+#: lib/runtime_config.ex:587
+#, elixir-autogen, elixir-format
+msgid "Things I've liked"
+msgstr "我點讚的內容"
+
+#: lib/runtime_config.ex:1012
+#, elixir-autogen, elixir-format
+msgid "Threads sorted by most recent activity"
+msgstr "依最新動態排序的討論串"
+
+#: lib/runtime_config.ex:994
+#, elixir-autogen, elixir-format
+msgid "Top discussions"
+msgstr "熱門討論"
+
+#. URLs: https://campground.bonfire.cafe/feed/my
+#. https://campground.bonfire.cafe/dashboard
+#. https://campground.bonfire.cafe/feed/local https://campground.bonfire.cafe/
+#: lib/feeds/feed_loader.ex:839 lib/feeds/feed_loader.ex:839 lib/feeds/feed_loader.ex:839
+#, elixir-autogen, elixir-format
+msgid "Use Deferred Joins"
+msgstr "使用延遲連線"
+
+#: lib/runtime_config.ex:687
+#, elixir-autogen, elixir-format
+msgid "User activities"
+msgstr "使用者動態"
+
+#: lib/runtime_config.ex:717
+#, elixir-autogen, elixir-format
+msgid "User posts"
+msgstr "使用者貼文"
+
+#: lib/runtime_config.ex:711
+#, elixir-autogen, elixir-format
+msgid "Users followed by a specific user"
+msgstr "指定使用者追蹤的人"
+
+#. URLs: https://campground.bonfire.cafe/feed/my
+#. https://campground.bonfire.cafe/dashboard
+#. https://campground.bonfire.cafe/feed/local https://campground.bonfire.cafe/
+#: lib/feeds/feed_loader.ex:544
+#, elixir-autogen, elixir-format
+msgid "Verbs to exclude by default"
+msgstr "預設排除的動詞"
+
+#: lib/boosts.ex:180
+#, elixir-autogen, elixir-format
+msgid "You already boosted this recently."
+msgstr "您最近已經轉發過此內容。"
+
+#: lib/api/social_api_graphql.ex:1937 lib/import_ops.ex:137 lib/import_ops.ex:137 lib/import_ops.ex:148 lib/import_ops.ex:148
+#, elixir-autogen, elixir-format
+msgid "You already boosted this."
+msgstr "您已經轉發過此內容。"
+
+#: lib/runtime_config.ex:981
+#, elixir-autogen, elixir-format
+msgid "You have no flagged activities to review..."
+msgstr "您沒有待稽核的標記動態..."
+
+#: lib/runtime_config.ex:557
+#, elixir-autogen, elixir-format
+msgid "You have no notifications"
+msgstr "您沒有通知"
+
+#: lib/runtime_config.ex:944
+#, elixir-autogen, elixir-format
+msgid "You have not flagged any activities..."
+msgstr "您尚未標記任何動態..."
+
+#: lib/runtime_config.ex:468
+#, elixir-autogen, elixir-format
+msgid "Your fediverse feed is empty"
+msgstr "您的聯邦宇宙動態為空"
+
+#: lib/runtime_config.ex:450
+#, elixir-autogen, elixir-format
+msgid "Your local feed is empty"
+msgstr "您的本地動態為空"
+
+#. URLs: https://campground.bonfire.cafe/feed/local
+#. https://campground.bonfire.cafe/messages
+#. https://campground.bonfire.cafe/dashboard https://campground.bonfire.cafe/
+#: lib/activities.ex:482 lib/integration.ex:445
+#, elixir-autogen, elixir-format
+msgid "[Content blocked by filters]"
+msgstr "[內容已遭篩選條件封鎖]"
+
+#: lib/threads.ex:824
+#, elixir-autogen, elixir-format
+msgid "someone"
+msgstr "某人"
+
+#: lib/runtime_config.ex:501
+#, elixir-autogen, elixir-format
+msgid "Activities shared only with users of this instance (not federated out)"
+msgstr "只分享給本站使用者的動態（不會傳送至外站）"
+
+#: lib/runtime_config.ex:520
+#, elixir-autogen, elixir-format
+msgid "Activities shared with custom boundaries (e.g. specific circles)"
+msgstr "自訂權限範圍的動態（例如指定圈子）"
+
+#: lib/runtime_config.ex:417
+#, elixir-autogen, elixir-format
+msgid "All"
+msgstr "全部"
+
+#: lib/runtime_config.ex:530
+#, elixir-autogen, elixir-format
+msgid "Custom-boundary activities"
+msgstr "自訂權限範圍的動態"
+
+#: lib/runtime_config.ex:419
+#, elixir-autogen, elixir-format
+msgid "Every activity I can see"
+msgstr "我能查看的所有動態"
+
+#: lib/runtime_config.ex:432
+#, elixir-autogen, elixir-format
+msgid "It seems like the paint is still fresh and there are no activities..."
+msgstr "這裡剛開張，還沒有動態…"
+
+#: lib/runtime_config.ex:532
+#, elixir-autogen, elixir-format
+msgid "It seems there are no activities yet..."
+msgstr "目前似乎還沒有動態…"
+
+#: lib/runtime_config.ex:513
+#, elixir-autogen, elixir-format
+msgid "It seems there are no local-only activities yet..."
+msgstr "目前還沒有僅限本站的動態…"
+
+#: lib/runtime_config.ex:493
+#, elixir-autogen, elixir-format
+msgid "It seems there are no public activities yet..."
+msgstr "目前還沒有公開動態…"
+
+#: lib/runtime_config.ex:498
+#, elixir-autogen, elixir-format
+msgid "Local-only"
+msgstr "僅限本站"
+
+#: lib/runtime_config.ex:511
+#, elixir-autogen, elixir-format
+msgid "Local-only activities"
+msgstr "僅限本站的動態"
+
+#: lib/objects.ex:1240 lib/objects.ex:1240 lib/objects.ex:1260 lib/objects.ex:1260
+#, elixir-autogen, elixir-format
+msgid "No object to share"
+msgstr "沒有可分享的項目"
+
+#: lib/runtime_config.ex:518
+#, elixir-autogen, elixir-format
+msgid "Non-public"
+msgstr "非公開"
+
+#: lib/objects.ex:1253 lib/objects.ex:1253 lib/objects.ex:1253
+#, elixir-autogen, elixir-format
+msgid "Not allowed"
+msgstr "不允許"
+
+#: lib/objects.ex:1250 lib/objects.ex:1250
+#, elixir-autogen, elixir-format
+msgid "Oops, an error occured when trying to share"
+msgstr "分享時發生錯誤"
+
+#: lib/runtime_config.ex:954
+#, elixir-autogen, elixir-format
+msgid "Popular discussions from the last day"
+msgstr "過去一天的熱門討論"
+
+#: lib/runtime_config.ex:479
+#, elixir-autogen, elixir-format
+msgid "Public"
+msgstr "公開"
+
+#: lib/runtime_config.ex:491
+#, elixir-autogen, elixir-format
+msgid "Public activities"
+msgstr "公開動態"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to boost"
+msgstr "請求轉發"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to create"
+msgstr "請求建立"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to delete"
+msgstr "請求刪除"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to edit"
+msgstr "請求編輯"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to flag"
+msgstr "請求檢舉"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to follow"
+msgstr "請求追蹤"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to join"
+msgstr "請求加入"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to like"
+msgstr "請求按讚"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to mention"
+msgstr "請求提及"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to message"
+msgstr "請求傳送訊息"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to read"
+msgstr "請求閱讀"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to reply"
+msgstr "請求回覆"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to request"
+msgstr "提出請求"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to see"
+msgstr "請求查看"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to tag"
+msgstr "請求加上標籤"
+
+#: lib/runtime_config.ex:482
+#, elixir-autogen, elixir-format
+msgid "Show only public activities (from this instance and the wider fediverse)"
+msgstr "只顯示公開動態（來自本站和聯邦宇宙）"
+
+#: lib/runtime_config.ex:430
+#, elixir-autogen, elixir-format
+msgid "There are no activities"
+msgstr "尚無動態"
+
+#: lib/runtime_config.ex:492
+#, elixir-autogen, elixir-format
+msgid "There are no public activities"
+msgstr "尚無公開動態"
+
+#: lib/runtime_config.ex:531
+#, elixir-autogen, elixir-format
+msgid "Your feed is empty"
+msgstr "您的動態為空"
+
+#: lib/runtime_config.ex:512
+#, elixir-autogen, elixir-format
+msgid "Your local-only feed is empty"
+msgstr "本站動態牆目前沒有內容"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "boosted"
+msgstr "已轉發"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "created"
+msgstr "已建立"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "deleted"
+msgstr "已刪除"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "edited"
+msgstr "已編輯"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "flagged"
+msgstr "已檢舉"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "followed"
+msgstr "已追蹤"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "joined"
+msgstr "已加入"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "liked"
+msgstr "已按讚"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "mentioned"
+msgstr "已提及"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "messaged"
+msgstr "已傳送訊息"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "read"
+msgstr "已閱讀"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "replied"
+msgstr "已回覆"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested"
+msgstr "已提出請求"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to boost"
+msgstr "已請求轉發"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to create"
+msgstr "已請求建立"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to delete"
+msgstr "已請求刪除"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to edit"
+msgstr "已請求編輯"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to flag"
+msgstr "已請求檢舉"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to follow"
+msgstr "已請求追蹤"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to join"
+msgstr "申請加入"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to like"
+msgstr "已請求按讚"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to mention"
+msgstr "已請求提及"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to message"
+msgstr "已請求傳送訊息"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to read"
+msgstr "已請求閱讀"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to reply"
+msgstr "已請求回覆"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to request"
+msgstr "已提出請求"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to see"
+msgstr "已請求查看"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to tag"
+msgstr "已請求加上標籤"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "saw"
+msgstr "已查看"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "tagged"
+msgstr "已加上標籤"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "Delete this activity"
+msgstr "刪除此動態"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "Delete this activity in feed"
+msgstr "從動態牆刪除此動態"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "Delete this bookmark"
+msgstr "刪除此書籤"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "Delete this boost"
+msgstr "刪除此轉發"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "Delete this federated object"
+msgstr "刪除此聯邦物件"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "Delete this feed"
+msgstr "刪除此動態牆"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "Delete this flag"
+msgstr "刪除此檢舉"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "Delete this like"
+msgstr "取消此次按讚"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "Delete this pin"
+msgstr "取消此釘選"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "Delete this reply in thread"
+msgstr "刪除討論串中的這則回覆"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "Delete this request"
+msgstr "刪除此請求"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "activity"
+msgstr "動態"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "activity in feed"
+msgstr "動態牆中的動態"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "bookmark"
+msgstr "書籤"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "boost"
+msgstr "轉發"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "federated object"
+msgstr "聯邦物件"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "feed"
+msgstr "動態牆"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "flag"
+msgstr "檢舉"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "like"
+msgstr "按讚"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "pin"
+msgstr "釘選"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "reply in thread"
+msgstr "討論串中的回覆"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "request"
+msgstr "請求"
+
+#. URLs: https://campground.bonfire.cafe/feed/my
+#. https://campground.bonfire.cafe/dashboard
+#. https://campground.bonfire.cafe/feed/local https://campground.bonfire.cafe/
+#: lib/components/boost/boost_action_live.sface:25 lib/components/boost/boost_action_live.sface:43
+#, elixir-autogen, elixir-format
+msgctxt "verb: action"
+msgid "Boost"
+msgstr "轉發"
+
+#. URLs: https://campground.bonfire.cafe/feed/my
+#. https://campground.bonfire.cafe/dashboard
+#. https://campground.bonfire.cafe/feed/local https://campground.bonfire.cafe/
+#: lib/components/like/like_action_live.sface:14 lib/components/like/like_action_live.sface:28 lib/components/like/like_action_live.sface:31 lib/components/like/like_action_live.sface:40 lib/components/like/like_action_live.sface:54 lib/components/like/like_action_live.sface:57 lib/components/like/like_action_live.sface:72 lib/components/like/like_action_live.sface:84 lib/components/like/like_action_live.sface:98 lib/components/like/like_action_live.sface:109
+#, elixir-autogen, elixir-format
+msgctxt "verb: action"
+msgid "Like"
+msgstr "按讚"
+
+#. URLs: https://campground.bonfire.cafe/feed/my
+#. https://campground.bonfire.cafe/dashboard
+#. https://campground.bonfire.cafe/feed/local https://campground.bonfire.cafe/
+#: lib/components/activity/actions/embed_actions_live.sface:42 lib/components/activity/actions/reply/reply_live.sface:13 lib/components/activity/actions/reply/reply_live.sface:16 lib/components/activity/actions/reply/reply_live.sface:69 lib/components/smart_input/input_controls_live.ex:134 lib/components/smart_input/smart_input_inline_live.sface:120 lib/components/smart_input/smart_input_inline_live.sface:137 lib/components/smart_input/smart_input_live.sface:297 lib/views/threads/embed_comments_live.sface:103
+#, elixir-autogen, elixir-format
+msgctxt "verb: action"
+msgid "Reply"
+msgstr "回覆"
+
+#: lib/runtime_config.ex:153
+#, elixir-autogen, elixir-format
+msgid "Boosts"
+msgstr "轉發"
+
+#: lib/runtime_config.ex:286
+#, elixir-autogen, elixir-format
+msgid "Hidden"
+msgstr "已隱藏"
+
+#. URLs: https://campground.bonfire.cafe/feed/my
+#. https://campground.bonfire.cafe/dashboard
+#. https://campground.bonfire.cafe/feed/local https://campground.bonfire.cafe/
+#: lib/activities.ex:3095
+#, elixir-autogen, elixir-format
+msgid "Kinds of object that count as something written rather than something created, besides posts."
+msgstr "除貼文外，哪些物件類型的動作應顯示為「撰寫」而非「建立」。"
+
+#: lib/runtime_config.ex:47
+#, elixir-autogen, elixir-format
+msgid "Latest"
+msgstr "最新"
+
+#: lib/runtime_config.ex:185
+#, elixir-autogen, elixir-format
+msgid "New followers"
+msgstr "新追蹤者"
+
+#. URLs: https://campground.bonfire.cafe/feed/my
+#. https://campground.bonfire.cafe/dashboard
+#. https://campground.bonfire.cafe/feed/local https://campground.bonfire.cafe/
+#: lib/notifications.ex:39
+#, elixir-autogen, elixir-format
+msgid "Notification categories"
+msgstr "通知分類"
+
+#: lib/runtime_config.ex:251
+#, elixir-autogen, elixir-format
+msgid "Other activity"
+msgstr "其他動態"
+
+#. URLs: https://campground.bonfire.cafe/feed/my
+#. https://campground.bonfire.cafe/dashboard
+#. https://campground.bonfire.cafe/feed/local https://campground.bonfire.cafe/
+#: lib/activities.ex:3093
+#, elixir-autogen, elixir-format
+msgid "Other written things"
+msgstr "其他文字內容"
+
+#: lib/runtime_config.ex:51
+#, elixir-autogen, elixir-format
+msgid "Posts that mention or address you"
+msgstr "提及你或發給你的貼文"
+
+#: lib/runtime_config.ex:218
+#, elixir-autogen, elixir-format
+msgid "Quotes"
+msgstr "引用"
+
+#. URLs: https://campground.bonfire.cafe/feed/my
+#. https://campground.bonfire.cafe/dashboard
+#. https://campground.bonfire.cafe/feed/local https://campground.bonfire.cafe/
+#: lib/notifications.ex:40
+#, elixir-autogen, elixir-format
+msgid "Which kinds of notification this instance distinguishes."
+msgstr "本站區分的通知類型。"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to quote"
+msgstr "已請求引用"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "responded"
+msgstr "已回應"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "sent"
+msgstr "已傳送"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "wrote"
+msgstr "寫道"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to annotate"
+msgstr "請求註解"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to assign"
+msgstr "請求指派"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to block"
+msgstr "請求封鎖"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to bookmark"
+msgstr "請求加入書籤"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to configure"
+msgstr "請求設定"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to describe"
+msgstr "請求描述"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to grant"
+msgstr "請求授權"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to invite"
+msgstr "請求邀請"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to label"
+msgstr "請求標記"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to mediate"
+msgstr "請求調解"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to pin"
+msgstr "請求釘選"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to quote"
+msgstr "請求引用"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to schedule"
+msgstr "請求排程"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to toggle"
+msgstr "請求切換"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to vote"
+msgstr "請求投票"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "annotated"
+msgstr "已註解"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "assigned"
+msgstr "已指派"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "blocked"
+msgstr "已封鎖"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "bookmarked"
+msgstr "已加入書籤"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "configured"
+msgstr "已設定"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "described"
+msgstr "已描述"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "granted"
+msgstr "已授權"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "invited"
+msgstr "已邀請"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "labelled"
+msgstr "已標記"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "mediated"
+msgstr "已調解"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "pinned"
+msgstr "已置頂"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "quoted"
+msgstr "已引用"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to annotate"
+msgstr "已請求註解"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to assign"
+msgstr "已請求指派"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to block"
+msgstr "已請求封鎖"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to bookmark"
+msgstr "已請求加入書籤"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to configure"
+msgstr "已請求設定"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to describe"
+msgstr "已請求描述"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to grant"
+msgstr "已請求授權"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to invite"
+msgstr "已請求邀請"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to label"
+msgstr "已請求標記"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to mediate"
+msgstr "已請求調解"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to pin"
+msgstr "已請求釘選"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to schedule"
+msgstr "已請求排程"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to toggle"
+msgstr "已請求切換"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to vote"
+msgstr "已請求投票"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "scheduled"
+msgstr "已排程"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "toggled"
+msgstr "已切換"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "voted"
+msgstr "已投票"
+
+#: lib/runtime_config.ex:246
+#, elixir-autogen, elixir-format
+msgid "Pins"
+msgstr "釘選項目"
+
+#: lib/runtime_config.ex:239
+#, elixir-autogen, elixir-format
+msgid "Poll votes"
+msgstr "投票紀錄"
+
+#: lib/runtime_config.ex:166
+#, elixir-autogen, elixir-format
+msgid "Reactions"
+msgstr "表情回應"
+
+#: lib/runtime_config.ex:154
+#, elixir-autogen, elixir-format
+msgid "boosted your activity"
+msgstr "轉發了你的動態"
+
+#: lib/runtime_config.ex:195
+#, elixir-autogen, elixir-format
+msgid "followed"
+msgstr "已追蹤"
+
+#: lib/runtime_config.ex:193
+#, elixir-autogen, elixir-format
+msgid "followed you"
+msgstr "關注了您"
+
+#: lib/runtime_config.ex:172
+#, elixir-autogen, elixir-format
+msgid "liked your activity"
+msgstr "讚了您的動態"
+
+#: lib/runtime_config.ex:57
+#, elixir-autogen, elixir-format
+msgid "mentioned you"
+msgstr "提及了你"
+
+#: lib/runtime_config.ex:246
+#, elixir-autogen, elixir-format
+msgid "pinned"
+msgstr "已置頂"
+
+#: lib/runtime_config.ex:173
+#, elixir-autogen, elixir-format
+msgid "reacted to your activity"
+msgstr "對您的動態做出了反應"
+
+#: lib/runtime_config.ex:78
+#, elixir-autogen, elixir-format
+msgid "replied to you"
+msgstr "回覆了你"
+
+#: lib/runtime_config.ex:105
+#, elixir-autogen, elixir-format
+msgid "requested to follow"
+msgstr "已請求追蹤"
+
+#: lib/runtime_config.ex:104
+#, elixir-autogen, elixir-format
+msgid "requested to follow you"
+msgstr "請求關注您"
+
+#: lib/runtime_config.ex:240
+#, elixir-autogen, elixir-format
+msgid "voted on your poll"
+msgstr "參與了你的投票"
+
+#: lib/runtime_config.ex:109
+#, elixir-autogen, elixir-format
+msgid "wants to quote your post"
+msgstr "想引用你的貼文"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "reacted"
+msgstr "已回應"
+
+#: lib/runtime_config.ex:325
+#, elixir-autogen, elixir-format
+msgid "Anything from anyone who doesn't follow you"
+msgstr "未追蹤你的人的所有動態"
+
+#: lib/runtime_config.ex:320
+#, elixir-autogen, elixir-format
+msgid "Anything from anyone you don't follow"
+msgstr "你未追蹤的人的所有動態"
+
+#: lib/runtime_config.ex:333
+#, elixir-autogen, elixir-format
+msgid "Anything from people new to this instance"
+msgstr "新加入本站的人的所有動態"
+
+#: lib/runtime_config.ex:231
+#, elixir-autogen, elixir-format
+msgid "Direct messages sent to you"
+msgstr "傳給你的私訊"
+
+#: lib/runtime_config.ex:255
+#, elixir-autogen, elixir-format
+msgid "Includes new posts from people, groups, and discussions you asked to be notified about, and anything else the other categories don't cover"
+msgstr "包括你訂閱的使用者、群組和討論的新貼文，以及未列入其他類別的動態。"
+
+#: lib/runtime_config.ex:335
+#, elixir-autogen, elixir-format
+msgid "Less than 30 days since they signed up here or were first seen if they're from another instance"
+msgstr "在本站註冊未滿 30 天，或本站首次看見這位外站使用者至今未滿 30 天。"
+
+#: lib/runtime_config.ex:310
+#, elixir-autogen, elixir-format
+msgid "Mentions or messages from people you don't follow, unless they're replying to you"
+msgstr "未追蹤者的提及或訊息，但回覆你的內容除外"
+
+#: lib/runtime_config.ex:230
+#, elixir-autogen, elixir-format
+msgid "Messages"
+msgstr "訊息"
+
+#: lib/runtime_config.ex:949
+#, elixir-autogen, elixir-format
+msgid "Moderation"
+msgstr "內容管理"
+
+#. URLs: https://campground.bonfire.cafe/notifications/other
+#. https://campground.bonfire.cafe/notifications/mentions
+#. https://campground.bonfire.cafe/notifications
+#. https://campground.bonfire.cafe/messages
+#: lib/notifications.ex:212
+#, elixir-autogen, elixir-format
+msgid "Notification audiences"
+msgstr "通知對象"
+
+#: lib/runtime_config.ex:573
+#, elixir-autogen, elixir-format
+msgid "Notifications and messages"
+msgstr "通知與訊息"
+
+#: lib/runtime_config.ex:288
+#, elixir-autogen, elixir-format
+msgid "Notifications from people you chose not to hear from"
+msgstr "來自你選擇不接收通知的使用者"
+
+#: lib/runtime_config.ex:95
+#, elixir-autogen, elixir-format
+msgid "People asking to follow you, to join a group you moderate, or to quote a post of yours"
+msgstr "申請追蹤你、加入你管理的群組，或引用你貼文的人"
+
+#: lib/runtime_config.ex:439
+#, elixir-autogen, elixir-format
+msgid "Posts and conversations from people on this server."
+msgstr "本站成員的貼文與討論。"
+
+#: lib/runtime_config.ex:380
+#, elixir-autogen, elixir-format
+msgid "Posts and conversations from people you follow."
+msgstr "你追蹤的使用者發佈的貼文和討論。"
+
+#: lib/runtime_config.ex:65
+#, elixir-autogen, elixir-format
+msgid "Replies (without mention)"
+msgstr "未提及你的回覆"
+
+#: lib/runtime_config.ex:68
+#, elixir-autogen, elixir-format
+msgid "Replies to your posts and comments that don't mention you, however far down. Replies between people on other servers only arrive if they reach this one"
+msgstr "你的貼文與留言下方各層未提及你的回覆。外站使用者之間的回覆須傳到本站才能顯示。"
+
+#: lib/runtime_config.ex:953
+#, elixir-autogen, elixir-format
+msgid "Reports, requests and moderation actions"
+msgstr "檢舉、請求與管理操作"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to lock"
+msgstr "請求鎖定"
+
+#. URLs: https://campground.bonfire.cafe/notifications/other
+#. https://campground.bonfire.cafe/notifications/mentions
+#. https://campground.bonfire.cafe/notifications
+#. https://campground.bonfire.cafe/messages
+#: lib/notifications.ex:213
+#, elixir-autogen, elixir-format
+msgid "Who a person can hide notifications from."
+msgstr "可隱藏哪些人的通知。"
+
+#: lib/runtime_config.ex:80
+#, elixir-autogen, elixir-format
+msgid "annotated"
+msgstr "已註解"
+
+#: lib/runtime_config.ex:80
+#, elixir-autogen, elixir-format
+msgid "annotated your post"
+msgstr "在你的貼文加上註解"
+
+#: lib/runtime_config.ex:270
+#, elixir-autogen, elixir-format
+msgid "replied in a discussion you follow"
+msgstr "回覆了你追蹤的討論"
+
+#: lib/runtime_config.ex:78
+#, elixir-autogen, elixir-format
+msgid "replied to a discussion"
+msgstr "回覆了討論"
+
+#: lib/runtime_config.ex:108
+#, elixir-autogen, elixir-format
+msgid "requested to join"
+msgstr "申請加入"
+
+#: lib/runtime_config.ex:79
+#, elixir-autogen, elixir-format
+msgid "responded to something"
+msgstr "回應了一則內容"
+
+#: lib/runtime_config.ex:79
+#, elixir-autogen, elixir-format
+msgid "responded to you"
+msgstr "回應了你"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "locked"
+msgstr "已鎖定"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to lock"
+msgstr "已請求鎖定"
+
+#: lib/moderations.ex:244
+#, elixir-autogen, elixir-format
+msgid "Banned by a moderator"
+msgstr "已由管理員停權"
+
+#: lib/runtime_config.ex:299
+#, elixir-autogen, elixir-format
+msgid "Flags"
+msgstr "檢舉"
+
+#: lib/runtime_config.ex:186
+#, elixir-autogen, elixir-format
+msgid "Follows"
+msgstr "追蹤"
+
+#: lib/moderations.ex:243
+#, elixir-autogen, elixir-format
+msgid "Hidden by a moderator"
+msgstr "已由管理員隱藏"
+
+#. URLs: https://campground.bonfire.cafe/post/01M8YC8V1B6CZWGWEEZ138FPHT
+#. https://campground.bonfire.cafe/post/01M8YHMX5BTQNCX10AP72TSP6A
+#. https://campground.bonfire.cafe/post/01M941YRMK3KA3HAWRV2M4PJ8W
+#. https://campground.bonfire.cafe/post/01M968G71B8R7Y2RP98KWZ3VQ9
+#: lib/moderations.ex:239
+#, elixir-autogen, elixir-format
+msgid "Locked by a moderator"
+msgstr "已由管理員鎖定"
+
+#: lib/moderations.ex:245
+#, elixir-autogen, elixir-format
+msgid "No reason given"
+msgstr "未提供原因"
+
+#: lib/runtime_config.ex:252
+#, elixir-autogen, elixir-format
+msgid "Other"
+msgstr "其他"
+
+#. URLs: https://campground.bonfire.cafe/post/01M8YC8V1B6CZWGWEEZ138FPHT
+#. https://campground.bonfire.cafe/post/01M8YBVGSXC706FCS8W3P3M03C
+#. https://campground.bonfire.cafe/post/01M8YHMX5BTQNCX10AP72TSP6A
+#. https://campground.bonfire.cafe/post/01M8YHDYSNQ8V0M9SSQRG8M6DH
+#: lib/moderations.ex:240
+#, elixir-autogen, elixir-format
+msgid "Reopened by a moderator"
+msgstr "已由管理員重新開放"
+
+#: lib/runtime_config.ex:66
+#, elixir-autogen, elixir-format
+msgid "Replies"
+msgstr "回覆"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to ghost"
+msgstr "請求隱身"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to hide"
+msgstr "請求隱藏"
+
+#: lib/localise.ex:23
+#, elixir-autogen, elixir-format
+msgid "Request to silence"
+msgstr "請求靜音"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "ghosted"
+msgstr "已設為隱身"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "hid"
+msgstr "已隱藏"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to ghost"
+msgstr "已請求隱身"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to hide"
+msgstr "已請求隱藏"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "requested to silence"
+msgstr "已請求靜音"
+
+#: lib/localise.ex:19
+#, elixir-autogen, elixir-format
+msgctxt "verb: past tense"
+msgid "silenced"
+msgstr "已靜音"
+
+#: lib/post_contents.ex:1116
+#, elixir-autogen, elixir-format
+msgid "Characters cut off a repeated summary"
+msgstr "重複摘要截斷字數"
+
+#: lib/restricted_content.ex:147
+#, elixir-autogen, elixir-format
+msgid "Find out more"
+msgstr "瞭解更多"
+
+#: lib/tags.ex:259
+#, elixir-autogen, elixir-format
+msgid "Group software that doesn't announce its own users' posts"
+msgstr "不廣播同站成員貼文的群組軟體"
+
+#: lib/tags.ex:244
+#, elixir-autogen, elixir-format
+msgid "Group software that doesn't relay posts back"
+msgstr "不將貼文傳回原站的群組軟體"
+
+#: lib/post_contents.ex:1118
+#, elixir-autogen, elixir-format
+msgid "How many characters to take off the end of an incoming summary (where it was cut short, eg. `...`) before checking whether it only repeats the start of the post's title or body."
+msgstr "檢查收到的摘要是否重複標題或內文開頭前，先從摘要末尾移除的字元數，例如截斷處的「...」。"
+
+#. URLs: https://campground.bonfire.cafe/group/Price_Christiansen
+#. https://campground.bonfire.cafe/group/Walker_Lebsack_and_Will
+#. https://campground.bonfire.cafe/group/Brakus_Group
+#: lib/restricted_content.ex:131
+#, elixir-autogen, elixir-format
+msgid "Only members of %{group} can read this"
+msgstr "僅 %{group} 成員可閱讀"
+
+#: lib/tags.ex:261
+#, elixir-autogen, elixir-format
+msgid "Software (by its nodeinfo name) whose groups don't announce what users of their own server post in them, so such a post is put in the group's feed here when it arrives."
+msgstr "某些軟體的群組不會廣播同站使用者發佈的群組貼文。請依 nodeinfo 名稱列出這些軟體，本站收到此類貼文時便會將其加入群組動態牆。"
+
+#: lib/tags.ex:246
+#, elixir-autogen, elixir-format
+msgid "Software (by its nodeinfo name) whose groups don't send a post back to the server it was made on, so a post made here into such a group is put in its feed here instead."
+msgstr "某些軟體的群組不會把貼文傳回發文站台。請依 nodeinfo 名稱列出這些軟體，本站發佈到這類群組的貼文便會直接加入本站的群組動態牆。"
+
+#: lib/pins.ex:469 lib/pins.ex:469
+#, elixir-autogen, elixir-format
+msgid "Sorry, you cannot unpin this"
+msgstr "你無法取消釘選此項目"
+
+#. URLs: https://campground.bonfire.cafe/
+#. https://campground.bonfire.cafe/feed/flagged_content
+#. https://campground.bonfire.cafe/post/01M8YBYHRE7ABYTVJYD9QXYVXJ
+#. https://campground.bonfire.cafe/post/01M8YBVEE9942SG524RPKXFTD9
+#: lib/restricted_content.ex:130
+#, elixir-autogen, elixir-format
+msgid "You can't read this"
+msgstr "你無法閱讀此內容"
+
+#: lib/runtime_config.ex:271
+#, elixir-autogen, elixir-format
+msgid "You are now a member of"
+msgstr "你已加入"
+
+#: lib/runtime_config.ex:194
+#, elixir-autogen, elixir-format
+msgid "You are now following"
+msgstr "你已追蹤"
+
+#: lib/runtime_config.ex:271
+#, elixir-autogen, elixir-format
+msgid "joined"
+msgstr "已加入"
+
+#: lib/import.ex:114
+#, elixir-autogen, elixir-format
+msgid "%{count} boost left out, since importing boosts wasn't ticked"
+msgid_plural "%{count} boosts left out, since importing boosts wasn't ticked"
+msgstr[0] "因未勾選匯入轉發，已略過 %{count} 則轉發"
+
+#: lib/import/source_archive.ex:255
+#, elixir-autogen, elixir-format
+msgid "%{count} object"
+msgid_plural "%{count} objects"
+msgstr[0] "%{count} 個物件"
+
+#: lib/import/source_archive.ex:369
+#, elixir-autogen, elixir-format
+msgid "Blocked profiles"
+msgstr "已封鎖的個人檔案"
+
+#: lib/import/source_archive.ex:373
+#, elixir-autogen, elixir-format
+msgid "Circles and their members"
+msgstr "圈子與成員"
+
+#: lib/import/source_archive.ex:252
+#, elixir-autogen, elixir-format
+msgid "Content"
+msgstr "內容"
+
+#: lib/import/source_archive.ex:222 lib/import/source_archive.ex:222 lib/import/source_archive.ex:222
+#, elixir-autogen, elixir-format
+msgid "Could not extract the archive's files"
+msgstr "無法解壓縮封存檔"
+
+#: lib/import/source_archive.ex:74 lib/import/source_archive.ex:74 lib/import/source_archive.ex:74 lib/import/source_archive.ex:199 lib/import/source_archive.ex:199 lib/import/source_archive.ex:199
+#, elixir-autogen, elixir-format
+msgid "Could not read this archive"
+msgstr "無法讀取此封存檔"
+
+#: lib/import/source_archive.ex:366
+#, elixir-autogen, elixir-format
+msgid "Follow requests you sent"
+msgstr "你送出的追蹤請求"
+
+#: lib/import/source_archive.ex:376
+#, elixir-autogen, elixir-format
+msgid "Followers have to follow you again from their own account"
+msgstr "追蹤者須用自己的帳號重新追蹤你"
+
+#: lib/import/source_archive.ex:367
+#, elixir-autogen, elixir-format
+msgid "Ghosted profiles"
+msgstr "已設定隱身的個人檔案"
+
+#: lib/import.ex:103
+#, elixir-autogen, elixir-format
+msgid "Imported, visible only to you"
+msgstr "已匯入，僅你可見"
+
+#: lib/import/source_archive.ex:379
+#, elixir-autogen, elixir-format
+msgid "Messages can't be imported"
+msgstr "無法匯入訊息"
+
+#: lib/import/source_archive.ex:237
+#, elixir-autogen, elixir-format
+msgid "Nothing to import in it"
+msgstr "沒有可匯入的內容"
+
+#: lib/import.ex:229 lib/import.ex:229
+#, elixir-autogen, elixir-format
+msgid "Please pick something to import"
+msgstr "請選擇要匯入的項目"
+
+#: lib/import/source_archive.ex:378
+#, elixir-autogen, elixir-format
+msgid "Posts are imported from the outbox"
+msgstr "從寄件匣匯入貼文"
+
+#: lib/import/source_archive.ex:282
+#, elixir-autogen, elixir-format
+msgid "Profile: bio, location, avatar and banner (only if they are currently empty)"
+msgstr "個人檔案：簡介、位置、頭像及封面（僅匯入空白欄位）"
+
+#: lib/import/source_archive.ex:365
+#, elixir-autogen, elixir-format
+msgid "Profiles you follow"
+msgstr "你追蹤的個人檔案"
+
+#: lib/import/source_archive.ex:368
+#, elixir-autogen, elixir-format
+msgid "Silenced profiles"
+msgstr "已靜音的個人檔案"
+
+#: lib/import.ex:232 lib/import.ex:232 lib/import.ex:232
+#, elixir-autogen, elixir-format
+msgid "This archive doesn't hold that"
+msgstr "封存檔不含該項目"
+
+#: lib/import/source_archive.ex:141
+#, elixir-autogen, elixir-format
+msgid "This archive has a file that would be written outside its folder"
+msgstr "封存檔內有檔案會寫入指定資料夾以外的位置"
+
+#: lib/import/source_archive.ex:53
+#, elixir-autogen, elixir-format
+msgid "This archive has nothing we know how to import"
+msgstr "封存檔裡沒有支援匯入的內容"
+
+#: lib/import/source_archive.ex:144
+#, elixir-autogen, elixir-format
+msgid "This archive has the same file twice"
+msgstr "封存檔包含重複檔案"
+
+#: lib/import/source_archive.ex:148
+#, elixir-autogen, elixir-format
+msgid "This archive has too many files"
+msgstr "封存檔內的檔案過多"
+
+#: lib/import/source_archive.ex:152
+#, elixir-autogen, elixir-format
+msgid "This archive is too big"
+msgstr "封存檔過大"
+
+#: lib/import/source_archive.ex:131
+#, elixir-autogen, elixir-format
+msgid "This is not a zip archive"
+msgstr "這不是 ZIP 封存檔"
+
+#. URLs: https://campground.bonfire.cafe/instance/pins
+#. https://campground.bonfire.cafe/embed/widget/instance_pinned
+#. https://campground.bonfire.cafe/dashboard https://campground.bonfire.cafe/
+#: lib/feeds/feeds.ex:37
+#, elixir-autogen, elixir-format
+msgid "Whether widgets such as top discussions show only what was posted on this instance, or content from everywhere."
+msgstr "選擇熱門討論等小工具只顯示本站貼文，或顯示所有來源的內容。"
+
+#. URLs: https://campground.bonfire.cafe/instance/pins
+#. https://campground.bonfire.cafe/embed/widget/instance_pinned
+#. https://campground.bonfire.cafe/dashboard https://campground.bonfire.cafe/
+#: lib/feeds/feeds.ex:35
+#, elixir-autogen, elixir-format
+msgid "Widgets show"
+msgstr "小工具顯示"
+
+#: lib/import/source_archive.ex:382
+#, elixir-autogen, elixir-format
+msgid "Your keys belong to the old account, moving it uses them there"
+msgstr "金鑰屬於舊帳號，遷移時會在舊帳號使用"
+
+#: lib/import/source_archive.ex:258
+#, elixir-autogen, elixir-format
+msgid "with %{count} media file"
+msgid_plural "with %{count} media files"
+msgstr[0] "含 %{count} 個媒體檔案"
+
+#. URLs: https://campground.bonfire.cafe/@Ankunding_LLC
+#. https://campground.bonfire.cafe/@MacGyver_Group
+#. https://campground.bonfire.cafe/@Kling_Inc
+#. https://campground.bonfire.cafe/@Ryan_and_Sons
+#: lib/bookmarks.ex:131 lib/bookmarks.ex:131 lib/bookmarks.ex:131
+#, elixir-autogen, elixir-format
+msgid "Sorry, you cannot bookmark this"
+msgstr "你無法將此項目加入書籤"
+
+#: lib/runtime_config.ex:815
+#, elixir-autogen, elixir-format
+msgid "All known audio"
+msgstr "所有已知音訊"
+
+#: lib/runtime_config.ex:825
+#, elixir-autogen, elixir-format
+msgid "All known documents"
+msgstr "所有已知文件"
+
+#: lib/runtime_config.ex:795
+#, elixir-autogen, elixir-format
+msgid "All known images"
+msgstr "所有已知圖片"
+
+#: lib/runtime_config.ex:805
+#, elixir-autogen, elixir-format
+msgid "All known videos"
+msgstr "所有已知影片"
+
+#: lib/runtime_config.ex:813
+#, elixir-autogen, elixir-format
+msgid "Audio"
+msgstr "音訊"
+
+#: lib/import_ops.ex:21
+#, elixir-autogen, elixir-format
+msgid "Bookmark"
+msgstr "書籤"
+
+#: lib/import_ops.ex:20
+#, elixir-autogen, elixir-format
+msgid "Boost"
+msgstr "轉發"
+
+#: lib/runtime_config.ex:823
+#, elixir-autogen, elixir-format
+msgid "Documents"
+msgstr "文件"
+
+#. URLs: https://campground.bonfire.cafe/settings/user/import_status
+#: lib/import_ops.ex:18
+#, elixir-autogen, elixir-format
+msgid "Follow"
+msgstr "追蹤"
+
+#. URLs: https://campground.bonfire.cafe/settings/user/import_status
+#: lib/import_ops.ex:25
+#, elixir-autogen, elixir-format
+msgid "Following user"
+msgstr "正在追蹤使用者"
+
+#: lib/runtime_config.ex:793
+#, elixir-autogen, elixir-format
+msgid "Images"
+msgstr "圖片"
+
+#: lib/import_ops.ex:28
+#, elixir-autogen, elixir-format
+msgid "Importing bookmark"
+msgstr "正在匯入書籤"
+
+#: lib/import_ops.ex:27
+#, elixir-autogen, elixir-format
+msgid "Importing boost"
+msgstr "正在匯入轉發"
+
+#: lib/import_ops.ex:26
+#, elixir-autogen, elixir-format
+msgid "Importing like"
+msgstr "正在匯入按讚紀錄"
+
+#: lib/import_ops.ex:19
+#, elixir-autogen, elixir-format
+msgid "Like"
+msgstr "按讚"
+
+#: lib/runtime_config.ex:1029
+#, elixir-autogen, elixir-format
+msgid "Most boosted activities from the last week"
+msgstr "上週轉發次數最多的動態"
+
+#: lib/runtime_config.ex:1057
+#, elixir-autogen, elixir-format
+msgid "Most boosted posts with links"
+msgstr "轉發次數最多的連結貼文"
+
+#: lib/runtime_config.ex:1075
+#, elixir-autogen, elixir-format
+msgid "No trending links yet"
+msgstr "目前沒有熱門連結"
+
+#: lib/runtime_config.ex:1044
+#, elixir-autogen, elixir-format
+msgid "No trending posts yet"
+msgstr "目前沒有熱門貼文"
+
+#: lib/runtime_config.ex:996
+#, elixir-autogen, elixir-format
+msgid "Popular discussions from the last few days"
+msgstr "近幾天的熱門討論"
+
+#: lib/runtime_config.ex:1045
+#, elixir-autogen, elixir-format
+msgid "Posts need to be boosted to appear in trending"
+msgstr "貼文經轉發後才能列入熱門內容"
+
+#: lib/runtime_config.ex:1076
+#, elixir-autogen, elixir-format
+msgid "Share interesting links to see them here"
+msgstr "分享有趣的連結後就會在這裡顯示"
+
+#: lib/runtime_config.ex:1027 lib/runtime_config.ex:1043
+#, elixir-autogen, elixir-format
+msgid "Trending"
+msgstr "熱門"
+
+#: lib/runtime_config.ex:1055 lib/runtime_config.ex:1074
+#, elixir-autogen, elixir-format
+msgid "Trending links"
+msgstr "熱門連結"
+
+#: lib/runtime_config.ex:803
+#, elixir-autogen, elixir-format
+msgid "Videos"
+msgstr "影片"
+
+#: lib/runtime_config.ex:43
+#, elixir-autogen, elixir-format
+msgid "Everything else"
+msgstr "其他通知"
+
+#. URLs: https://campground.bonfire.cafe/notifications/likes
+#. https://campground.bonfire.cafe/notifications/other
+#. https://campground.bonfire.cafe/notifications/mentions
+#. https://campground.bonfire.cafe/notifications
+#: lib/notifications.ex:49
+#, elixir-autogen, elixir-format
+msgid "Notification preference groups"
+msgstr "通知偏好設定群組"
+
+#: lib/runtime_config.ex:42
+#, elixir-autogen, elixir-format
+msgid "Reacting to your posts"
+msgstr "貼文互動"
+
+#: lib/runtime_config.ex:41
+#, elixir-autogen, elixir-format
+msgid "Talking to you"
+msgstr "與你的對話"
+
+#. URLs: https://campground.bonfire.cafe/notifications/likes
+#. https://campground.bonfire.cafe/notifications/other
+#. https://campground.bonfire.cafe/notifications/mentions
+#. https://campground.bonfire.cafe/notifications
+#: lib/notifications.ex:50
+#, elixir-autogen, elixir-format
+msgid "The headings notification preferences are listed under."
+msgstr "通知偏好設定的分類標題。"
+
+#: lib/runtime_config.ex:224
+#, elixir-autogen, elixir-format
+msgid "approved your quote"
+msgstr "已核准你的引用"
+
+#: lib/runtime_config.ex:274
+#, elixir-autogen, elixir-format
+msgid "can't go to"
+msgstr "無法參加"
+
+#: lib/runtime_config.ex:275
+#, elixir-autogen, elixir-format
+msgid "invited you to"
+msgstr "邀請你參加"
+
+#: lib/runtime_config.ex:272
+#, elixir-autogen, elixir-format
+msgid "is going to"
+msgstr "將參加"
+
+#: lib/runtime_config.ex:273
+#, elixir-autogen, elixir-format
+msgid "is interested in"
+msgstr "感興趣的活動"
+
+#: lib/runtime_config.ex:110
+#, elixir-autogen, elixir-format
+msgid "quoted your post"
+msgstr "引用了你的貼文"
+
+msgid "Activities I've bookmarked"
+msgstr "我收藏的動態"
+
+msgid "Activities I've liked"
+msgstr "我按讚的動態"
+
+msgid "Activities of people I follow"
+msgstr "我追蹤的人的動態"
+
+msgid "All flags"
+msgstr "所有檢舉"
+
+msgid "Default Feed"
+msgstr "預設動態牆"
+
+msgid "Default Sort Order"
+msgstr "預設排序方式"
+
+msgid "Default Time Limit"
+msgstr "預設時間範圍"
+
+msgid "Default feed to display when visiting the feed page."
+msgstr "開啟動態牆時預設顯示的內容。"
+
+msgid "Default sorting order for feeds."
+msgstr "動態牆的預設排序方式。"
+
+msgid "Default time window for feed content (in days)."
+msgstr "動態牆預設顯示的天數。"
+
+msgid "Email on Mentions/Replies"
+msgstr "提及或回覆的電子郵件通知"
+
+msgid "Get email notifications for replies or mentions."
+msgstr "有人回覆或提及你時寄送電子郵件通知。"
+
+msgid "Local instance activities"
+msgstr "本站動態"
+
+msgid "My Flags"
+msgstr "我的標記"
+
+msgid "My boosts"
+msgstr "我的轉發"
+
+msgid "There is no activities to explore"
+msgstr "目前沒有可探索的動態"
+
+#: extensions/bonfire_social/lib/activities.ex:1
+#, elixir-autogen, elixir-format
+msgid "Delete this activity"
+msgstr "刪除此動態"
+
+#: extensions/bonfire_social/lib/feeds/feed_activities.ex:1
+#, elixir-autogen, elixir-format
+msgid "Delete this activity in feed"
+msgstr "從動態牆刪除此動態"
+
+#: extensions/bonfire_social/lib/bookmarks.ex:1
+#, elixir-autogen, elixir-format
+msgid "Delete this bookmark"
+msgstr "刪除此書籤"
+
+#: extensions/bonfire_social/lib/boosts.ex:1
+#, elixir-autogen, elixir-format
+msgid "Delete this boost"
+msgstr "刪除此轉發"
+
+#: extensions/bonfire_social/lib/ap_activities.ex:1
+#, elixir-autogen, elixir-format
+msgid "Delete this federated object"
+msgstr "刪除此聯邦物件"
+
+#: extensions/bonfire_social/lib/feeds/feeds.ex:1
+#, elixir-autogen, elixir-format
+msgid "Delete this feed"
+msgstr "刪除此動態牆"
+
+#: extensions/bonfire_social/lib/flags.ex:1
+#, elixir-autogen, elixir-format
+msgid "Delete this flag"
+msgstr "刪除此檢舉"
+
+#: extensions/bonfire_social/lib/likes.ex:1
+#, elixir-autogen, elixir-format
+msgid "Delete this like"
+msgstr "取消此次按讚"
+
+#: extensions/bonfire_social/lib/pins.ex:1
+#, elixir-autogen, elixir-format
+msgid "Delete this pin"
+msgstr "取消此釘選"
+
+#: extensions/bonfire_social/lib/threads.ex:1
+#, elixir-autogen, elixir-format
+msgid "Delete this reply in thread"
+msgstr "刪除討論串中的這則回覆"
+
+#: extensions/bonfire_social/lib/requests.ex:1
+#, elixir-autogen, elixir-format
+msgid "Delete this request"
+msgstr "刪除此請求"
+
+#: extensions/bonfire_social/lib/activities.ex:1
+#, elixir-autogen, elixir-format
+msgid "activity"
+msgstr "動態"
+
+#: extensions/bonfire_social/lib/feeds/feed_activities.ex:1
+#, elixir-autogen, elixir-format
+msgid "activity in feed"
+msgstr "動態牆中的動態"
+
+#: extensions/bonfire_social/lib/bookmarks.ex:1
+#, elixir-autogen, elixir-format
+msgid "bookmark"
+msgstr "書籤"
+
+#: extensions/bonfire_social/lib/boosts.ex:1
+#, elixir-autogen, elixir-format
+msgid "boost"
+msgstr "轉發"
+
+#: extensions/bonfire_social/lib/ap_activities.ex:1
+#, elixir-autogen, elixir-format
+msgid "federated object"
+msgstr "聯邦物件"
+
+#: extensions/bonfire_social/lib/feeds/feeds.ex:1
+#, elixir-autogen, elixir-format
+msgid "feed"
+msgstr "動態牆"
+
+#: extensions/bonfire_social/lib/flags.ex:1
+#, elixir-autogen, elixir-format
+msgid "flag"
+msgstr "檢舉"
+
+#: extensions/bonfire_social/lib/likes.ex:1
+#, elixir-autogen, elixir-format
+msgid "like"
+msgstr "按讚"
+
+#: extensions/bonfire_social/lib/pins.ex:1
+#, elixir-autogen, elixir-format
+msgid "pin"
+msgstr "釘選"
+
+#: extensions/bonfire_social/lib/threads.ex:1
+#, elixir-autogen, elixir-format
+msgid "reply in thread"
+msgstr "討論串中的回覆"
+
+#: extensions/bonfire_social/lib/requests.ex:1
+#, elixir-autogen, elixir-format
+msgid "request"
+msgstr "請求"
+
+msgid "All time"
+msgstr "全部時間"
+
+msgid "Button URL"
+msgstr "按鈕網址"
+
+msgid "Button label"
+msgstr "按鈕文字"
+
+msgid "Content from everywhere"
+msgstr "所有來源的內容"
+
+msgid "Day"
+msgstr "天"
+
+msgid "Discussions"
+msgstr "討論"
+
+msgid "Feed time limit"
+msgstr "動態牆時間範圍"
+
+msgid "Follow requests"
+msgstr "追蹤請求"
+
+msgid "How far back feeds go by default (can always change in the feed controls options)"
+msgstr "動態牆預設顯示多久以前的內容（可隨時在動態牆中調整）"
+
+msgid "Maximum number of items to query in lists"
+msgstr "列表中最大查詢專案數"
+
+msgid "Message"
+msgstr "訊息"
+
+msgid "Month"
+msgstr "月"
+
+msgid "Only content from this instance"
+msgstr "僅本站內容"
+
+msgid "Please note that a high limit may be desired in order to properly display nested threads"
+msgstr "請注意，可能需要設定較高的限制才能正確顯示巢狀執行緒"
+
+msgid "Posts and replies"
+msgstr "貼文與回覆"
+
+msgid "Request"
+msgstr "請求"
+
+msgid "Restricted content screen"
+msgstr "受限內容提示畫面"
+
+msgid "Saved"
+msgstr "已儲存"
+
+msgid "Show a custom screen instead of a permission error"
+msgstr "以自訂畫面取代權限錯誤訊息"
+
+msgid "Text shown below the title."
+msgstr "標題下方顯示的文字。"
+
+msgid "Title"
+msgstr "標題"
+
+msgid "Week"
+msgstr "週"
+
+msgid "When someone opens a post or discussion they don't have permission to see, show a customisable message (e.g. inviting them to become a member) instead of the standard error."
+msgstr "當使用者無權查看貼文或討論時，顯示自訂訊息，例如邀請對方加入會員。"
+
+msgid "Where the button leads, e.g. your membership or subscription page. Leave empty to hide the button."
+msgstr "按鈕的目的地，例如會員或訂閱頁面。留空即可隱藏按鈕。"
+
+msgid "Whether widgets such as top discussions, recent articles, polls and the spotlight show only what was posted on this instance, or content from everywhere."
+msgstr "選擇熱門討論、近期文章、投票與焦點內容等小工具只顯示本站內容，或顯示所有來源的內容。"
+
+msgid "Year"
+msgstr "年"
+
+msgid "%{deleted} deleted, %{failed} failed"
+msgstr "已刪除 %{deleted} 項，失敗 %{failed} 項"
+
+msgid "Activities I've found interesting and bookmarked, liked, or boosted"
+msgstr "我感興趣且已收藏、按讚或轉發的動態"
+
+msgid "Deletion finished"
+msgstr "刪除完成"
+
+msgid "Have you not saved anything yet?"
+msgstr "還沒有儲存任何內容嗎？"
+
+msgid "Include Boosts in Feed"
+msgstr "在動態牆中顯示轉發"
+
+msgid "Include Follows in Feed"
+msgstr "在動態牆中顯示追蹤"
+
+msgid "Include Replies in Feed"
+msgstr "在動態牆中顯示回覆"
+
+msgid "Leave empty to say \"Find out more\"."
+msgstr "留空則顯示「瞭解更多」。"
+
+msgid "Leave empty to say \"You can't read this\", or name the group it was shared in."
+msgstr "留空則顯示「你無法閱讀此內容」，也可以填入分享所在的群組名稱。"
+
+msgid "Mentions, unless they're replying to you"
+msgstr "提及你但未回覆你的內容"
+
+msgid "People asking to follow you"
+msgstr "要求追蹤你的人"
+
+msgid "People asking to quote your posts"
+msgstr "要求引用你貼文的人"
+
+msgid "People quoting your posts, or asking to"
+msgstr "引用或要求引用你貼文的人"
+
+msgid "Quote requests"
+msgstr "引用請求"
+
+msgid "Show boosted/reshared content in your feed."
+msgstr "在動態牆中顯示轉發或再次分享的內容。"
+
+msgid "Show follow activities in your feed."
+msgstr "在動態牆中顯示追蹤動態。"
+
+msgid "Show reply activities in your feed."
+msgstr "在動態牆中顯示回覆動態。"
+
+msgid "Sorry, this is not a kind of request that enabled extensions know how to accept"
+msgstr "已啟用的擴充功能無法接受這類請求"
+
+msgid "The extension that decides this kind of request is not enabled"
+msgstr "尚未啟用處理此類請求的擴充功能"
+
+msgid "What someone sees when they open a post or discussion they may not read"
+msgstr "使用者開啟無權閱讀的貼文或討論時看到的內容"
+
+msgid "You're going to"
+msgstr "你將參加"
+
+msgid "Your quote of the post is approved"
+msgstr "你引用此貼文的請求已獲准"
+
+msgid "text"
+msgstr "文字"
+
+msgid "to boost this"
+msgstr "轉發此內容"
+
+msgid "to change this group's featured posts, as only its moderators may"
+msgstr "變更此群組的精選貼文，只有群組管理員能執行"
+
+msgid "to pin into someone else's featured posts"
+msgstr "置頂至他人的精選貼文"
+
+msgid "to pin this"
+msgstr "置頂此內容"
+
+msgid "to pin to the instance"
+msgstr "在本站置頂"
+
+msgid "to react to this"
+msgstr "對此內容加入表情回應"
+
+msgid "to unpin this"
+msgstr "取消置頂此內容"

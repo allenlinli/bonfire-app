@@ -1,0 +1,39 @@
+diff --git a/lib/components/activity/media/remote_media_live.sface b/lib/components/activity/media/remote_media_live.sface
+index beaf652..6ee6a43 100644
+--- a/lib/components/activity/media/remote_media_live.sface
++++ b/lib/components/activity/media/remote_media_live.sface
+@@ -64,7 +64,7 @@
+                           title={Bonfire.Files.Media.media_alt(@media)}
+                         >
+                           <source src={media_url} type="video/mp4">
+-                          Your browser does not support the video tag.
++                          {l("Your browser does not support the video tag.")}
+                         </video>
+                         <div class="absolute top-2 right-2 bg-black/50 text-white px-2 py-1 rounded text-xs z-10">
+                           GIF
+diff --git a/lib/components/activity/object/unknown/unknown_live.sface b/lib/components/activity/object/unknown/unknown_live.sface
+index 7790c7a..383e1e1 100644
+--- a/lib/components/activity/object/unknown/unknown_live.sface
++++ b/lib/components/activity/object/unknown/unknown_live.sface
+@@ -40,7 +40,7 @@
+           ed(object, :profile, :summary, nil)}
+         {#match nil}
+         {#match summary}
+-          <h3 class="text-xs tracking-wider text-muted uppercase">Summary</h3>
++          <h3 class="text-xs tracking-wider text-muted uppercase">{l("Summary")}</h3>
+           <div class="mb-2 prose-sm prose text-base-content max-w-prose">{rich_untrusted(summary)}</div>
+       {/case}
+
+diff --git a/lib/components/settings/import_export/import_live.sface b/lib/components/settings/import_export/import_live.sface
+index 3800249..09f44a1 100644
+--- a/lib/components/settings/import_export/import_live.sface
++++ b/lib/components/settings/import_export/import_live.sface
+@@ -27,7 +27,7 @@
+           <ul class="mt-2 flex flex-col gap-2">
+             <li :for={list <- suggested_blocklists()} class="flex flex-wrap items-center gap-2">
+               <span>
+-                <Bonfire.UI.Common.LinkLive to={list.link} class="link">{list.name}</Bonfire.UI.Common.LinkLive>
++                <Bonfire.UI.Common.LinkLive to={list.link} class="link">{Gettext.dgettext(Bonfire.Common.Localise.Gettext, "bonfire_ui_social", list.name)}</Bonfire.UI.Common.LinkLive>
+                 <span :if={list[:by]}>
+                   {l("by")}
+                   <Bonfire.UI.Common.LinkLive :if={list[:by_link]} to={list.by_link} class="link">{list.by}</Bonfire.UI.Common.LinkLive>

@@ -72,6 +72,8 @@ priv/localisation/*/LC_MESSAGES/*
 # the app's own domains, and those whose extension doesn't ship its catalogues yet
 !priv/localisation/*/LC_MESSAGES/bonfire.po
 !priv/localisation/*/LC_MESSAGES/errors.po
+# The curated Taiwan language pack takes precedence over dependency copies.
+!priv/localisation/zh_TW/LC_MESSAGES/*.po
 
 # user-local overrides for mess
 deps.path

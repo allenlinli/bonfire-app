@@ -1,0 +1,559 @@
+#  This file is a PO Template file.
+#
+#  "msgid"s here are often extracted from source code.
+#  Add new messages manually only if they're dynamic
+#  messages that can't be statically extracted.
+#
+#  Run "mix gettext.extract" to bring this file up to
+#  date. Leave "msgstr"s empty as changing them here has no
+#  effect: edit them in PO (.po) files instead.
+#
+# Translators:
+# Poesty Li, 2026
+# Mayel de Borniol, 2026
+#
+msgid ""
+msgstr ""
+"Last-Translator: Mayel de Borniol, 2026\n"
+"Language-Team: Chinese (Taiwan) (https://app.transifex.com/bonfire/teams/138385/zh_TW/)\n"
+"Language: zh_TW\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: lib/web/view/orcid_link_live.sface:28
+#, elixir-autogen, elixir-format
+msgid "- Fill the form with your ORCID iD (format: XXXX-XXXX-XXXX-XXXX)"
+msgstr "- 在表單中填入 ORCID iD（格式為 XXXX-XXXX-XXXX-XXXX）"
+
+#: lib/web/view/orcid_link_live.sface:29
+#, elixir-autogen, elixir-format
+msgid "- Or if you're a user of this Open Science Network instance, authenticate with your ORCID credentials to automatically submit it, including for any future publications"
+msgstr "- 如果你是此開放科學網路站台的使用者，可透過 ORCID 驗證自動提交識別碼，日後的出版品也會自動套用"
+
+#: lib/web/widgets/author_info_live.sface:24 lib/web/widgets/open_alex_data/data_live.sface:12
+#, elixir-autogen, elixir-format
+msgid "2yr mean citedness"
+msgstr "兩年平均被引用次數"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:188
+#, elixir-autogen, elixir-format
+msgid "Abstract / Description / Main Content"
+msgstr "摘要、說明或主要內容"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:239
+#, elixir-autogen, elixir-format
+msgid "Access rights"
+msgstr "存取權限"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:177
+#, elixir-autogen, elixir-format
+msgid "Add Author"
+msgstr "新增作者"
+
+#: lib/web/view/orcid_link_live.ex:17
+#, elixir-autogen, elixir-format
+msgid "Add ORCID to Publication"
+msgstr "為出版品加入 ORCID"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:44
+#, elixir-autogen, elixir-format
+msgid "Add new version to your ORCID profile"
+msgstr "將新版本加入 ORCID 個人檔案"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:46
+#, elixir-autogen, elixir-format
+msgid "Add to my ORCID profile"
+msgstr "加入我的 ORCID 個人檔案"
+
+#: lib/web/view/orcid_link_live.sface:23
+#, elixir-autogen, elixir-format
+msgid "Add your ORCID iD for proper attribution"
+msgstr "加入你的 ORCID iD，確保正確署名"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:147
+#, elixir-autogen, elixir-format
+msgid "Affiliation"
+msgstr "所屬機構"
+
+#: lib/web/zenodo/zenodo_doi_button_live.sface:15
+#, elixir-autogen, elixir-format
+msgid "Archive a new version on %{api_type}"
+msgstr "在 %{api_type} 封存新版本"
+
+#: lib/web/zenodo/zenodo_doi_button_live.sface:16
+#, elixir-autogen, elixir-format
+msgid "Archive new version"
+msgstr "封存新版本"
+
+#: lib/web/zenodo/zenodo_doi_button_live.sface:21
+#, elixir-autogen, elixir-format
+msgid "Archive new version on %{api_type}"
+msgstr "在 %{api_type} 封存新版本"
+
+#: lib/web/zenodo/zenodo_doi_button_live.sface:73
+#, elixir-autogen, elixir-format
+msgid "Archive on %{api_type}"
+msgstr "封存至 %{api_type}"
+
+#: lib/web/view/orcid_link_live.sface:64
+#, elixir-autogen, elixir-format
+msgid "Authenticate with ORCID to automatically submit your iD"
+msgstr "透過 ORCID 驗證以自動提交識別碼"
+
+#: lib/web/widgets/author_info_live.sface:7 lib/web/widgets/author_info_live.sface:46
+#, elixir-autogen, elixir-format
+msgid "Author Info"
+msgstr "作者資訊"
+
+#: lib/web/widgets/author_topics_live.sface:7 lib/web/widgets/author_topics_live.sface:41 lib/web/widgets/open_alex_data/data_live.sface:24
+#, elixir-autogen, elixir-format
+msgid "Author Topics"
+msgstr "作者研究主題"
+
+#: lib/web/widgets/open_alex_data/data_live.sface:6
+#, elixir-autogen, elixir-format
+msgid "Author info"
+msgstr "作者資訊"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:183
+#, elixir-autogen, elixir-format
+msgid "Author name / ORCID / Affiliation"
+msgstr "作者姓名、ORCID 或所屬機構"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:116
+#, elixir-autogen, elixir-format
+msgid "Authors / Creators"
+msgstr "作者或創作者"
+
+#: lib/web/widgets/most_cited_publication_live.sface:61
+#, elixir-autogen, elixir-format
+msgid "Citations"
+msgstr "引用"
+
+#: lib/web/widgets/author_info_live.sface:19 lib/web/widgets/open_alex_data/data_live.sface:11
+#, elixir-autogen, elixir-format
+msgid "Citations count"
+msgstr "引用次數"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:53
+#, elixir-autogen, elixir-format
+msgid "Connect your ORCID profile to enable this option"
+msgstr "連結 ORCID 個人檔案以啟用此選項"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:320
+#, elixir-autogen, elixir-format
+msgid "Create DOI"
+msgstr "建立 DOI"
+
+#: lib/web/zenodo/zenodo_doi_button_live.sface:67 lib/web/zenodo/zenodo_doi_button_live.sface:68
+#, elixir-autogen, elixir-format
+msgid "Create DOI with %{api_type}"
+msgstr "使用 %{api_type} 建立 DOI"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:318
+#, elixir-autogen, elixir-format
+msgid "Create New Version"
+msgstr "建立新版本"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:312
+#, elixir-autogen, elixir-format
+msgid "Creating DOI..."
+msgstr "正在建立 DOI…"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:13
+#, elixir-autogen, elixir-format
+msgid "Creating new version"
+msgstr "正在建立新版本"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:310
+#, elixir-autogen, elixir-format
+msgid "Creating new version..."
+msgstr "正在建立新版本…"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:7 lib/web/zenodo/zenodo_metadata_form_live.sface:19
+#, elixir-autogen, elixir-format
+msgid "Current DOI: %{doi}"
+msgstr "目前的 DOI：%{doi}"
+
+#: lib/web/openalex-affiliations/affiliations_live.sface:10
+#, elixir-autogen, elixir-format
+msgid "Current Institution"
+msgstr "目前所屬機構"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:216
+#, elixir-autogen, elixir-format
+msgid "Discussion"
+msgstr "討論"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.ex:919
+#, elixir-autogen, elixir-format
+msgid "Draft created with DOI: %{doi} (but not published, you can edit the draft on %{platform_name} and publish it from there)"
+msgstr "已建立草稿，DOI 為 %{doi}。目前尚未發佈，可在 %{platform_name} 編輯並發佈。"
+
+#: lib/web/zenodo/zenodo_doi_button_live.sface:41 lib/web/zenodo/zenodo_doi_button_live.sface:46
+#, elixir-autogen, elixir-format
+msgid "Edit DOI metadata"
+msgstr "編輯 DOI 中繼資料"
+
+#: lib/web/zenodo/zenodo_doi_button_live.sface:40
+#, elixir-autogen, elixir-format
+msgid "Edit DOI on %{api_type}"
+msgstr "在 %{api_type} 編輯 DOI"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:4
+#, elixir-autogen, elixir-format
+msgid "Editing metadata for existing deposit"
+msgstr "編輯現有存檔的中繼資料"
+
+#: lib/web/orcid-employment/employment_live.sface:2
+#, elixir-autogen, elixir-format
+msgid "Employment"
+msgstr "任職經歷"
+
+#: lib/web/view/orcid_link_live.sface:72
+#, elixir-autogen, elixir-format
+msgid "Enter your ORCID iD manually:"
+msgstr "手動輸入 ORCID iD："
+
+#: lib/apis/orcid/orcid_member_api.ex:131 lib/apis/orcid/orcid_member_api.ex:131 lib/apis/orcid/orcid_member_api.ex:131
+#, elixir-autogen, elixir-format
+msgid "Failed to encode ORCID work record."
+msgstr "無法編碼 ORCID 研究成果紀錄。"
+
+#: lib/apis/orcid/orcid.ex:170 lib/apis/orcid/orcid.ex:170 lib/apis/orcid/orcid.ex:170
+#, elixir-autogen, elixir-format
+msgid "Failed to fetch ORCID work metadata"
+msgstr "無法取得 ORCID 研究成果的中繼資料"
+
+#: lib/web/view/orcid_link_live.ex:111
+#, elixir-autogen, elixir-format
+msgid "Failed to update publication metadata with your ORCID."
+msgstr "無法將你的 ORCID 加入出版品中繼資料。"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:130
+#, elixir-autogen, elixir-format
+msgid "Family name, Given names"
+msgstr "姓氏，名字"
+
+#: lib/web/view/orcid_link_live.sface:85
+#, elixir-autogen, elixir-format
+msgid "Format: XXXX-XXXX-XXXX-XXXX"
+msgstr "格式：XXXX-XXXX-XXXX-XXXX"
+
+#: lib/web/widgets/author_info_live.sface:31 lib/web/widgets/open_alex_data/data_live.sface:16
+#, elixir-autogen, elixir-format
+msgid "H index"
+msgstr "H 指數"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:277
+#, elixir-autogen, elixir-format
+msgid "Help choosing a license"
+msgstr "協助選擇授權條款"
+
+#: lib/web/widgets/most_cited_publication_live.sface:50
+#, elixir-autogen, elixir-format
+msgid "High Impact"
+msgstr "高影響力"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:94
+#, elixir-autogen, elixir-format
+msgid "Include thread comments"
+msgstr "包含討論串留言"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:92
+#, elixir-autogen, elixir-format
+msgid "Include updated thread comments"
+msgstr "包含更新後的討論串留言"
+
+#: lib/web/view/orcid_link_live.ex:123
+#, elixir-autogen, elixir-format
+msgid "Invalid ORCID format. Please use the format: XXXX-XXXX-XXXX-XXXX"
+msgstr "ORCID 格式無效。請使用 XXXX-XXXX-XXXX-XXXX"
+
+#: lib/web/orcid-keywords/keywords_live.sface:5 lib/web/zenodo/zenodo_metadata_form_live.sface:286
+#, elixir-autogen, elixir-format
+msgid "Keywords"
+msgstr "關鍵字"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:267
+#, elixir-autogen, elixir-format
+msgid "License"
+msgstr "授權條款"
+
+#: lib/web/view/orcid_link_live.sface:5
+#, elixir-autogen, elixir-format
+msgid "Loading publication..."
+msgstr "正在載入出版品…"
+
+#: lib/web/view/orcid_link_live.sface:53
+#, elixir-autogen, elixir-format
+msgid "Make sure the link is valid and that you are signed in as the user who received this notification to add an ORCID iD."
+msgstr "請確認連結有效，並以收到新增 ORCID iD 通知的使用者身分登入。"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.ex:601
+#, elixir-autogen, elixir-format
+msgid "Metadata updated and published on Zenodo, but local record update failed"
+msgstr "已在 Zenodo 更新並發佈中繼資料，但更新本站紀錄失敗"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.ex:592
+#, elixir-autogen, elixir-format
+msgid "Metadata updated and published successfully"
+msgstr "已成功更新並發佈中繼資料"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:195
+#, elixir-autogen, elixir-format
+msgid "Minimum 10 characters. Markdown formatting supported."
+msgstr "至少 10 個字元，支援 Markdown 格式。"
+
+#: lib/web/widgets/most_cited_publication_live.sface:6 lib/web/widgets/most_cited_publication_live.sface:96
+#, elixir-autogen, elixir-format
+msgid "Most Cited Publication"
+msgstr "被引用最多的出版品"
+
+#: lib/web/widgets/recent_publication_live.sface:6 lib/web/widgets/recent_publication_live.sface:84
+#, elixir-autogen, elixir-format
+msgid "Most Recent Publication"
+msgstr "最新出版品"
+
+#: lib/web/widgets/author_info_live.sface:50
+#, elixir-autogen, elixir-format
+msgid "No author information found. Make sure your ORCID is connected."
+msgstr "找不到作者資訊，請確認已連結 ORCID。"
+
+#: lib/web/widgets/most_cited_publication_live.sface:100
+#, elixir-autogen, elixir-format
+msgid "No cited publications found. Make sure your ORCID is connected and contains publications."
+msgstr "找不到被引用的出版品，請確認已連結 ORCID 且包含出版品。"
+
+#: lib/web/widgets/publication_types_live.sface:29
+#, elixir-autogen, elixir-format
+msgid "No publication types found. Make sure your ORCID is connected and contains publications."
+msgstr "找不到出版品類型，請確認已連結 ORCID 且包含出版品。"
+
+#: lib/web/widgets/recent_publication_live.sface:88
+#, elixir-autogen, elixir-format
+msgid "No recent publication found. Make sure your ORCID is connected and contains publications."
+msgstr "找不到近期出版品，請確認已連結 ORCID 且包含出版品。"
+
+#: lib/web/widgets/author_topics_live.sface:45
+#, elixir-autogen, elixir-format
+msgid "No topics found. Topics are assigned based on your publications in OpenAlex."
+msgstr "找不到主題。主題依你在 OpenAlex 的出版品分配。"
+
+#: lib/apis/orcid/orcid_member_api.ex:137 lib/apis/orcid/orcid_member_api.ex:137 lib/apis/orcid/orcid_member_api.ex:137
+#, elixir-autogen, elixir-format
+msgid "ORCID API error %{code}."
+msgstr "ORCID API 錯誤 %{code}。"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:50
+#, elixir-autogen, elixir-format
+msgid "ORCID connected"
+msgstr "已連結 ORCID"
+
+#: lib/web/view/orcid_link_live.ex:99
+#, elixir-autogen, elixir-format
+msgid "ORCID iD %{orcid} has been added to the publication metadata successfully!"
+msgstr "已成功將 ORCID iD %{orcid} 加入出版品中繼資料！"
+
+#: lib/web/widgets/most_cited_publication_live.sface:42 lib/web/widgets/recent_publication_live.sface:48
+#, elixir-autogen, elixir-format
+msgid "Open Access"
+msgstr "開放取用"
+
+#. URLs: https://campground.bonfire.cafe/@Ortiz_Group
+#. https://campground.bonfire.cafe/@Pouros_Group
+#. https://campground.bonfire.cafe/dashboard
+#. https://campground.bonfire.cafe/@Koelpin_Bode
+#: lib/web/routes.ex:8
+#, elixir-autogen, elixir-format
+msgid "Open Science"
+msgstr "開放科學"
+
+#: lib/web/widgets/author_info_live.sface:9
+#, elixir-autogen, elixir-format
+msgid "OpenAlex"
+msgstr "OpenAlex"
+
+#: lib/web/widgets/most_cited_publication_live.sface:85 lib/web/widgets/recent_publication_live.sface:73
+#, elixir-autogen, elixir-format
+msgid "PDF"
+msgstr "PDF"
+
+#: lib/web/openalex-affiliations/affiliations_live.sface:28
+#, elixir-autogen, elixir-format
+msgid "Past institutions"
+msgstr "過去所屬機構"
+
+#: lib/web/orcid-preview/preview_live.sface:3
+#, elixir-autogen, elixir-format
+msgid "Peer reviews"
+msgstr "同儕審查"
+
+#: lib/web/view/orcid_link_live.ex:115
+#, elixir-autogen, elixir-format
+msgid "Please try again or contact support."
+msgstr "請再試一次或聯絡支援人員。"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:225
+#, elixir-autogen, elixir-format
+msgid "Publication Date"
+msgstr "出版日期"
+
+#: lib/web/widgets/publication_types_live.sface:7 lib/web/widgets/publication_types_live.sface:25
+#, elixir-autogen, elixir-format
+msgid "Publication Types"
+msgstr "出版品類型"
+
+#: lib/web/view/orcid_link_live.sface:106
+#, elixir-autogen, elixir-format
+msgid "Publication preview"
+msgstr "出版品預覽"
+
+#: lib/runtime_config.ex:22
+#, elixir-autogen, elixir-format
+msgid "Publications"
+msgstr "出版品"
+
+#: lib/web/view/orcid_link_live.sface:93
+#, elixir-autogen, elixir-format
+msgid "Submit"
+msgstr "提交"
+
+#. URLs: https://campground.bonfire.cafe/@Ortiz_Group
+#. https://campground.bonfire.cafe/@Pouros_Group
+#. https://campground.bonfire.cafe/dashboard
+#. https://campground.bonfire.cafe/@Koelpin_Bode
+#: lib/web/routes.ex:11 lib/web/routes.ex:11
+#, elixir-autogen, elixir-format
+msgid "The next generation of digital spaces for open science."
+msgstr "新一代開放科學數位空間。"
+
+#: lib/web/view/orcid_link_live.ex:57
+#, elixir-autogen, elixir-format
+msgid "The publication you're looking for doesn't exist or you don't have permission to view it."
+msgstr "找不到該出版品，或你沒有查看權限。"
+
+#: lib/web/view/orcid_link_live.ex:69
+#, elixir-autogen, elixir-format
+msgid "There was an error loading the publication."
+msgstr "載入出版品時發生錯誤。"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:15
+#, elixir-autogen, elixir-format
+msgid "This will create a new version of your published deposit with updated content and metadata."
+msgstr "這會使用更新後的內容與中繼資料，為已發佈的存檔建立新版本。"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:103
+#, elixir-autogen, elixir-format
+msgid "Title"
+msgstr "標題"
+
+#: lib/web/widgets/open_alex_data/data_live.sface:54
+#, elixir-autogen, elixir-format
+msgid "Type"
+msgstr "型別"
+
+#: lib/web/openalex-affiliations/affiliations_live.sface:14 lib/web/openalex-affiliations/affiliations_live.sface:14 lib/web/openalex-affiliations/affiliations_live.sface:37 lib/web/openalex-affiliations/affiliations_live.sface:37
+#, elixir-autogen, elixir-format
+msgid "Unknown Institution"
+msgstr "未知機構"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:316
+#, elixir-autogen, elixir-format
+msgid "Update Metadata"
+msgstr "更新中繼資料"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:42
+#, elixir-autogen, elixir-format
+msgid "Update this work in your ORCID profile"
+msgstr "更新 ORCID 個人檔案中的這項成果"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:308
+#, elixir-autogen, elixir-format
+msgid "Updating..."
+msgstr "正在更新…"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:64
+#, elixir-autogen, elixir-format
+msgid "Upload type"
+msgstr "上傳類型"
+
+#: lib/web/orcid-preview/preview_live.sface:10
+#, elixir-autogen, elixir-format
+msgid "Validated works"
+msgstr "已驗證的研究成果"
+
+#: lib/web/widgets/most_cited_publication_live.sface:74 lib/web/widgets/recent_publication_live.sface:62
+#, elixir-autogen, elixir-format
+msgid "View"
+msgstr "瀏覽"
+
+#: lib/web/view/orcid_link_live.sface:44
+#, elixir-autogen, elixir-format
+msgid "What happens next:"
+msgstr "接下來的步驟："
+
+#: lib/web/view/orcid_link_live.sface:27
+#, elixir-autogen, elixir-format
+msgid "What you need to do:"
+msgstr "你需要做的事："
+
+#: lib/web/view/orcid_link_live.sface:35
+#, elixir-autogen, elixir-format
+msgid "Why this matters:"
+msgstr "重要性："
+
+#: lib/apis/orcid/orcid_member_api.ex:134 lib/apis/orcid/orcid_member_api.ex:134
+#, elixir-autogen, elixir-format
+msgid "Work already exists in ORCID profile."
+msgstr "ORCID 個人檔案中已有這項成果。"
+
+#: lib/web/widgets/author_info_live.sface:14 lib/web/widgets/open_alex_data/data_live.sface:10
+#, elixir-autogen, elixir-format
+msgid "Works count"
+msgstr "成果數量"
+
+#: lib/web/view/orcid_link_live.sface:45
+#, elixir-autogen, elixir-format
+msgid "Your ORCID will be added to the publication metadata and you'll be properly credited as a researcher"
+msgstr "你的 ORCID 會加入出版品中繼資料，讓你以研究人員身分正確署名"
+
+#: lib/web/view/orcid_link_live.sface:37
+#, elixir-autogen, elixir-format
+msgid "Your [ORCID](https://orcid.org/) ensures you get proper credit as a co-author in the publication metadata"
+msgstr "你的 [ORCID](https://orcid.org/) 可確保你在出版品中繼資料中正確列為共同作者"
+
+#: lib/web/widgets/recent_publication_live.sface:40
+#, elixir-autogen, elixir-format
+msgid "citations"
+msgstr "引用次數"
+
+#: lib/web/widgets/author_info_live.sface:36 lib/web/widgets/open_alex_data/data_live.sface:17
+#, elixir-autogen, elixir-format
+msgid "i-10 index"
+msgstr "i10 指數"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.sface:290
+#, elixir-autogen, elixir-format
+msgid "keyword1, keyword2, keyword3"
+msgstr "關鍵字一、關鍵字二、關鍵字三"
+
+#: lib/web/orcid-preview/preview_live.sface:5
+#, elixir-autogen, elixir-format
+msgid "publications/grants"
+msgstr "出版品與研究補助"
+
+#: lib/web/orcid-preview/preview_live.sface:5
+#, elixir-autogen, elixir-format
+msgid "reviews for"
+msgstr "審查對象"
+
+#: lib/notifications/doi_coauthor_notifications.ex:68 lib/notifications/doi_coauthor_notifications.ex:68
+#, elixir-autogen, elixir-format
+msgid "someone"
+msgstr "某人"
+
+#: lib/web/zenodo/zenodo_metadata_form_live.ex:491
+#, elixir-autogen, elixir-format
+msgid "Only the person who archived this post can change its deposit"
+msgstr "只有封存這則貼文的人能變更存檔"

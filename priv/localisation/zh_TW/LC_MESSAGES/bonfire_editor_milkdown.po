@@ -1,0 +1,21 @@
+#
+msgid ""
+msgstr ""
+"Language: zh_TW\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Content"
+msgstr "內容"
+
+msgid "What’s on your mind?"
+msgstr "分享你的近況…"
+
+msgid "Replace your draft with this reply? The draft will be discarded."
+msgstr "要用這則回覆取代草稿嗎？原草稿將會捨棄。"
+
+msgid "Write something..."
+msgstr "寫點什麼吧…"
+
+msgid "Markdown editor"
+msgstr "Markdown 編輯器"

@@ -1,0 +1,213 @@
+@plugin "daisyui/theme" {
+  name: "ocean";
+  default: false;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-base-100: #ffffff;
+  --color-base-200: #f2f4f7;
+  --color-base-300: #e5ebf3;
+  --color-base-content: #181d26;
+  --color-primary: #0862de;
+  --color-primary-content: #ffffff;
+  --color-secondary: #dbe3ed;
+  --color-secondary-content: #37465c;
+  --color-accent: #ff9847;
+  --color-accent-content: #301800;
+  --color-neutral: #223146;
+  --color-neutral-content: #f3f7fc;
+  --color-info: #0065ae;
+  --color-info-content: #ffffff;
+  --color-success: #08764d;
+  --color-success-content: #ffffff;
+  --color-warning: #ffc85b;
+  --color-warning-content: #382506;
+  --color-error: #c32c43;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 0.875rem;
+  --radius-field: 1.5rem;
+  --radius-box: 1.125rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+  --spacing-page-header: 64px;
+}
+
+@plugin "daisyui/theme" {
+  name: "ocean-dark";
+  default: false;
+  prefersdark: false;
+  color-scheme: dark;
+
+  --color-base-100: #1c2532;
+  --color-base-200: #101722;
+  --color-base-300: #293647;
+  --color-base-content: #f0f5fc;
+  --color-primary: #80b8ff;
+  --color-primary-content: #071d38;
+  --color-secondary: #354459;
+  --color-secondary-content: #e1edff;
+  --color-accent: #ffab66;
+  --color-accent-content: #331900;
+  --color-neutral: #d6e2f3;
+  --color-neutral-content: #122033;
+  --color-info: #77ceff;
+  --color-info-content: #052337;
+  --color-success: #69dfae;
+  --color-success-content: #052b20;
+  --color-warning: #ffce72;
+  --color-warning-content: #362400;
+  --color-error: #ff909b;
+  --color-error-content: #400c18;
+
+  --radius-selector: 0.875rem;
+  --radius-field: 1.5rem;
+  --radius-box: 1.125rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+  --spacing-page-header: 64px;
+}
+
+/* Use the Stream layout hooks, leaving the Typographic preset in control of its own geometry. */
+html:is([data-theme="ocean"], [data-theme="ocean-dark"]):not([data-ui-preset="typographic"]) {
+  --radius-selector: 0.875rem;
+  --radius-field: 1.5rem;
+  --radius-box: 1.125rem;
+  --stream-canvas: var(--color-base-200);
+  --rail-bg: var(--stream-canvas);
+  --divider-color: var(--color-secondary);
+  --content-divider-width: 0px;
+  --feed-gap: 0.875rem;
+  --widget-gap: var(--feed-gap);
+  --activity-border-width: var(--border);
+  --activity-radius: var(--radius-box);
+  --ocean-shadow: 0 2px 6px rgb(12 32 64 / 0.05);
+
+  @media (min-width: 1024px) {
+    --rail-offset: 1rem;
+  }
+
+  [data-page="feed"] .activity_wrapper {
+    box-shadow: var(--ocean-shadow);
+  }
+
+  [data-id="secondary_sidebar_widgets"] aside[data-role="widget"] {
+    background-color: var(--color-base-100);
+    box-shadow: inset 0 0 0 1px var(--divider-color), var(--ocean-shadow);
+  }
+
+  #nav_sidebar .nav-row[aria-current="page"] {
+    color: var(--color-primary);
+    background-color: color-mix(in oklab, var(--color-primary) 10%, var(--color-base-100));
+    border-radius: var(--radius-selector);
+  }
+
+  a[id^="feed-tab-"][aria-current="page"] {
+    background-color: var(--color-base-100);
+    color: var(--color-primary);
+    box-shadow: inset 0 -3px var(--color-primary);
+  }
+}
+
+/* Ocean feed and navigation. Keep the compact rail and touch drawer usable. */
+html:is([data-theme="ocean"], [data-theme="ocean-dark"]):not([data-ui-preset="typographic"]) {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", system-ui, sans-serif;
+
+  #nav_sidebar .nav-row[aria-current="page"] :is(.nav-label, .nav-icon > [iconify]) {
+    color: var(--color-primary);
+    font-weight: 650;
+  }
+
+  @media (min-width: 1024px) {
+    #nav_sidebar:not([data-sidebar-minimal]) {
+      .nav-row {
+        min-height: 46px;
+        margin-block: 2px;
+        gap: 14px;
+        font-family: var(--font-sans);
+      }
+      .nav-label { font-size: 1rem; }
+      .nav-icon > [iconify] { width: 23px; height: 23px; }
+      a[href="/"] > img { width: 42px; height: 42px; object-fit: contain; }
+      [data-scope="logo_name"] {
+        display: block;
+        align-self: center;
+        margin-inline-start: 10px;
+        font: 730 1.125rem/1.3 var(--font-sans);
+        letter-spacing: -0.035em;
+      }
+      [data-role="composer_button"] {
+        width: 100%;
+        min-height: 46px;
+        gap: 9px;
+        box-shadow: 0 4px 12px color-mix(in srgb, var(--color-primary) 16%, transparent);
+        .compose-icon:not(.\!hidden) { display: inline-block; }
+        span { font-size: 1rem; }
+      }
+    }
+  }
+
+  #feed-tabs {
+    background: var(--color-base-100);
+    border-radius: var(--radius-box);
+    box-shadow: inset 0 0 0 1px var(--divider-color), var(--ocean-shadow);
+    margin-bottom: var(--feed-gap);
+    > ul { padding-block: 0; }
+    li { flex-grow: 1; }
+    a.tab-chip {
+      width: 100%;
+      min-height: 48px;
+      justify-content: center;
+      font: 550 0.94rem/1.4 var(--font-sans);
+      border-radius: 0;
+    }
+    a.tab-chip[aria-current="page"] { font-weight: 700; }
+  }
+
+  #ocean-compose {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 16px;
+    margin-bottom: var(--feed-gap);
+    border: 1px solid var(--divider-color);
+    border-radius: var(--radius-box);
+    background: var(--color-base-100);
+    box-shadow: var(--ocean-shadow);
+    cursor: pointer;
+    color: var(--color-primary);
+    svg { flex: none; width: 24px; height: 24px; }
+    span {
+      text-align: start;
+      flex: 1;
+      padding: 10px 16px;
+      border-radius: 99px;
+      background: var(--color-base-200);
+      color: var(--subtle-color);
+      font: 400 1rem/1.4 var(--font-sans);
+    }
+    &:hover span { background: var(--color-base-300); }
+    &:focus-visible { outline: 2px solid var(--color-primary); }
+  }
+
+  [data-page="feed"] .activity_wrapper {
+    font-family: var(--font-sans);
+    [data-role="html_body"] { font-size: 1rem; line-height: 1.65; }
+    [data-id="subject_name"] { font-weight: 650; }
+    .feed_actions [iconify] { width: 21px; height: 21px; }
+    @media (min-width: 768px) { padding: 20px; }
+  }
+
+  @media (max-width: 767px) {
+    #feed-tabs { border-radius: 0; }
+    #ocean-compose { padding: 10px 12px; }
+    #feed-tabs a.tab-chip { font-size: 0.875rem; min-height: 44px; }
+  }
+}

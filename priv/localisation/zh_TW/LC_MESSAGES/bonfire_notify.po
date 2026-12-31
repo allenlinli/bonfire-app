@@ -1,0 +1,590 @@
+#  This file is a PO Template file.
+#
+#  "msgid"s here are often extracted from source code.
+#  Add new messages manually only if they're dynamic
+#  messages that can't be statically extracted.
+#
+#  Run "mix gettext.extract" to bring this file up to
+#  date. Leave "msgstr"s empty as changing them here has no
+#  effect: edit them in PO (.po) files instead.
+#
+# Translators:
+# Mayel de Borniol, 2026
+# Poesty Li, 2026
+#
+msgid ""
+msgstr ""
+"Last-Translator: Poesty Li, 2026\n"
+"Language-Team: Chinese (Taiwan) (https://app.transifex.com/bonfire/teams/138385/zh_TW/)\n"
+"Language: zh_TW\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: lib/web/pwa_install_banner_live.sface:60
+#, elixir-autogen, elixir-format
+msgid "Add to Home Screen"
+msgstr "加入主畫面"
+
+#: lib/web/push_notifications_live.sface:11
+#, elixir-autogen, elixir-format
+msgid "Add to your home screen for quick access"
+msgstr "加入主畫面以便快速開啟"
+
+#: lib/web/push_notifications_live.sface:122
+#, elixir-autogen, elixir-format
+msgid "Boosts"
+msgstr "轉發"
+
+#: lib/web/push_notify_live.ex:60
+#, elixir-autogen, elixir-format
+msgid "Broadcast Test"
+msgstr "廣播測試"
+
+#: lib/web/admin_broadcast_live.sface:4
+#, elixir-autogen, elixir-format
+msgid "Compose Announcement"
+msgstr "撰寫公告"
+
+#: lib/live_handler.ex:185
+#, elixir-autogen, elixir-format
+msgid "Could not broadcast this post"
+msgstr "無法廣播這則貼文"
+
+#: lib/live_handler.ex:181
+#, elixir-autogen, elixir-format
+msgid "Could not generate URL for this post"
+msgstr "無法產生這則貼文的網址"
+
+#: lib/live_handler.ex:207
+#, elixir-autogen, elixir-format
+msgid "Could not send the announcement"
+msgstr "無法傳送公告"
+
+#: lib/web/push_notifications_live.sface:196
+#, elixir-autogen, elixir-format
+msgid "Delivery failed"
+msgstr "傳送失敗"
+
+#: lib/web/push_notifications_live.ex:171
+#, elixir-autogen, elixir-format
+msgid "Device removed"
+msgstr "已移除裝置"
+
+#: lib/web/push_notifications_live.sface:165
+#, elixir-autogen, elixir-format
+msgid "Devices"
+msgstr "裝置"
+
+#: lib/web/push_notifications_live.sface:80
+#, elixir-autogen, elixir-format
+msgid "Disable"
+msgstr "停用"
+
+#: lib/web/pwa_install_banner_live.sface:32
+#, elixir-autogen, elixir-format
+msgid "Dismiss"
+msgstr "關閉"
+
+#: lib/web/email_notifications_live.ex:4
+#, elixir-autogen, elixir-format
+msgid "Email Notifications"
+msgstr "電子郵件通知"
+
+#: lib/web/push_notifications_live.sface:71
+#, elixir-autogen, elixir-format
+msgid "Enable"
+msgstr "啟用"
+
+#: lib/web/push_notify_live.ex:51
+#, elixir-autogen, elixir-format
+msgid "Enable Notifications"
+msgstr "啟用通知"
+
+#: lib/web/push_notifications_live.sface:57
+#, elixir-autogen, elixir-format
+msgid "Enabled on this device"
+msgstr "此裝置已啟用"
+
+#: lib/web/push_notifications_live.ex:97 lib/web/push_notifications_live.ex:136
+#, elixir-autogen, elixir-format
+msgid "Failed to enable notifications: %{error}"
+msgstr "啟用通知失敗：%{error}"
+
+#: lib/web/push_notifications_live.ex:178
+#, elixir-autogen, elixir-format
+msgid "Failed to remove device: %{error}"
+msgstr "移除裝置失敗：%{error}"
+
+#: lib/web/push_notifications_live.sface:136
+#, elixir-autogen, elixir-format
+msgid "Follows"
+msgstr "關注"
+
+#: lib/web/push_notify_live.ex:43
+#, elixir-autogen, elixir-format
+msgid "Get alerts on your subscriptions"
+msgstr "接收訂閱項目的提醒"
+
+#: lib/web/push_notifications_live.sface:59
+#, elixir-autogen, elixir-format
+msgid "Get notified even when the app is closed"
+msgstr "即使關閉應用程式也能收到通知"
+
+#: lib/web/pwa_install_banner_live.sface:22
+#, elixir-autogen, elixir-format
+msgid "Get the full app experience"
+msgstr "體驗完整的應用程式功能"
+
+#: lib/web/push_notifications_live.sface:16 lib/web/pwa_install_banner_live.sface:26
+#, elixir-autogen, elixir-format
+msgid "Install"
+msgstr "安裝"
+
+#: lib/web/pwa_install_banner_live.sface:19
+#, elixir-autogen, elixir-format
+msgid "Install %{name}"
+msgstr "安裝 %{name}"
+
+#: lib/web/push_notify_live.ex:32
+#, elixir-autogen, elixir-format
+msgid "Install app"
+msgstr "安裝應用程式"
+
+#: lib/web/push_notifications_live.sface:10
+#, elixir-autogen, elixir-format
+msgid "Install as app"
+msgstr "安裝應用程式"
+
+#: lib/web/push_notifications_live.sface:108
+#, elixir-autogen, elixir-format
+msgid "Likes"
+msgstr "按讚"
+
+#: lib/web/admin_broadcast_live.sface:8
+#, elixir-autogen, elixir-format
+msgid "Local"
+msgstr "本地"
+
+#: lib/web/admin_broadcast_live.ex:5
+#, elixir-autogen, elixir-format
+msgid "Make an announcement"
+msgstr "發佈公告"
+
+#: lib/notify.ex:34 lib/notify.ex:34
+#, elixir-autogen, elixir-format
+msgid "Manage your notification settings and registered devices"
+msgstr "管理通知設定與已註冊的裝置"
+
+#: lib/web/push_notifications_live.ex:13 lib/web/push_notifications_live.ex:13 lib/web/push_notifications_live.ex:13
+#, elixir-autogen, elixir-format
+msgid "Manage your push notification settings and registered devices"
+msgstr "管理推播設定與已註冊的裝置"
+
+#: lib/web/push_notifications_live.sface:150
+#, elixir-autogen, elixir-format
+msgid "Messages"
+msgstr "訊息"
+
+#: lib/web/push_notifications_live.sface:223
+#, elixir-autogen, elixir-format
+msgid "No devices registered"
+msgstr "尚未註冊任何裝置"
+
+#: lib/notify.ex:32
+#, elixir-autogen, elixir-format
+msgid "Notifications"
+msgstr "通知"
+
+#: lib/web/push_notifications_live.sface:86
+#, elixir-autogen, elixir-format
+msgid "Notify me about"
+msgstr "通知我以下動態"
+
+#: lib/web/push_notifications_live.ex:11 lib/web/push_notify_live.ex:40
+#, elixir-autogen, elixir-format
+msgid "Push Notifications"
+msgstr "推播通知"
+
+#: lib/web/push_notifications_live.sface:54
+#, elixir-autogen, elixir-format
+msgid "Push notifications"
+msgstr "推播通知"
+
+#: lib/web/push_notifications_live.sface:35
+#, elixir-autogen, elixir-format
+msgid "Push notifications are not configured on this instance"
+msgstr "本站尚未設定推播通知"
+
+#: lib/web/push_notifications_live.sface:27
+#, elixir-autogen, elixir-format
+msgid "Push notifications are not supported in this browser"
+msgstr "此瀏覽器不支援推播通知"
+
+#: lib/web/push_notifications_live.ex:130
+#, elixir-autogen, elixir-format
+msgid "Push notifications disabled"
+msgstr "推播通知已停用"
+
+#: lib/web/push_notifications_live.ex:124
+#, elixir-autogen, elixir-format
+msgid "Push notifications disabled for this device"
+msgstr "已停用此裝置的推播通知"
+
+#: lib/web/push_notifications_live.ex:88
+#, elixir-autogen, elixir-format
+msgid "Push notifications enabled for this device"
+msgstr "已啟用此裝置的推播通知"
+
+#: lib/web/push_notify_live.ex:69
+#, elixir-autogen, elixir-format
+msgid "Refresh"
+msgstr "重新整理"
+
+#: lib/web/push_notify_live.ex:80
+#, elixir-autogen, elixir-format
+msgid "Registered subscriptions"
+msgstr "已註冊的訂閱"
+
+#: lib/web/push_notify_live.ex:108
+#, elixir-autogen, elixir-format
+msgid "Remove"
+msgstr "刪除"
+
+#: lib/web/push_notifications_live.sface:207
+#, elixir-autogen, elixir-format
+msgid "Remove device"
+msgstr "移除裝置"
+
+#: lib/web/push_notifications_live.sface:206
+#, elixir-autogen, elixir-format
+msgid "Remove this device from push notifications?"
+msgstr "停止向此裝置傳送推播通知嗎？"
+
+#: lib/web/push_notify_live.ex:105
+#, elixir-autogen, elixir-format
+msgid "Remove this device?"
+msgstr "移除此裝置嗎？"
+
+#: lib/web/email_notifications_live.sface:9
+#, elixir-autogen, elixir-format
+msgid "Replies and @ mentions"
+msgstr "回覆和 @ 提及"
+
+#: lib/web/push_notifications_live.sface:94
+#, elixir-autogen, elixir-format
+msgid "Replies and mentions"
+msgstr "回覆與提及"
+
+#: lib/web/pwa_install_banner_live.sface:56
+#, elixir-autogen, elixir-format
+msgid "Share"
+msgstr "分享"
+
+#: lib/web/pwa_install_banner_live.sface:46
+#, elixir-autogen, elixir-format
+msgid "Tap"
+msgstr "點選"
+
+#: lib/web/push_notify_live.ex:98
+#, elixir-autogen, elixir-format
+msgid "Test"
+msgstr "測試"
+
+#: lib/web/push_notifications_live.sface:189
+#, elixir-autogen, elixir-format
+msgid "This device"
+msgstr "此裝置"
+
+#: lib/web/email_notifications_live.ex:6 lib/web/email_notifications_live.ex:6 lib/web/email_notifications_live.ex:6
+#, elixir-autogen, elixir-format
+msgid "What activities to receive email notifications for"
+msgstr "要接收哪些動態的電子郵件通知"
+
+#: lib/web/admin_broadcast_live.ex:8 lib/web/admin_broadcast_live.ex:8 lib/web/admin_broadcast_live.ex:8
+#, elixir-autogen, elixir-format
+msgid "Write an announcement to send to all local users, or to custom circle(s). It will appear in their notifications feed and trigger push notifications where enabled."
+msgstr "撰寫公告並傳送給本站所有使用者或自訂圈子。公告會出現在他們的通知清單中，已啟用推播的使用者也會收到推播通知。"
+
+#: lib/web/push_notifications_live.ex:102
+#, elixir-autogen, elixir-format
+msgid "You must be logged in to enable push notifications"
+msgstr "請先登入才能啟用推播通知"
+
+#: lib/live_handler.ex:200
+#, elixir-autogen, elixir-format
+msgid "Announcement sent to %{count} user!"
+msgid_plural "Announcement sent to %{count} users!"
+msgstr[0] "公告已傳送給 %{count} 位使用者！"
+
+msgid "%{name} notified you"
+msgstr "%{name} 通知了你"
+
+msgid "%{name} sent you a message"
+msgstr "%{name} 傳了訊息給你"
+
+msgid "Blocked in your browser settings for this site"
+msgstr "瀏覽器已封鎖本站通知"
+
+msgid "Could not remove that device. Please try again."
+msgstr "無法移除該裝置，請再試一次。"
+
+msgid "Could not set up push notifications: %{error}"
+msgstr "無法設定推播通知，原因為 %{error}"
+
+msgid "Could not turn on notifications for this device. Please try again."
+msgstr "無法為這部裝置開啟通知，請再試一次。"
+
+msgid "Default push lifetime"
+msgstr "推播預設有效期限"
+
+msgid "How long a delivery has to have waited before it checks that what it is about still exists."
+msgstr "通知等候多久後，須重新確認相關內容是否仍存在。"
+
+msgid "How long to wait before retrying a delivery a push service rate-limited."
+msgstr "推播服務限制傳送頻率後，再次嘗試傳送前的等待時間。"
+
+msgid "How long, in seconds, a push service should keep trying to reach an offline device."
+msgstr "推播服務嘗試聯絡離線裝置的時間上限（秒）。"
+
+msgid "How many deliveries to enqueue per insert when notifying many people."
+msgstr "通知多人時，每次放入佇列的傳送筆數。"
+
+msgid "How much of a notification's content to include, in characters."
+msgstr "通知內容最多顯示的字元數。"
+
+msgid "Longest notification body"
+msgstr "通知內文字數上限"
+
+msgid "Mastodon push alert types"
+msgstr "Mastodon 推播提醒類型"
+
+msgid "Notification content preloads"
+msgstr "預先載入的通知內容"
+
+msgid "Notification delivery channels"
+msgstr "通知傳送管道"
+
+msgid "Notification delivery data per verb"
+msgstr "各操作的通知傳送資料"
+
+msgid "Notification insert batch size"
+msgstr "每批新增的通知筆數"
+
+msgid "Notification preference keys"
+msgstr "通知偏好設定鍵"
+
+msgid "Notifications are on, but a test notification could not seem to reach this device. Ignore this if the notification did arrive, or check your system and browser settings if it didn't."
+msgstr "已開啟通知，但測試通知似乎無法送達這部裝置。若已收到可忽略這則訊息，否則請檢查系統與瀏覽器設定。"
+
+msgid "Notifications are on. You should see a test notification now: if you don't, check whether your system and browser settings allow notifications from here."
+msgstr "已開啟通知。若未看到測試通知，請確認系統與瀏覽器允許本站傳送通知。"
+
+msgid "Notifications are working"
+msgstr "通知運作正常"
+
+msgid "Notifications will still appear while Bonfire is open in a tab on this device."
+msgstr "只要在這部裝置的分頁開著 Bonfire，仍會看到通知。"
+
+msgid "Object types whose notifications are treated as a different verb than the one stored, such as a direct message stored as a post."
+msgstr "通知操作不同於儲存操作的物件類型，例如以貼文形式儲存的私訊。"
+
+msgid "Push notifications are not enabled on this server"
+msgstr "此伺服器未啟用推播通知"
+
+msgid "Push notifications enabled"
+msgstr "已啟用推播通知"
+
+msgid "Push notifications turned off for this device"
+msgstr "已關閉這部裝置的推播通知"
+
+msgid "Push rate-limit snooze"
+msgstr "推播頻率受限時的暫停時間"
+
+msgid "Re-check a delayed notification"
+msgstr "重新檢查延遲的通知"
+
+msgid "So a reply or a message reaches you even when this tab isn't open."
+msgstr "即使未開啟這個分頁，也能收到回覆或訊息。"
+
+msgid "Someone"
+msgstr "某人"
+
+msgid "That device was already removed"
+msgstr "該裝置已移除"
+
+msgid "This is what a notification from here looks like."
+msgstr "這是本站的通知範例。"
+
+msgid "Turn on notifications"
+msgstr "開啟通知"
+
+msgid "Until you allow notifications in your browser, you will only see them inside the Bonfire page."
+msgstr "在瀏覽器允許通知前，你只能在 Bonfire 頁面內看到通知。"
+
+msgid "What each push service suggests about a device"
+msgstr "各推播服務提供的裝置類型線索"
+
+msgid "What kind of notification each object type is"
+msgstr "各物件類型對應的通知種類"
+
+msgid "What to load about an activity in order to say what a notification says."
+msgstr "產生通知文字時需要載入的動態資訊。"
+
+msgid "What you are notified about, and how it reaches you"
+msgstr "通知內容與接收方式"
+
+msgid "Whether each kind of notification may show its content, how long it stays worth delivering, how urgent it is, and what it collapses with."
+msgstr "各類通知可否顯示內容、傳送時效、急迫程度及合併方式。"
+
+msgid "Which channels notifications can be delivered on, in display order."
+msgstr "依顯示順序列出可用的通知管道。"
+
+msgid "Which kind of client each push service's endpoints usually belong to, shown when a device has not said what it is."
+msgstr "裝置未提供類型時，顯示該推播服務端點常見的用戶端類型。"
+
+msgid "Which notification types a Mastodon push subscription response has to account for."
+msgstr "Mastodon 推播訂閱回應須涵蓋的通知類型。"
+
+msgid "Which preference key each kind of notification is filtered by."
+msgstr "各類通知使用的偏好篩選設定。"
+
+msgid "Your browser blocked notifications for this site. You can change that in its site settings."
+msgstr "瀏覽器已封鎖本站通知。你可以在網站設定中變更。"
+
+msgid "Your browser could not set up push notifications: it could not reach a push service. That usually means this site is not served over HTTPS with a valid certificate, or the network is blocking the connection: another network, or a private window, is worth trying."
+msgstr "瀏覽器無法連上推播服務，因此無法設定推播。可能是本站未使用有效憑證提供 HTTPS 連線，或網路阻擋了連線。請試用其他網路或私密視窗。"
+
+msgid "%{count} new message"
+msgid_plural "%{count} new messages"
+msgstr[0] "%{count} 則新訊息"
+
+msgid "%{count} notification"
+msgid_plural "%{count} notifications"
+msgstr[0] "%{count} 則通知"
+
+msgid "Change which notifications are emailed, and how often"
+msgstr "調整電子郵件通知的種類與頻率"
+
+msgid "Could not send the test digest"
+msgstr "無法寄出測試摘要"
+
+msgid "Could not turn on notifications for their posts"
+msgstr "無法開啟對方的貼文通知"
+
+msgid "Digest size"
+msgstr "摘要筆數"
+
+msgid "First digest look-back"
+msgstr "首次摘要回溯期間"
+
+msgid "From everything, your own posts and comments included"
+msgstr "所有內容，包括自己的貼文與留言"
+
+msgid "From people, groups, posts and comments you follow"
+msgstr "你追蹤的使用者、群組、貼文與留言"
+
+msgid "How many days back a first email digest looks."
+msgstr "首次電子郵件摘要回溯的天數。"
+
+msgid "How many notifications one persona's part of a digest shows at most."
+msgstr "每個身分在摘要中最多顯示的通知數量。"
+
+msgid "Nothing from the last 30 days to put in a digest"
+msgstr "過去 30 天沒有可加入摘要的通知"
+
+msgid "Notification switch per delivery channel"
+msgstr "各傳送管道的通知開關"
+
+msgid "Notify me about new posts"
+msgstr "有新貼文時通知我"
+
+msgid "Old email preference keys"
+msgstr "舊版電子郵件偏好設定鍵"
+
+msgid "Only instance admins can send a test digest"
+msgstr "僅限站台管理員寄送測試摘要"
+
+msgid "Open notifications"
+msgstr "開啟通知清單"
+
+msgid "Replies to your own posts and comments will then only notify you when they mention you."
+msgstr "之後，別人回覆你的貼文或留言時，只有提及你才會通知你。"
+
+msgid "Send me a test digest"
+msgstr "寄送測試摘要給我"
+
+msgid "Since %{date}"
+msgstr "自 %{date} 起"
+
+msgid "Stop notifications you turned on, or that your posts and comments turned on for you."
+msgstr "停止手動開啟或因發文及留言而自動開啟的通知。"
+
+msgid "Stop notifying me"
+msgstr "停止通知我"
+
+msgid "Stopped notifications from %{count} thing"
+msgid_plural "Stopped notifications from %{count} things"
+msgstr[0] "已停止 %{count} 個項目的通知"
+
+msgid "Test digest sent to your email"
+msgstr "測試摘要已寄到你的信箱"
+
+msgid "What happened this month"
+msgstr "本月動態"
+
+msgid "What happened this week"
+msgstr "本週動態"
+
+msgid "What happened today"
+msgstr "今日動態"
+
+msgid "Which old email setting each kind of notification still honours."
+msgstr "各類通知仍沿用的舊版電子郵件設定。"
+
+msgid "Which switch each way of delivering a notification follows."
+msgstr "各通知傳送管道使用的開關。"
+
+msgid "You get this digest because of your notification settings."
+msgstr "依照你的通知設定，我們寄送了這份摘要。"
+
+msgid "Notifications are blocked for this site. Allow them in your browser's site settings, then reload this page."
+msgstr "本站通知已遭封鎖。請在瀏覽器的網站設定允許通知，再重新載入此頁。"
+
+msgid "On for this device. Notifications will reach you here even when Bonfire is closed."
+msgstr "已為此裝置開啟通知。即使關閉 Bonfire，仍可收到通知。"
+
+msgid "Push notifications are not enabled on this server."
+msgstr "此伺服器未啟用推播通知。"
+
+msgid "This browser can't receive push notifications. On iPhone and iPad, add Bonfire to your home screen first and open it from there."
+msgstr "這個瀏覽器無法接收推播通知。若使用 iPhone 或 iPad，請先將 Bonfire 加入主畫面，再從主畫面開啟。"
+
+msgid "Turn on for this device"
+msgstr "為此裝置開啟"
+
+msgid "Get more from %{name}"
+msgstr "探索更多 %{name} 功能"
+
+msgid "Install the app"
+msgstr "安裝應用程式"
+
+msgid "Opens like an app, from your home screen"
+msgstr "從主畫面像應用程式一樣開啟"
+
+msgid "Tap Share, then Add to Home Screen"
+msgstr "點選「分享」，再選擇「加入主畫面」"
+
+msgid "Notifications & announcements"
+msgstr "通知與公告"
+
+msgid "Notify me"
+msgstr "通知我"
+
+msgid "Mastodon notification types"
+msgstr "Mastodon 通知類型"
+
+msgid "What each kind of notification is called in Mastodon's API."
+msgstr "各類通知在 Mastodon API 中的名稱。"
+
+msgid "text"
+msgstr "文字"

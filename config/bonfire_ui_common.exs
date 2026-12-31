@@ -128,10 +128,15 @@ config :bonfire, :ui,
     "Luciole",
     "OpenDyslexic"
   ],
-  themes_dark: ["dark"],
-  themes_light: ["light"],
+  themes_dark: ["dark", "ocean-dark"],
+  themes_light: ["light", "ocean"],
   # Lumis theme used for code blocks in each Bonfire theme, see https://lumis.sh and `Bonfire.UI.Common.CodeTheme`
-  code_themes: %{"light" => "bamboo_light", "dark" => "bamboo_vulgaris"},
+  code_themes: %{
+    "light" => "bamboo_light",
+    "dark" => "bamboo_vulgaris",
+    "ocean" => "bamboo_light",
+    "ocean-dark" => "bamboo_vulgaris"
+  },
   show_trending_tags: [
     disabled: false,
     for_last_x_days: 30,

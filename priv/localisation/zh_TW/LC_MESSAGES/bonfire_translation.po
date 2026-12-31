@@ -1,0 +1,39 @@
+#
+msgid ""
+msgstr ""
+"Language: zh_TW\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "An extension that provides translation capabilities using various adapters."
+msgstr "透過多種服務提供翻譯功能的擴充套件。"
+
+msgid "Could not translate this content"
+msgstr "無法翻譯這項內容"
+
+msgid "DeepL API Key"
+msgstr "DeepL API 金鑰"
+
+msgid "Enter the URL for the LibreTranslate service you are using"
+msgstr "輸入你使用的 LibreTranslate 服務網址"
+
+msgid "Enter your API key for DeepL, if using DeepL as a translation service"
+msgstr "若使用 DeepL 翻譯服務，請輸入 API 金鑰"
+
+msgid "Enter your API key for LibreTranslate, if required"
+msgstr "若 LibreTranslate 要求驗證，請輸入 API 金鑰"
+
+msgid "LibreTranslate API Key"
+msgstr "LibreTranslate API 金鑰"
+
+msgid "LibreTranslate URL"
+msgstr "LibreTranslate 網址"
+
+msgid "Translation"
+msgstr "翻譯"
+
+msgid "Keys and addresses of the services that translate posts."
+msgstr "貼文翻譯服務的金鑰與網址。"
+
+msgid "text"
+msgstr "文字"

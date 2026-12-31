@@ -1,0 +1,582 @@
+#  This file is a PO Template file.
+#
+#  "msgid"s here are often extracted from source code.
+#  Add new messages manually only if they're dynamic
+#  messages that can't be statically extracted.
+#
+#  Run "mix gettext.extract" to bring this file up to
+#  date. Leave "msgstr"s empty as changing them here has no
+#  effect: edit them in PO (.po) files instead.
+#
+# Translators:
+# Poesty Li, 2026
+# Mayel de Borniol, 2026
+#
+msgid ""
+msgstr ""
+"Last-Translator: Mayel de Borniol, 2026\n"
+"Language-Team: Chinese (Taiwan) (https://app.transifex.com/bonfire/teams/138385/zh_TW/)\n"
+"Language: zh_TW\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. URLs: https://campground.bonfire.cafe/login/forgot-password
+#: lib/mails/mails.ex:127
+#, elixir-autogen, elixir-format
+msgid "Click the button below to choose a new password."
+msgstr "點選下方按鈕設定新密碼。"
+
+#: lib/mails/mails.ex:83
+#, elixir-autogen, elixir-format
+msgid "Confirm email"
+msgstr "確認電子郵件"
+
+#: lib/mails/mails.ex:80
+#, elixir-autogen, elixir-format
+msgid "Confirm your email"
+msgstr "確認您的電子郵件"
+
+#: lib/users/shared_users.ex:138 lib/users/shared_users.ex:138 lib/users/shared_users.ex:138
+#, elixir-autogen, elixir-format
+msgid "Could not find a user with that username on this instance."
+msgstr "本站找不到這個使用者名稱。"
+
+#: lib/users/shared_users.ex:165 lib/users/shared_users.ex:165 lib/users/shared_users.ex:165
+#, elixir-autogen, elixir-format
+msgid "Could not find that team member to remove."
+msgstr "找不到要移除的團隊成員。"
+
+#: lib/users/shared_users.ex:190 lib/users/shared_users.ex:190 lib/users/shared_users.ex:190
+#, elixir-autogen, elixir-format
+msgid "Could not remove that team member."
+msgstr "無法移除該團隊成員。"
+
+#: lib/integration.ex:12 lib/integration.ex:12
+#, elixir-autogen, elixir-format
+msgid "Functionality for signing in, creating, editing and viewing accounts and user profiles."
+msgstr "用於登入、建立、編輯和檢視帳號及使用者資料的功能。"
+
+#: lib/mails/mails.ex:285
+#, elixir-autogen, elixir-format
+msgid "Get access to %{app_name}"
+msgstr "取得 %{app_name} 的存取權"
+
+#: lib/mails/mails.ex:280
+#, elixir-autogen, elixir-format
+msgid "How to get access"
+msgstr "如何取得存取權"
+
+#. URLs: https://campground.bonfire.cafe/login/forgot-password
+#: lib/mails/mails.ex:129
+#, elixir-autogen, elixir-format
+msgid "If you didn't request a password reset, you can safely ignore this email."
+msgstr "如果你沒有要求重設密碼，請忽略這封信。"
+
+#: lib/mails/mails.ex:146 lib/mails/mails.ex:290
+#, elixir-autogen, elixir-format
+msgid "If you didn't request this, you can safely ignore this email."
+msgstr "如果不是你提出的要求，請忽略這封信。"
+
+#: lib/mails/mails.ex:84
+#, elixir-autogen, elixir-format
+msgid "If you didn't sign up, you can safely ignore this email."
+msgstr "如果你沒有註冊，請忽略這封信。"
+
+#: lib/mails/mails.ex:266 lib/mails/mails.ex:266
+#, elixir-autogen, elixir-format
+msgid "No confirmation token"
+msgstr "無確認令牌"
+
+#: lib/api/me_api_graphql.ex:106
+#, elixir-autogen, elixir-format
+msgid "No user profile found, you may need to first authenticate with a username instead of an email address, or select a user profile to indicate which one to use."
+msgstr "找不到使用者個人檔案，你可能需要先使用使用者名稱（而非電子郵件地址）進行驗證，或選擇要使用的使用者個人檔案。"
+
+#. URLs: https://campground.bonfire.cafe/login/forgot-password
+#: lib/mails/mails.ex:30 lib/mails/mails.ex:289 lib/mails/mails.ex:316
+#, elixir-autogen, elixir-format
+msgid "Or paste this link into your browser:"
+msgstr "或將此連結貼到瀏覽器："
+
+#. URLs: https://campground.bonfire.cafe/login/forgot-password
+#: lib/mails/mails.ex:128
+#, elixir-autogen, elixir-format
+msgid "Reset password"
+msgstr "重設密碼"
+
+#. URLs: https://campground.bonfire.cafe/login/forgot-password
+#: lib/mails/mails.ex:115 lib/mails/mails.ex:126
+#, elixir-autogen, elixir-format
+msgid "Reset your password"
+msgstr "重置密碼"
+
+#. URLs: https://campground.bonfire.cafe/login/forgot-password
+#: lib/mails/mails.ex:182
+#, elixir-autogen, elixir-format
+msgid "Sign in"
+msgstr "登入"
+
+#: lib/mails/mails.ex:287
+#, elixir-autogen, elixir-format
+msgid "Sign up"
+msgstr "註冊"
+
+#: lib/users/shared_users.ex:244 lib/users/shared_users.ex:244 lib/users/shared_users.ex:244
+#, elixir-autogen, elixir-format
+msgid "That user has no account on this instance."
+msgstr "該使用者在本站沒有帳號。"
+
+#: lib/users/shared_users.ex:181 lib/users/shared_users.ex:181 lib/users/shared_users.ex:181
+#, elixir-autogen, elixir-format
+msgid "This is not a shared user."
+msgstr "這不是共用使用者。"
+
+#: lib/mails/mails.ex:286
+#, elixir-autogen, elixir-format
+msgid "To get access, sign up via the link below."
+msgstr "請透過下方連結註冊以取得存取權。"
+
+#: lib/integration.ex:8
+#, elixir-autogen, elixir-format
+msgid "Users, accounts and profiles"
+msgstr "使用者、帳號與個人檔案"
+
+#: lib/users/shared_users.ex:109 lib/users/shared_users.ex:109 lib/users/shared_users.ex:109 lib/users/shared_users.ex:184 lib/users/shared_users.ex:184 lib/users/shared_users.ex:184
+#, elixir-autogen, elixir-format
+msgid "You are not authorized to manage this shared user."
+msgstr "你無權管理這個共用使用者。"
+
+#: lib/users/shared_users.ex:187 lib/users/shared_users.ex:187 lib/users/shared_users.ex:187
+#, elixir-autogen, elixir-format
+msgid "You can't remove the only team member managing this profile."
+msgstr "你無法移除負責管理此檔案的唯一團隊成員。"
+
+#. URLs: https://campground.bonfire.cafe/login/forgot-password
+#: lib/mails/mails.ex:181
+#, elixir-autogen, elixir-format
+msgid "Click the following link to sign in to %{app_name}:"
+msgstr "點選以下連結登入 %{app_name}："
+
+#. URLs: https://campground.bonfire.cafe/login/forgot-password
+#: lib/mails/mails.ex:184
+#, elixir-autogen, elixir-format
+msgid "For security reasons, this link expires after 24 hours. If you didn't request this login, you can simply ignore this email."
+msgstr "為保障安全，此連結將於 24 小時後失效。若非你要求登入，請忽略這封信。"
+
+#. URLs: https://campground.bonfire.cafe/login/forgot-password
+#: lib/mails/mails.ex:214
+#, elixir-autogen, elixir-format
+msgid "Hello %{first_name},"
+msgstr "%{first_name}，你好："
+
+#. URLs: https://campground.bonfire.cafe/login/forgot-password
+#: lib/mails/mails.ex:216
+#, elixir-autogen, elixir-format
+msgid "Hello,"
+msgstr "你好："
+
+#. URLs: https://campground.bonfire.cafe/login/forgot-password
+#: lib/mails/mails.ex:85 lib/mails/mails.ex:187
+#, elixir-autogen, elixir-format
+msgid "See you soon!"
+msgstr "期待再見！"
+
+#. URLs: https://campground.bonfire.cafe/login/forgot-password
+#: lib/mails/mails.ex:87 lib/mails/mails.ex:189
+#, elixir-autogen, elixir-format
+msgid "You can also copy this URL and paste it into your browser:"
+msgstr "你也可以複製此網址並貼到瀏覽器："
+
+#. URLs: https://campground.bonfire.cafe/login/forgot-password
+#: lib/mails/mails.ex:86 lib/mails/mails.ex:188
+#, elixir-autogen, elixir-format
+msgid "Your %{app_name} team"
+msgstr "%{app_name} 團隊"
+
+#. URLs: https://campground.bonfire.cafe/login/forgot-password
+#: lib/mails/mails.ex:180
+#, elixir-autogen, elixir-format
+msgid "Your login link for %{app_name}"
+msgstr "你的 %{app_name} 登入連結"
+
+#: lib/mails/mails.ex:81
+#, elixir-autogen, elixir-format
+msgid "thanks for signing up to %{app_name}."
+msgstr "感謝你註冊 %{app_name}。"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "Delete this character"
+msgstr "刪除此身分"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "Delete this profile"
+msgstr "刪除此個人檔案"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "Delete this user"
+msgstr "刪除此使用者"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "character"
+msgstr "身分"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "profile"
+msgstr "個人檔案"
+
+#: lib/components/activity/actions/more_actions_live.sface:182 lib/localise.ex:10 lib/localise.ex:10 lib/views/deletion/deleted_controller.ex:7
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "user"
+msgstr "使用者"
+
+#: lib/sensitive_actions/delete_account.ex:21
+#, elixir-autogen, elixir-format
+msgid "Account deletion requested"
+msgstr "已提出刪除帳號申請"
+
+#. URLs: https://campground.bonfire.cafe/login/forgot-password
+#: lib/mails/mails.ex:131
+#, elixir-autogen, elixir-format
+msgid "Click the button below to choose a new password and continue."
+msgstr "點選下方按鈕設定新密碼並繼續。"
+
+#. URLs: https://campground.bonfire.cafe/login/forgot-password
+#: lib/mails/mails.ex:191
+#, elixir-autogen, elixir-format
+msgid "Click the following link to sign in and continue:"
+msgstr "點選下方連結登入並繼續："
+
+#: lib/mails/mails.ex:154
+#, elixir-autogen, elixir-format
+msgid "Confirm it's you"
+msgstr "確認身分"
+
+#: lib/mails/mails.ex:145
+#, elixir-autogen, elixir-format
+msgid "Continue"
+msgstr "繼續"
+
+#: lib/sensitive_actions/delete_account.ex:29
+#, elixir-autogen, elixir-format
+msgid "Delete your account"
+msgstr "刪除你的帳號"
+
+#: lib/sensitive_actions/delete_user.ex:30
+#, elixir-autogen, elixir-format
+msgid "Delete your profile"
+msgstr "刪除你的個人檔案"
+
+#: lib/users/shared_users.ex:118 lib/users/shared_users.ex:118 lib/users/shared_users.ex:118
+#, elixir-autogen, elixir-format
+msgid "Please specify the username of the person to add."
+msgstr "請指定要新增的使用者名稱。"
+
+#: lib/sensitive_actions/delete_user.ex:21
+#, elixir-autogen, elixir-format
+msgid "Profile deletion requested"
+msgstr "已提出刪除個人檔案申請"
+
+#: lib/sensitive_actions/delete_user.ex:33
+#, elixir-autogen, elixir-format
+msgid "This deletes %{profile} and its data, but keeps your account and other profiles. This action cannot be undone."
+msgstr "這會刪除 %{profile} 和相關資料，保留你的帳號與其他個人檔案。此操作無法復原。"
+
+#: lib/sensitive_actions/delete_account.ex:65
+#, elixir-autogen, elixir-format
+msgid "This deletes all your profiles, posts and other data from this server. This action cannot be undone."
+msgstr "這會從伺服器刪除你所有的個人檔案、貼文及其他資料。此操作無法復原。"
+
+#: lib/sensitive_actions/delete_user.ex:58
+#, elixir-autogen, elixir-format
+msgid "This deletes the selected profile and its data, but keeps your account and other profiles. This action cannot be undone."
+msgstr "這會刪除所選個人檔案及相關資料，保留你的帳號與其他個人檔案。此操作無法復原。"
+
+#: lib/users/shared_users.ex:94 lib/users/shared_users.ex:94 lib/users/shared_users.ex:94
+#, elixir-autogen, elixir-format
+msgid "This identity belongs to another instance, so it cannot be shared here."
+msgstr "此身分屬於其他站台，無法在本站共用。"
+
+#: lib/mails/mails.ex:144
+#, elixir-autogen, elixir-format
+msgid "This link verifies you to: %{action}."
+msgstr "此連結用於驗證你的身分，以執行「%{action}」。"
+
+#: lib/sensitive_actions/delete_user.ex:53
+#, elixir-autogen, elixir-format
+msgid "This profile is not available for deletion by your account."
+msgstr "你的帳號無權刪除此個人檔案。"
+
+#: lib/sensitive_actions/delete_account.ex:22
+#, elixir-autogen, elixir-format
+msgid "Your account and its data have been queued for deletion."
+msgstr "你的帳號與相關資料已排入刪除佇列。"
+
+#: lib/sensitive_actions/delete_user.ex:22
+#, elixir-autogen, elixir-format
+msgid "Your profile and its data have been queued for deletion."
+msgstr "你的個人檔案與相關資料已排入刪除佇列。"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "Delete this shared user"
+msgstr "刪除此共用使用者"
+
+#: lib/localise.ex:10 lib/localise.ex:10
+#, elixir-autogen, elixir-format
+msgctxt "object"
+msgid "shared user"
+msgstr "共用使用者"
+
+#. URLs: https://campground.bonfire.cafe/pub/shared_inbox
+#: lib/characters.ex:43
+#, elixir-autogen, elixir-format
+msgid "Allow letters from any script in usernames, not only a-z, 0-9 and _"
+msgstr "允許使用者名稱包含各種文字的字母，不再限於 a–z、0–9 和底線"
+
+#: lib/users/users.ex:852 lib/users/users.ex:852 lib/users/users.ex:852
+#, elixir-autogen, elixir-format
+msgid "This is the last admin of the instance. Make someone else an admin first."
+msgstr "這是本站最後一位管理員。請先指定其他管理員。"
+
+#. URLs: https://campground.bonfire.cafe/pub/shared_inbox
+#: lib/characters.ex:42
+#, elixir-autogen, elixir-format
+msgid "Unicode usernames"
+msgstr "Unicode 使用者名稱"
+
+#: lib/mails/mails.ex:82
+#, elixir-autogen, elixir-format
+msgid "Just open the following link to confirm your email and get started:"
+msgstr "開啟下方連結即可確認電子郵件並開始使用："
+
+#: lib/sensitive_actions/delete_user.ex:47
+#, elixir-autogen, elixir-format
+msgid "Block this user instance-wide before deleting them."
+msgstr "刪除前先在全站封鎖此使用者。"
+
+#: lib/sensitive_actions/delete_account.ex:27 lib/sensitive_actions/delete_account.ex:28
+#, elixir-autogen, elixir-format
+msgid "Delete this account"
+msgstr "刪除此帳號"
+
+#: lib/sensitive_actions/delete_user.ex:27 lib/sensitive_actions/delete_user.ex:28 lib/sensitive_actions/delete_user.ex:29
+#, elixir-autogen, elixir-format
+msgid "Delete this user"
+msgstr "刪除此使用者"
+
+#: lib/sensitive_actions/delete_account.ex:56
+#, elixir-autogen, elixir-format
+msgid "This account has an instance admin, so revoke their admin role first, then delete the account."
+msgstr "此帳號包含站台管理員，請先撤銷其管理員權限再刪除帳號。"
+
+#: lib/sensitive_actions/delete_account.ex:61
+#, elixir-autogen, elixir-format
+msgid "This account is not available for deletion by your account."
+msgstr "你的帳號無權刪除此帳號。"
+
+#: lib/sensitive_actions/delete_user.ex:40
+#, elixir-autogen, elixir-format
+msgid "This deletes %{profile} and its data, but keeps their account and other profiles. This action cannot be undone."
+msgstr "這會刪除 %{profile} 和相關資料，保留對方的帳號與其他個人檔案。此操作無法復原。"
+
+#: lib/sensitive_actions/delete_account.ex:46
+#, elixir-autogen, elixir-format
+msgid "This deletes the account and its %{count} profile, with their posts and other data, from this server. This action cannot be undone."
+msgid_plural "This deletes the account and its %{count} profiles, with their posts and other data, from this server. This action cannot be undone."
+msgstr[0] "這會從伺服器刪除此帳號及其 %{count} 份個人檔案、貼文與其他資料。此操作無法復原。"
+
+#: lib/sensitive_actions/delete_account.ex:35
+#, elixir-autogen, elixir-format
+msgid "This deletes your account and its %{count} profile, with their posts and other data, from this server. This action cannot be undone."
+msgid_plural "This deletes your account and its %{count} profiles, with their posts and other data, from this server. This action cannot be undone."
+msgstr[0] "這會從伺服器刪除你的帳號及其 %{count} 份個人檔案、貼文與其他資料。此操作無法復原。"
+
+#: lib/sensitive_actions/delete_user.ex:50
+#, elixir-autogen, elixir-format
+msgid "This user is an instance admin, so revoke their admin role first, then delete them."
+msgstr "此使用者是站台管理員，請先撤銷管理員權限再刪除。"
+
+#: lib/sensitive_actions/change_email.ex:13
+#, elixir-autogen, elixir-format
+msgid "Change your email"
+msgstr "變更電子郵件地址"
+
+#: lib/sensitive_actions/change_email.ex:23
+#, elixir-autogen, elixir-format
+msgid "Email change requested"
+msgstr "已提出變更電子郵件申請"
+
+#: lib/mails/mails.ex:317
+#, elixir-autogen, elixir-format
+msgid "If it wasn't you, you can safely ignore this email."
+msgstr "如果不是你操作的，請忽略這封信。"
+
+#: lib/mails/mails.ex:314
+#, elixir-autogen, elixir-format
+msgid "Log in"
+msgstr "登入"
+
+#: lib/sensitive_actions/change_email.ex:24
+#, elixir-autogen, elixir-format
+msgid "Please check your email for a confirmation link..."
+msgstr "請檢查郵箱中的確認連結..."
+
+#: lib/mails/mails.ex:310
+#, elixir-autogen, elixir-format
+msgid "Someone, hopefully you, tried to sign up to %{app_name} with this email address, but you already have an account."
+msgstr "有人嘗試使用此電子郵件地址註冊 %{app_name}，但你已有帳號。"
+
+#: lib/sensitive_actions/change_email.ex:17
+#, elixir-autogen, elixir-format
+msgid "This changes your account's email address to %{email}."
+msgstr "這會將你的帳號電子郵件地址變更為 %{email}。"
+
+#: lib/sensitive_actions/change_email.ex:20
+#, elixir-autogen, elixir-format
+msgid "This changes your account's email address."
+msgstr "這會變更你的帳號電子郵件地址。"
+
+#: lib/mails/mails.ex:303 lib/mails/mails.ex:308
+#, elixir-autogen, elixir-format
+msgid "You already have an account"
+msgstr "你已經有帳號"
+
+msgid "Could not find an existing account on this instance with that email or username."
+msgstr "本站找不到使用這個電子郵件地址或使用者名稱的帳號。"
+
+msgid "Just click the following link to confirm your email and get started:"
+msgstr "點選下方連結驗證電子郵件，即可開始使用："
+
+#: extensions/bonfire_me/lib/characters.ex:1
+#, elixir-autogen, elixir-format
+msgid "Delete this character"
+msgstr "刪除此身分"
+
+#: extensions/bonfire_me/lib/profiles.ex:1
+#, elixir-autogen, elixir-format
+msgid "Delete this profile"
+msgstr "刪除此個人檔案"
+
+#: extensions/bonfire_me/lib/users/shared_users.ex:1
+#, elixir-autogen, elixir-format
+msgid "Delete this shared user"
+msgstr "刪除此共用使用者"
+
+#: extensions/bonfire_me/lib/characters.ex:1
+#, elixir-autogen, elixir-format
+msgid "character"
+msgstr "身分"
+
+#: extensions/bonfire_me/lib/profiles.ex:1
+#, elixir-autogen, elixir-format
+msgid "profile"
+msgstr "個人檔案"
+
+#: extensions/bonfire_me/lib/users/shared_users.ex:1
+#, elixir-autogen, elixir-format
+msgid "shared user"
+msgstr "共用使用者"
+
+#: extensions/bonfire_me/lib/users/users.ex:1
+#, elixir-autogen, elixir-format
+msgid "user"
+msgstr "使用者"
+
+msgid "Everyone, including visitors"
+msgstr "所有人，包含訪客"
+
+msgid "Invite-only instance"
+msgstr "僅限邀請站台"
+
+msgid "Maximum number of users per account"
+msgstr "每個帳號的最大使用者數"
+
+msgid "Nobody"
+msgstr "不公開"
+
+msgid "Only people whose email address is on one of these domains can create an account. Leave empty to allow any email."
+msgstr "只有使用這些網域的電子郵件地址才能註冊。留空即可允許所有網域。"
+
+msgid "Only people with a valid invite link can sign up to this instance."
+msgstr "僅持有有效邀請連結的使用者可註冊此站台。"
+
+msgid "Registration & members"
+msgstr "註冊與成員"
+
+msgid "Restrict signups to email domains"
+msgstr "限制註冊用電子郵件網域"
+
+msgid "Show the number of members"
+msgstr "顯示成員人數"
+
+msgid "Signed-in people only"
+msgstr "僅限已登入者"
+
+msgid "Suggested Profiles"
+msgstr "推薦追蹤"
+
+msgid "Wherever moderators are listed: the homepage, About, widgets and apps. People can still message the moderators either way."
+msgstr "適用於首頁、關於、小工具和應用程式。任何設定下，使用者仍可傳訊給管理團隊。"
+
+msgid "Who can see who moderates this instance?"
+msgstr "誰能查看本站的管理團隊？"
+
+msgid "%{count} items will be deleted"
+msgstr "將刪除 %{count} 項"
+
+msgid "1 item will be deleted"
+msgstr "將刪除 1 項"
+
+msgid "Actions: %{list}."
+msgstr "操作：%{list}。"
+
+msgid "Data deletion requested"
+msgstr "已要求刪除資料"
+
+msgid "Delete your data"
+msgstr "刪除你的資料"
+
+msgid "From the last %{days} days."
+msgstr "最近 %{days} 天。"
+
+msgid "Older than %{days} days."
+msgstr "超過 %{days} 天。"
+
+msgid "Other servers will be asked to delete their copies."
+msgstr "將請求其他伺服器刪除副本。"
+
+msgid "Other servers will not be asked to delete their copies."
+msgstr "不會要求其他伺服器刪除副本。"
+
+msgid "The data you selected is being deleted. You can follow it on your federation status page."
+msgstr "正在刪除所選資料，可在聯邦狀態頁查看進度。"
+
+msgid "There is nothing selected to delete."
+msgstr "未選取要刪除的項目。"
+
+msgid "This deletes copies of other instances' posts from this instance. This action cannot be undone."
+msgstr "這會刪除本站儲存的其他站台貼文副本，無法復原。"
+
+msgid "This deletes the data you selected from your profile, but keeps your profile, followers and settings. This action cannot be undone."
+msgstr "這會刪除你從個人檔案選擇的資料，保留個人檔案、追蹤者與設定。無法復原。"
+
+msgid "Types: %{list}."
+msgstr "類型：%{list}。"
+
+msgid "Who can sign up, and what others can see about this instance's members."
+msgstr "誰可以註冊，以及其他人能查看哪些本站成員資訊。"
+
+msgid "text"
+msgstr "文字"

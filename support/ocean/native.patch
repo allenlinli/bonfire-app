@@ -1,0 +1,478 @@
+--- a/deps/bonfire_common/lib/localise/gettext.ex
++++ b/deps/bonfire_common/lib/localise/gettext.ex
+@@ -68,12 +68,7 @@
+   # else
+   use Gettext.Backend,
+     otp_app: :bonfire_common,
+-    default_locale:
+-      Bonfire.Common.Config.get_ext(
+-        :bonfire_common,
+-        [Bonfire.Common.Localise.Cldr, :default_locale],
+-        "en"
+-      ),
++    default_locale: "zh_TW",
+     allowed_locales: allowed_locales,
+     plural_forms: Bonfire.Common.Localise.Gettext.Plural,
+     priv: Application.compile_env!(:bonfire_common, :localisation_path),
+--- a/deps/bonfire_common/lib/modularity/extensions.ex
++++ b/deps/bonfire_common/lib/modularity/extensions.ex
+@@ -264,7 +264,7 @@
+       ">= 1.0.0"
+   """
+   def get_version(%{scm: Mix.SCM.Path} = dep),
+-    do: "forked from #{get_branch(dep)} #{do_get_version(dep)}"
++    do: Gettext.dgettext(Bonfire.Common.Localise.Gettext, "bonfire_common", "forked from %{version}", version: String.trim("#{get_branch(dep)} #{do_get_version(dep)}"))
+
+   def get_version(dep), do: do_get_version(dep)
+
+--- a/deps/bonfire_ghost/lib/web/components/ghost_settings_live.sface
++++ b/deps/bonfire_ghost/lib/web/components/ghost_settings_live.sface
+@@ -136,7 +136,7 @@
+                 description={l(
+                   "User ID that imported articles are attributed to when the Ghost author has no matching local user."
+                 )}
+-                placeholder="user ID"
++                placeholder={l("user ID")}
+                 class="input input-bordered input-sm flex-1"
+               />
+             </form>
+@@ -914,7 +914,7 @@
+         <#Icon iconify="ph:warning-circle" class="size-5" />
+         <div>
+           <h3 class="font-bold">{l("Error")}</h3>
+-          <p class="text-sm">{inspect(@error)}</p>
++          <p class="text-sm">{if @error == :not_configured, do: l("Not configured"), else: l("Unable to load Ghost settings.")}</p>
+         </div>
+       </div>
+     {/if}
+--- a/deps/bonfire_wordpress/lib/web/components/settings_live.sface
++++ b/deps/bonfire_wordpress/lib/web/components/settings_live.sface
+@@ -36,7 +36,7 @@
+             current_value={@auto_import_as}
+             name={l("Import as")}
+             description={l("ID of the user whose import the site is. New posts from the site come in as this user.")}
+-            placeholder="user ID"
++            placeholder={l("user ID")}
+             class="input input-bordered input-sm flex-1"
+           />
+         </form>
+--- a/deps/bonfire_files/lib/web/components/upload_emoji_live.sface
++++ b/deps/bonfire_files/lib/web/components/upload_emoji_live.sface
+@@ -27,7 +27,7 @@
+             name="shortcode"
+             aria-label={l("Shortcode")}
+             type="text"
+-            placeholder="e.g: :light_my_fire:"
++            placeholder={l("e.g: :light_my_fire:")}
+             class="input input-bordered w-full"
+           />
+         </div>
+--- a/deps/bonfire_gatherings/lib/web/views/events/events_live.ex
++++ b/deps/bonfire_gatherings/lib/web/views/events/events_live.ex
+@@ -17,7 +17,7 @@
+   alias Bonfire.Gatherings.Web.WidgetEventsCalendarLive
+
+   declare_extension(
+-    "Gatherings",
++    l("Gatherings"),
+     icon: "bi:app",
+     description: l("Organisation of events"),
+     # default_nav: [
+--- a/extensions/bonfire_ui_common/lib/components/placeholders/empty_feed.sface
++++ b/extensions/bonfire_ui_common/lib/components/placeholders/empty_feed.sface
+@@ -2,7 +2,7 @@
+   <div class="mo-fire">
+     <Bonfire.UI.Common.NextGenImageLive
+       src="/images/bonfire-exausted.png"
+-      title="bonfire logo"
++      title={l("bonfire logo")}
+       alt="bonfire"
+       class="h-32 mx-auto"
+     />
+--- a/extensions/bonfire_ui_common/lib/components/settings/templates/settings_radios_live.sface
++++ b/extensions/bonfire_ui_common/lib/components/settings/templates/settings_radios_live.sface
+@@ -72,7 +72,7 @@
+                   title={label}
+                   class="block size-7 rounded-full bg-primary text-primary ring-offset-2 ring-offset-base-100 transition-shadow duration-150 peer-checked:ring-2 peer-checked:ring-current peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-primary"
+                 >
+-                  <span class="sr-only">{label}</span>
++                  <span class="sr-only">{Gettext.dgettext(Bonfire.Common.Localise.Gettext, "bonfire_ui_common", label)}</span>
+                 </span>
+               {#elseif @variant == :theme_cards}
+                 {!-- a small page drawn in the theme the option names; "system" shows light and dark side by side --}
+@@ -95,7 +95,7 @@
+                       <span class="h-1 w-5/6 rounded-full bg-fill-strong" />
+                     </span>
+                   </span>
+-                  <span class="option-label">{label}</span>
++                  <span class="option-label">{Gettext.dgettext(Bonfire.Common.Localise.Gettext, "bonfire_ui_common", label)}</span>
+                 </span>
+               {#else}
+                 {!-- a tile per font: a sample and the font's name, both set in that font; the chosen one gets a ring --}
+@@ -108,7 +108,7 @@
+                       class="flex flex-col gap-1 h-full p-3 rounded-field ring-1 ring-divider transition-[box-shadow,background-color] duration-150 hover:bg-fill peer-checked:ring-2 peer-checked:ring-primary peer-checked:[&_.option-label]:font-medium peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary"
+                     >
+                       <span class="type-title text-base-content" aria-hidden="true">Aa</span>
+-                      <span class="option-label type-meta text-base-content">{label}</span>
++                      <span class="option-label type-meta text-base-content">{Gettext.dgettext(Bonfire.Common.Localise.Gettext, "bonfire_ui_common", label)}</span>
+                       <span :if={description} class="type-caption text-subtle">{description}</span>
+                     </span>
+                 {/case}
+--- a/extensions/bonfire_ui_common/lib/components/nav/header/page_header_live.sface
++++ b/extensions/bonfire_ui_common/lib/components/nav/header/page_header_live.sface
+@@ -85,7 +85,10 @@
+                 truncate: !settings_page?(@__context__)
+               }
+             >
+-              {@page_title}
++              {if @page in [:instance_settings, "instance_settings", :about, "about", :settings, "settings"] and
++                    @page_title in ["Extensions", "Blocked", "Ghosted", "Silenced", "Home", "Instance Admins", "Instance Moderators", "Suggested Profiles", "Open_id", "Invite_links", "Local instance roles & boundaries"],
++                do: Gettext.dgettext(Bonfire.Common.Localise.Gettext, if(@page_title == "Extensions", do: "bonfire_ui_me", else: "bonfire_ui_common"), @page_title),
++                else: @page_title}
+             </h1>
+           {/if}
+         </div>
+--- a/extensions/bonfire_ui_common/lib/components/settings/change_theme_live.sface
++++ b/extensions/bonfire_ui_common/lib/components/settings/change_theme_live.sface
+@@ -18,7 +18,7 @@
+         >
+           <span class="size-2 rounded-full bg-primary" />Aa
+         </span>
+-        {t |> to_string() |> String.capitalize()}
++        {Gettext.dgettext(Bonfire.Common.Localise.Gettext, "bonfire_ui_common", t |> to_string() |> String.capitalize())}
+       </button>
+     {/for}
+   </div>
+--- a/extensions/bonfire_ui_common/lib/components/modals/inline_modal_live.sface
++++ b/extensions/bonfire_ui_common/lib/components/modals/inline_modal_live.sface
+@@ -64,7 +64,7 @@
+       method="dialog"
+       class="modal-backdrop"
+     >
+-      <button formmethod="dialog" type="button" data-role="close_modal">close</button>
++      <button formmethod="dialog" type="button" data-role="close_modal">{l("Close")}</button>
+     </Phoenix.Component.dynamic_tag>
+   </dialog>
+ </div>
+--- a/deps/bonfire_open_id/lib/web/components/sign_in_with_external_providers_live.sface
++++ b/deps/bonfire_open_id/lib/web/components/sign_in_with_external_providers_live.sface
+@@ -49,7 +49,7 @@
+                     )} <LinkLive class="link" to="https://orcid.org">{l("Learn more at orcid.org")}</LinkLive></p>
+                   <div class="modal-action">
+                     <form method="dialog" class="modal-action">
+-                      <button class="btn" type="submit">close</button>
++                      <button class="btn" type="submit">{l("Close")}</button>
+                     </form>
+                   </div>
+                 </div>
+--- a/deps/bonfire_ui_boundaries/lib/web/components/acls/my_acls_live.sface
++++ b/deps/bonfire_ui_boundaries/lib/web/components/acls/my_acls_live.sface
+@@ -50,7 +50,7 @@
+                   >
+                     <#Icon iconify="ph:intersection-duotone" class="size-7 text-muted shrink-0" />
+                     <div class="flex-1 min-w-0">
+-                      <div class="text-sm font-medium">{e(acl, :named, :name, nil) || e(acl, :stereotyped, :named, :name, nil) || l("Untitled")}</div>
++                      <div class="text-sm font-medium">{Gettext.dgettext(Bonfire.Common.Localise.Gettext, "bonfire_boundaries", e(acl, :named, :name, nil) || e(acl, :stereotyped, :named, :name, nil) || l("Untitled"))}</div>
+                       <Bonfire.UI.Boundaries.AclSubjectsPreviewLive
+                         grants={e(acl, :grants, [])}
+                         counted_as={:audiences}
+--- a/deps/bonfire_ui_boundaries/lib/web/components/acls/acl_subjects_preview_live.sface
++++ b/deps/bonfire_ui_boundaries/lib/web/components/acls/acl_subjects_preview_live.sface
+@@ -19,8 +19,8 @@
+             />
+           {#else}
+             <span
+-              title={e(subject, :named, :name, nil) || e(subject, :stereotyped, :named, :name, nil) ||
+-                e(subject, :name, nil) || id(subject)}
++              title={Bonfire.UI.Boundaries.circle_label(id(subject), e(subject, :named, :name, nil) || e(subject, :stereotyped, :named, :name, nil) ||
++                e(subject, :name, nil) || id(subject))}
+               class="flex items-center size-5 rounded-full place-content-center"
+             >
+               <#Icon iconify="ph:circle-duotone" class={"inline-block size-5 #{@accent_class}"} />
+--- a/deps/bonfire_ui_boundaries/lib/web/components/acls/instance_permissions_live.sface
++++ b/deps/bonfire_ui_boundaries/lib/web/components/acls/instance_permissions_live.sface
+@@ -71,7 +71,7 @@
+                     {#else}
+                       <#Icon iconify="ph:square" class="size-4 text-subtle" />
+                     {/if}
+-                    <span>{audience.name}</span>
++                    <span>{Bonfire.UI.Boundaries.circle_label(audience.id, audience.name)}</span>
+                   </button>
+               {/case}
+             {/for}
+@@ -89,7 +89,7 @@
+                     {#else}
+                       <#Icon iconify="ph:check-bold" class="size-3.5 text-success" />
+                     {/if}
+-                    <span class="text-base-content">{audience.name}</span>
++                    <span class="text-base-content">{Bonfire.UI.Boundaries.circle_label(audience.id, audience.name)}</span>
+                   </span>
+                 {/for}
+               </div>
+--- a/deps/bonfire_ui_boundaries/lib/integration.ex
++++ b/deps/bonfire_ui_boundaries/lib/integration.ex
+@@ -4,4 +4,12 @@
+   use Bonfire.Common.Config
+
+   def repo, do: Config.repo()
++
++  def circle_label(id, name) when is_binary(name) do
++    if id in Bonfire.Boundaries.Circles.built_in_ids(),
++      do: Gettext.dgettext(Bonfire.Common.Localise.Gettext, "bonfire_boundaries", name),
++      else: name
++  end
++
++  def circle_label(_, name), do: name
+ end
+--- a/deps/bonfire_ui_boundaries/lib/web/components/acls/acl_live.sface
++++ b/deps/bonfire_ui_boundaries/lib/web/components/acls/acl_live.sface
+@@ -4,7 +4,7 @@
+     data-role="acl_name"
+     class="sr-only"
+   >
+-    {e(@acl, :named, :name, nil)}
++    {if id(@acl) in Bonfire.Boundaries.Acls.built_in_ids(), do: Gettext.dgettext(Bonfire.Common.Localise.Gettext, "bonfire_boundaries", e(@acl, :named, :name, "")), else: e(@acl, :named, :name, nil)}
+   </h1>
+   {#case e(@type, nil)}
+     {#match :group}
+--- a/deps/bonfire_ui_boundaries/lib/web/components/roles/role_card_live.sface
++++ b/deps/bonfire_ui_boundaries/lib/web/components/roles/role_card_live.sface
+@@ -13,7 +13,7 @@
+         <#Icon iconify="mingcute:hat-fill" class="size-5 text-info" />
+       </div>
+       <div>
+-        <h3 class="font-medium">{Recase.to_title(to_string(@role_name))}</h3>
++        <h3 class="font-medium">{if @role_name in [:moderate, "moderate"], do: l("Moderate"), else: Recase.to_title(to_string(@role_name))}</h3>
+         <div class="flex items-center gap-1.5">
+           <span :if={@read_only} class="badge badge-sm badge-secondary badge-ghost">{l("Built-in")}</span>
+           <span class="text-sm text-muted">{permission_summary(@role_verbs)}</span>
+--- a/deps/bonfire_ui_boundaries/lib/web/components/acls/my_acls_live.sface
++++ b/deps/bonfire_ui_boundaries/lib/web/components/acls/my_acls_live.sface
+@@ -17,12 +17,12 @@
+                 <li class="list-row">
+                   <#Icon iconify="ph:intersection-duotone" class="size-7 text-primary" />
+                   <div>
+-                    <div class="text-sm font-medium">{e(acl, :named, :name, nil) || e(acl, :stereotyped, :named, :name, nil) || l("Untitled")}</div>
++                    <div class="text-sm font-medium">{if id(acl) in Bonfire.Boundaries.Acls.built_in_ids(), do: Gettext.dgettext(Bonfire.Common.Localise.Gettext, "bonfire_boundaries", e(acl, :named, :name, nil) || e(acl, :stereotyped, :named, :name, nil) || l("Untitled")), else: e(acl, :named, :name, nil) || e(acl, :stereotyped, :named, :name, nil) || l("Untitled")}</div>
+                     <Bonfire.UI.Boundaries.AclSubjectsPreviewLive grants={e(acl, :grants, [])} />
+                   </div>
+                   <LinkLive
+                     class="btn btn-sm"
+-                    aria-label={l("Manage %{name}", name: e(acl, :named, :name, nil) || l("preset"))}
++                    aria-label={l("Manage %{name}", name: if(id(acl) in Bonfire.Boundaries.Acls.built_in_ids(), do: Gettext.dgettext(Bonfire.Common.Localise.Gettext, "bonfire_boundaries", e(acl, :named, :name, nil) || l("preset")), else: e(acl, :named, :name, nil) || l("preset")))}
+                     to={if @scope != nil,
+                       do: ~p"/settings/boundaries/scope/instance/acl/#{id(acl)}",
+                       else: ~p"/settings/boundaries/acl/#{id(acl)}"}
+--- a/deps/bonfire_ui_reactions/lib/components/emoji_reactions/emoji_reactions_live.sface
++++ b/deps/bonfire_ui_reactions/lib/components/emoji_reactions/emoji_reactions_live.sface
+@@ -21,6 +21,6 @@
+         hover:bg-primary/10 transition-transform duration-150 ease-out hover:scale-105 hover:-translate-y-0.5"
+-      title="Add reaction"
+-      aria-label="Add emoji reaction"
++      title={l("Add reaction")}
++      aria-label={l("Add emoji reaction")}
+       aria-haspopup="true"
+     >
+       <#Icon iconify="ph:smiley-wink-fill" class="size-5 opacity-50 group-hover:text-primary" />
+--- a/deps/bonfire_ui_topics/lib/components/new_topic/new_topic_live.sface
++++ b/deps/bonfire_ui_topics/lib/components/new_topic/new_topic_live.sface
+@@ -41,8 +41,8 @@
+
+       <div class="w-full form-control">
+         <select name="to_boundaries" class="w-full select select-bordered">
+-          <option value="" selected>Standard: inherits the boundaries of the group</option>
+-          <option value="annoucement" disabled>Announcements: Only group caretakers can post</option>
++          <option value="" selected>{l("Standard: inherits the boundaries of the group")}</option>
++          <option value="annoucement" disabled>{l("Announcements: Only group caretakers can post")}</option>
+           {!-- <option>Public: Anyone can post</option> --}
+         </select>
+       </div>
+--- a/deps/bonfire_editor_milkdown/lib/web/components/composer/milkdown.sface
++++ b/deps/bonfire_editor_milkdown/lib/web/components/composer/milkdown.sface
+@@ -10,7 +10,7 @@
+   data-replace-draft-confirm={l("Replace your draft with this reply? The draft will be discarded.")}
+   data-disable-mentions={e(@smart_input_opts, :create_object_type, nil) in [:message, "message"] and "true"}
+   id="editor_milkdown_container"
+-  aria-label="Markdown editor"
++  aria-label={l("Markdown editor")}
+   role="textbox"
+   aria-multiline="true"
+ >
+--- a/deps/bonfire_label/lib/web/components/modal/content_label_live.sface
++++ b/deps/bonfire_label/lib/web/components/modal/content_label_live.sface
+@@ -45,7 +45,7 @@
+               <textarea
+                 name="html_body"
+                 class="textarea textarea-bordered leading-[20px] text-sm h-32"
+-                placeholder="Type here"
++                placeholder={l("Type here")}
+               />
+             </label>
+
+--- a/extensions/bonfire_ui_common/lib/components/settings/change_locale_live.sface
++++ b/extensions/bonfire_ui_common/lib/components/settings/change_locale_live.sface
+@@ -19,6 +19,6 @@
+       {/case}
+     </option>
+   {#else}
+-    <option>No localisation available</option>
++    <option>{l("No localisation available")}</option>
+   {/for}
+ </select>
+--- a/extensions/bonfire_ui_common/lib/components/config_settings/config_settings_list_live.sface
++++ b/extensions/bonfire_ui_common/lib/components/config_settings/config_settings_list_live.sface
+@@ -2,11 +2,11 @@
+ <table class="table table-fixed table-zebra [overflow-wrap:anywhere]">
+   <thead>
+     <tr class="whitespace-normal">
+-      <th class="max-w-[200px]">Name</th>
+-      <th class="max-w-[200px]">Current value</th>
+-      <th :if={@scope != :instance and @type != :instance_config} class="max-w-[200px]">Default for instance</th>
+-      <th class="max-w-[200px]">Default in code</th>
+-      <th class="max-w-[200px]">Locations</th>
++      <th class="max-w-[200px]">{l("Name")}</th>
++      <th class="max-w-[200px]">{l("Current value")}</th>
++      <th :if={@scope != :instance and @type != :instance_config} class="max-w-[200px]">{l("Default for instance")}</th>
++      <th class="max-w-[200px]">{l("Default in code")}</th>
++      <th class="max-w-[200px]">{l("Locations")}</th>
+     </tr>
+   </thead>
+   <tbody>
+@@ -100,7 +100,7 @@
+           )
+           |> format_value()}</th>
+
+-        <td class="p-2 text-sm whitespace-pre-wrap break-all">{#if is_nil(item.default) and item.defaults != []}<span class="badge badge-error">Warning: multiple defaults</span>{#else}{format_value(item.default)}{/if}</td>
++        <td class="p-2 text-sm whitespace-pre-wrap break-all">{#if is_nil(item.default) and item.defaults != []}<span class="badge badge-error">{l("Warning: multiple defaults")}</span>{#else}{format_value(item.default)}{/if}</td>
+         <td class="p-2 text-xs">
+           {#for loc <- item.locations}
+             <div class="mb-1">
+--- a/extensions/bonfire_ui_common/lib/components/config_settings/config_settings_registry_live.sface
++++ b/extensions/bonfire_ui_common/lib/components/config_settings/config_settings_registry_live.sface
+@@ -71,7 +71,7 @@
+                 stroke-width="2"
+                 d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+               /></svg>
+-            <span>No configuration keys found matching your search.</span>
++            <span>{l("No configuration keys found matching your search.")}</span>
+           </div>
+         </div>
+       {#else}
+@@ -99,7 +99,7 @@
+                 stroke-width="2"
+                 d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+               /></svg>
+-            <span>No settings keys found matching your search.</span>
++            <span>{l("No settings keys found matching your search.")}</span>
+           </div>
+         </div>
+       {#else}
+--- a/extensions/bonfire_ui_common/lib/components/nav/tabs/tabs_live.sface
++++ b/extensions/bonfire_ui_common/lib/components/nav/tabs/tabs_live.sface
+@@ -1,4 +1,4 @@
+-<nav role="tabpanel" class={@class} aria-label="Switch between tabs">
++<nav role="tabpanel" class={@class} aria-label={l("Switch between tabs")}>
+   {#if @type == :select}
+     <div class="flex justify-between items-center w-full pb-3 px-4">
+       <Bonfire.UI.Common.DropdownLive
+--- a/extensions/bonfire_ui_me/lib/views/safety/allowlisted_live.sface
++++ b/extensions/bonfire_ui_me/lib/views/safety/allowlisted_live.sface
+@@ -1,5 +1,5 @@
+ <div class="bonfire-wrapper">
+-  <p>User level allow-lists are coming soon. For now the instance allow-list defined by the instance moderators applies.</p>
++  <p>{l("User level allow-lists are coming soon. For now the instance allow-list defined by the instance moderators applies.")}</p>
+   {!-- <StatefulComponent
+     module={maybe_component(Bonfire.UI.Boundaries.AllowlistLive, @__context__)}
+     id="allowlisted_component"
+--- a/extensions/bonfire_ui_me/lib/components/signup/signup_form_live.sface
++++ b/extensions/bonfire_ui_me/lib/components/signup/signup_form_live.sface
+@@ -104,7 +104,7 @@
+                 <#Icon class="shrink-0 size-5" solid="Exclamation" />
+                 <div class="ml-3">
+                   <h3 class="text-sm font-medium">
+-                    {l("This email is taken.")} Did you mean to <LinkLive to={~p"/login"}>log in</LinkLive>?
++                    {l("This email is taken.")} <LinkLive to={~p"/login"}>{l("Did you mean to log in?")}</LinkLive>
+                   </h3>
+                 </div>
+               </div>
+--- a/extensions/bonfire_ui_common/lib/components/modals/open_modal_live.sface
++++ b/extensions/bonfire_ui_common/lib/components/modals/open_modal_live.sface
+@@ -15,7 +15,7 @@
+         >
+           <#slot {@open_btn, value: @value, show: @expander_open || @show}>
+             <span class={@open_btn_class}>
+-              {@open_btn_text || "Open modal"}
++              {@open_btn_text || l("Open modal")}
+             </span>
+           </#slot>
+         </button>
+@@ -30,7 +30,7 @@
+         >
+           <#slot {@open_btn, value: @value, show: @expander_open || @show}>
+             <span class={@open_btn_class}>
+-              {@open_btn_text || "Open modal"}
++              {@open_btn_text || l("Open modal")}
+             </span>
+           </#slot>
+         </a>
+--- a/extensions/bonfire_ui_common/lib/components/modals/inline_modal_live.sface
++++ b/extensions/bonfire_ui_common/lib/components/modals/inline_modal_live.sface
+@@ -8,7 +8,7 @@
+   <button type="button" data-role="open_modal" class={"w-full text-left", @open_btn_wrapper_class}>
+     <#slot {@open_btn, value: @value}>
+       <div class={@open_btn_class}>
+-        {@open_btn_text || "Open modal"}
++        {@open_btn_text || l("Open modal")}
+       </div>
+     </#slot>
+   </button>
+--- a/deps/bonfire_ui_groups/lib/components/sidebar_groups_order/sidebar_groups_order_live.ex
++++ b/deps/bonfire_ui_groups/lib/components/sidebar_groups_order/sidebar_groups_order_live.ex
+@@ -14,9 +14,9 @@
+     order: 2
+   )
+
+-  declare_settings_component("Sidebar order",
++  declare_settings_component(l("Sidebar order"),
+     icon: "ph:list-bullets-duotone",
+-    description: "Order and remove the groups pinned to everyone's sidebar.",
++    description: l("Order and remove the groups pinned to everyone's sidebar."),
+     scope: :instance
+   )
+
+--- a/deps/bonfire_ui_boundaries/lib/web/live_handlers/boundaries_live_handler.ex
++++ b/deps/bonfire_ui_boundaries/lib/web/live_handlers/boundaries_live_handler.ex
+@@ -1102,11 +1102,11 @@
+     # |> debug("myacccl")
+   end
+
+-  defp acl_meta(%{id: acl_id, stereotyped: %{stereotype_id: "1HANDP1CKEDZEPE0P1E1F0110W"}} = acl) do
++  defp acl_meta(%{id: acl_id, stereotyped: %{stereotype_id: "1HANDP1CKEDZEPE0P1E1F0110W"}}) do
+     %{
+       id: acl_id,
+       field: :to_boundaries,
+-      description: e(acl, :stereotyped, :named, :name, nil),
++      description: Gettext.dgettext(Bonfire.Common.Localise.Gettext, "bonfire_boundaries", "People who I follow may read, interact, and reply"),
+       name: l("Follows"),
+       icon: "ph:eye-duotone"
+     }
+--- a/deps/bonfire_ui_groups/lib/components/boundaries/boundary_scope_selector_live.sface
++++ b/deps/bonfire_ui_groups/lib/components/boundaries/boundary_scope_selector_live.sface
+@@ -56,13 +56,10 @@
+     <div class="mt-1 pl-3 border-l-2 border-divider">
+       <div class="text-xs text-muted mb-2">
+         {l("How visible, within %{scope}:",
+-          scope:
+-            e(
+-              Bonfire.Common.Config.get(:scopes, %{}, :bonfire_boundaries),
+-              @selected_scope,
+-              :label,
+-              @selected_scope
+-            )
++          scope: Enum.find_value(@scope_ordered, l("This instance"), fn
++            {_, meta, true} -> e(meta, :label, nil)
++            _ -> nil
++          end)
+         )}
+       </div>
+       <div class="flex flex-wrap gap-0.5 p-0.5 rounded-box border border-divider bg-base-content/[0.03]">

@@ -1,0 +1,11 @@
+--- a/lib/web/forums_live.sface
++++ b/lib/web/forums_live.sface
+@@ -24,7 +24,7 @@
+     <button :if={@cursor} class="btn btn-sm my-2" phx-click="local-next">{l("Next forums")}</button>
+     {#if Catalog.enabled?()}
+       <section class="mt-6 rounded-box border border-base-300 p-4" aria-busy={to_string(@busy)}>
+-        <h2 class="font-semibold">Threadiverse Catalog</h2>
++        <h2 class="font-semibold">{l("Threadiverse Catalog")}</h2>
+         <p class="my-2 text-sm">{l("Searching sends the current search term to catalog.catodon.rocks. Opening a forum contacts its server.")}</p>
+         <p :if={@problem} role="alert" class="text-error">{@problem}</p>
+         <p :if={@remote == []}>{l("No matching remote forums.")}</p>

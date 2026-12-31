@@ -1,0 +1,255 @@
+#  This file is a PO Template file.
+#
+#  "msgid"s here are often extracted from source code.
+#  Add new messages manually only if they're dynamic
+#  messages that can't be statically extracted.
+#
+#  Run "mix gettext.extract" to bring this file up to
+#  date. Leave "msgstr"s empty as changing them here has no
+#  effect: edit them in PO (.po) files instead.
+#
+# Translators:
+# Poesty Li, 2026
+# Mayel de Borniol, 2026
+#
+msgid ""
+msgstr ""
+"Last-Translator: Mayel de Borniol, 2026\n"
+"Language-Team: Chinese (Taiwan) (https://app.transifex.com/bonfire/teams/138385/zh_TW/)\n"
+"Language: zh_TW\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: lib/components/contact_picker_live.sface:9
+#, elixir-autogen, elixir-format
+msgid "Back"
+msgstr "返回"
+
+#: lib/components/contact_picker_live.sface:20
+#, elixir-autogen, elixir-format
+msgid "Compose"
+msgstr "撰寫"
+
+#: lib/components/message_threads_live.sface:157 lib/components/message_threads_live.sface:174
+#, elixir-autogen, elixir-format
+msgid "Conversation"
+msgstr "對話"
+
+#: lib/live_handlers/messages_live_handler.ex:49
+#, elixir-autogen, elixir-format
+msgid "Could not load more messages"
+msgstr "無法載入更多訊息"
+
+#: lib/live_handlers/messages_live_handler.ex:254
+#, elixir-autogen, elixir-format
+msgid "Could not load more threads"
+msgstr "無法載入更多討論串"
+
+#: lib/live_handlers/messages_live_handler.ex:393
+#, elixir-autogen, elixir-format
+msgid "Could not send the message"
+msgstr "無法傳送訊息"
+
+#. URLs: https://campground.bonfire.cafe/@Ortiz_Group
+#. https://campground.bonfire.cafe/@Pouros_Group
+#. https://campground.bonfire.cafe/dashboard
+#. https://campground.bonfire.cafe/@Koelpin_Bode
+#: lib/views/messages_live.ex:13 lib/views/messages_live.ex:175
+#, elixir-autogen, elixir-format
+msgid "Direct Messages"
+msgstr "私訊"
+
+#: lib/components/message_threads_live.sface:306
+#, elixir-autogen, elixir-format
+msgid "Drop a line, write a direct message with other users in the fediverse."
+msgstr "傳送私訊給聯邦宇宙的其他使用者，開始聊天。"
+
+#: lib/components/message_threads_live.sface:259 lib/components/message_threads_live.sface:263
+#, elixir-autogen, elixir-format
+msgid "Me"
+msgstr "我"
+
+#: lib/live_handlers/messages_live_handler.ex:191 lib/live_handlers/messages_live_handler.ex:208
+#, elixir-autogen, elixir-format
+msgid "Message"
+msgstr "訊息"
+
+#: lib/views/messages_live.ex:52 lib/views/messages_live.ex:126 lib/views/messages_live.ex:126
+#, elixir-autogen, elixir-format
+msgid "Messages"
+msgstr "訊息"
+
+#: lib/components/message_threads_live.sface:18
+#, elixir-autogen, elixir-format
+msgid "New Message"
+msgstr "新增訊息"
+
+#: lib/components/contact_picker_live.sface:14 lib/components/message_threads_live.sface:14 lib/components/new_dm_live.sface:4
+#, elixir-autogen, elixir-format
+msgid "New message"
+msgstr "新增訊息"
+
+#: lib/components/message_threads_live.sface:288
+#, elixir-autogen, elixir-format
+msgid "No conversations match your search"
+msgstr "沒有符合的對話"
+
+#: lib/views/messages_live.ex:59
+#, elixir-autogen, elixir-format
+msgid "No messages"
+msgstr "沒有訊息"
+
+#: lib/components/contact_picker_live.ex:57
+#, elixir-autogen, elixir-format
+msgid "No people found"
+msgstr "找不到使用者"
+
+#: lib/live_handlers/messages_live_handler.ex:364
+#, elixir-autogen, elixir-format
+msgid "Note to self"
+msgstr "給自己的備忘錄"
+
+#: lib/components/contact_picker_live.ex:57
+#, elixir-autogen, elixir-format
+msgid "Results"
+msgstr "結果"
+
+#: lib/components/contact_picker_live.ex:60
+#, elixir-autogen, elixir-format
+msgid "Search for people to start a conversation"
+msgstr "搜尋使用者以開始對話"
+
+#: lib/components/message_threads_live.sface:24
+#, elixir-autogen, elixir-format
+msgid "Search messages"
+msgstr "搜尋訊息"
+
+#: lib/components/message_threads_live.sface:28
+#, elixir-autogen, elixir-format
+msgid "Search messages..."
+msgstr "搜尋訊息…"
+
+#: lib/components/contact_picker_live.sface:33
+#, elixir-autogen, elixir-format
+msgid "Search people..."
+msgstr "搜尋使用者…"
+
+#: lib/views/messages_live.ex:60
+#, elixir-autogen, elixir-format
+msgid "Select a thread or start a new one..."
+msgstr "選擇對話或開始新對話…"
+
+#: lib/components/message_threads_live.sface:313
+#, elixir-autogen, elixir-format
+msgid "Send a message"
+msgstr "傳送訊息"
+
+#: lib/live_handlers/messages_live_handler.ex:403 lib/live_handlers/messages_live_handler.ex:414
+#, elixir-autogen, elixir-format
+msgid "Sent!"
+msgstr "已送出！"
+
+#: lib/components/message_threads_live.sface:236
+#, elixir-autogen, elixir-format
+msgid "Someone"
+msgstr "某人"
+
+#: lib/components/new_conversation_live.sface:39
+#, elixir-autogen, elixir-format
+msgid "Start a conversation with %{name}"
+msgstr "與 %{name} 開始對話"
+
+#: lib/components/contact_picker_live.ex:59
+#, elixir-autogen, elixir-format
+msgid "Suggested"
+msgstr "推薦"
+
+#. URLs: https://campground.bonfire.cafe/@Ortiz_Group
+#. https://campground.bonfire.cafe/@Pouros_Group
+#. https://campground.bonfire.cafe/dashboard
+#. https://campground.bonfire.cafe/@Koelpin_Bode
+#: lib/views/messages_live.ex:7
+#, elixir-autogen, elixir-format
+msgid "UI for messages"
+msgstr "訊息介面"
+
+#: lib/views/messages_live.ex:135
+#, elixir-autogen, elixir-format
+msgid "User %{username} not found"
+msgstr "找不到使用者 %{username}"
+
+#. URLs: https://campground.bonfire.cafe/@Ortiz_Group
+#. https://campground.bonfire.cafe/@Pouros_Group
+#. https://campground.bonfire.cafe/dashboard
+#. https://campground.bonfire.cafe/@Koelpin_Bode
+#: lib/views/messages_live.ex:10 lib/views/messages_live.ex:10
+#, elixir-autogen, elixir-format
+msgid "User interface for writing and reading private messages."
+msgstr "撰寫和閱讀私訊的介面。"
+
+#: lib/live_handlers/messages_live_handler.ex:21 lib/live_handlers/messages_live_handler.ex:218
+#, elixir-autogen, elixir-format
+msgid "User not found"
+msgstr "找不到使用者"
+
+#: lib/components/widget_messages/widget_messages_live.sface:7
+#, elixir-autogen, elixir-format
+msgid "View more"
+msgstr "檢視更多"
+
+#: lib/components/message_threads_live.sface:304
+#, elixir-autogen, elixir-format
+msgid "Welcome to your inbox"
+msgstr "歡迎使用收件匣"
+
+#: lib/components/contact_picker_live.sface:76 lib/components/contact_picker_live.sface:76 lib/components/contact_picker_live.sface:96 lib/components/contact_picker_live.sface:96 lib/components/new_conversation_live.ex:15 lib/components/new_conversation_live.ex:15
+#, elixir-autogen, elixir-format
+msgid "someone"
+msgstr "某人"
+
+#: lib/live_handlers/messages_live_handler.ex:355 lib/live_handlers/messages_live_handler.ex:355
+#, elixir-autogen, elixir-format
+msgid "someone else"
+msgstr "其他人"
+
+#: lib/components/message_threads_live.sface:76
+#, elixir-autogen, elixir-format
+msgid "Hidden"
+msgstr "已隱藏"
+
+#: lib/components/message_threads_live.sface:62
+#, elixir-autogen, elixir-format
+msgid "Inbox"
+msgstr "收件匣"
+
+#: lib/components/message_threads_live.sface:89 lib/components/message_threads_live.sface:94
+#, elixir-autogen, elixir-format
+msgid "Message preferences"
+msgstr "訊息偏好設定"
+
+msgid "Drop a line, write a direct message with other users in the fediverse. Be aware that DMs are not encrypted (yet)."
+msgstr "傳送私訊給聯邦宇宙的其他使用者。請注意，私訊目前尚未加密。"
+
+msgid "New direct message"
+msgstr "新增私訊"
+
+msgid "Not found (or you don't have permission to view this message)"
+msgstr "找不到訊息，或你沒有權限查看"
+
+msgid "Select a conversation"
+msgstr "選擇對話"
+
+msgid "All"
+msgstr "全部"
+
+msgid "Other"
+msgstr "其他"
+
+msgid "Compose a thoughtful response"
+msgstr "撰寫用心的回覆"
+
+msgid "Conversation between %{people}"
+msgstr "%{people} 之間的對話"
+
+msgid "Followed only"
+msgstr "僅限已追蹤"

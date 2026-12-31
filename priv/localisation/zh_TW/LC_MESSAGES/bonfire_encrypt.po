@@ -1,0 +1,12 @@
+#
+msgid ""
+msgstr ""
+"Language: zh_TW\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "This is an encrypted message. Please read it using a compatible app (supporting MLS end-to-end encryption)."
+msgstr "這是加密訊息，請使用支援 MLS 端對端加密的相容應用程式閱讀。"
+
+msgid "text"
+msgstr "文字"

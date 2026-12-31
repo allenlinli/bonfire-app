@@ -1,0 +1,16 @@
+--- a/lib/web/page.ex
++++ b/lib/web/page.ex
+@@ -63,11 +63,11 @@
+                   </.form>
+                   <p class="note">{tr("El mensaje es válido por 5 minutos. Envíalo solo si tú iniciaste el proceso.", "訊息在 5 分鐘內有效。只有在你本人提出要求時才可送出。")}</p>
+                 <% :profile -> %>
+-                  <div class="success">✓ WhatsApp verificado</div>
++                  <div class="success">✓ {tr("WhatsApp verificado", "WhatsApp 已驗證")}</div>
+                   <h1>{tr("Crea tu perfil", "建立個人檔案")}</h1>
+                   <.profile form={@form} challenge={@challenge} extra={@extra} />
+                 <% stage when stage in [:email, :device] -> %>
+-                  <div class="success">✓ WhatsApp verificado</div>
++                  <div class="success">✓ {tr("WhatsApp verificado", "WhatsApp 已驗證")}</div>
+                   <h1>{tr("Revisa tu correo", "查看電子郵件")}</h1>
+                   <p :if={stage == :email}>{tr("Te enviamos un enlace a", "我們已將連結寄至")} <strong>{@challenge.email}</strong> {tr("para completar tu registro.", "，請點選連結完成註冊。")}</p>
+                   <p :if={stage == :device}>{tr("Para entrar desde un navegador nuevo, confirma el enlace que enviamos al correo de tu cuenta.", "要在新瀏覽器登入，請點選我們寄到你帳號信箱的確認連結。")}</p>
