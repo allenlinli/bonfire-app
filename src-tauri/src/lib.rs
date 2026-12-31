@@ -13,6 +13,48 @@ use notifications::NotificationListener;
 use state::{load_preferences, Preferences};
 use tauri::{Manager, RunEvent};
 
+#[cfg(not(target_os = "android"))]
+fn notification_plugin<R: tauri::Runtime>() -> impl tauri::plugin::Plugin<R> {
+    tauri_plugin_notification::init::<R>()
+}
+
+// Android shares one WebView between the local shell and remote OAuth pages.
+// The upstream shim invokes is_permission_granted at document start, before
+// Android's onPageStarted has necessarily updated the origin used by the ACL.
+#[cfg(target_os = "android")]
+fn notification_plugin<R: tauri::Runtime>() -> impl tauri::plugin::Plugin<R> {
+    struct LocalNotifications<R: tauri::Runtime>(tauri::plugin::TauriPlugin<R>);
+
+    impl<R: tauri::Runtime> tauri::plugin::Plugin<R> for LocalNotifications<R> {
+        fn name(&self) -> &'static str {
+            self.0.name()
+        }
+
+        fn initialize(
+            &mut self,
+            app: &tauri::AppHandle<R>,
+            config: serde_json::Value,
+        ) -> Result<(), Box<dyn std::error::Error>> {
+            self.0.initialize(app, config)
+        }
+
+        fn extend_api(&mut self, invoke: tauri::ipc::Invoke<R>) -> bool {
+            self.0.extend_api(invoke)
+        }
+
+        fn initialization_script(&self) -> Option<String> {
+            let shim = self.0.initialization_script()?;
+            Some(format!(
+                r#"if (location.origin === 'http://tauri.localhost' && window === window.top) {{
+                    window.addEventListener('DOMContentLoaded', () => {{ {shim} }}, {{once:true}});
+                }}"#
+            ))
+        }
+    }
+
+    LocalNotifications(tauri_plugin_notification::init::<R>())
+}
+
 /// Returns path to the WebKit website data directory for this app.
 fn webkit_data_dir() -> Option<std::path::PathBuf> {
     let home = std::env::var("HOME").ok()?;
@@ -100,7 +142,7 @@ pub fn run() {
                 })
                 .build(),
         )
-        .plugin(tauri_plugin_notification::init())
+        .plugin(notification_plugin())
         .plugin(tauri_plugin_http::init())
         .plugin(tauri_plugin_deep_link::init())
         .plugin(tauri_plugin_dialog::init())
