@@ -2,10 +2,10 @@ name: Maybe test
 on:
   workflow_dispatch:
     inputs:
-      trigger_file:
-        description: 'File path to check for changes'
-        required: true
-        default: 'mix.lock'
+      flavours:
+        description: 'Flavours to test: one, several comma-separated, or "all" (the list is in flavours.yaml). Empty means CI_FLAVOUR (justfile).'
+        required: false
+        default: ''
   push:
     branches: 
       - main
@@ -19,18 +19,36 @@ jobs:
     with:
       file: mix.lock
 
-  # Compile + install the flavour ONCE, populating the cache the test matrix restores, so the three suites don't each pay for (and log) the same full build. Uses the same composite action they do.
+  # the `docs` job also runs when these change, on main
+  check_docs_changed:
+    uses: ./.github/workflows/check_file_changed.yaml
+    with:
+      file: docs/
+
+  check_version_changed:
+    uses: ./.github/workflows/check_version_changed.yaml
+
+  # The flavours `prepare` and `test` run for: on a push or PR, the ones its mix.lock change can affect, compared with the commit before the push or the PR's base (CI_FLAVOUR from the justfile when none); on a manual run, the `flavours` input. The first push of a branch has no commit before it (all zeros), so it compares with HEAD^.
+  flavours:
+    uses: ./.github/workflows/flavours.yaml
+    with:
+      select: ${{ inputs.flavours }}
+      base: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event_name == 'push' && (github.event.before != '0000000000000000000000000000000000000000' && github.event.before || 'HEAD^') || '' }}
+
+  # Compile + install the flavour ONCE, populating the cache the test matrix and the docs job restore, so they don't each pay for (and log) the same full build. Uses the same composite action they do.
+  # The tests need a mix.lock change. The docs job also runs on main for a docs/ or version change, which needs this build but no tests.
   prepare:
-    needs: check_file_changed
-    if: ${{ needs.check_file_changed.outputs.changed == 'true' }}
+    needs: [check_file_changed, check_docs_changed, check_version_changed, flavours]
+    if: ${{ needs.check_file_changed.outputs.changed == 'true' || (github.event_name == 'push' && github.ref == 'refs/heads/main' && (needs.check_docs_changed.outputs.changed == 'true' || needs.check_version_changed.outputs.version_changed == 'true')) }}
     runs-on: ubuntu-latest
     name: prepare flavour:${{matrix.flavour}} OTP ${{matrix.otp}} Elixir ${{matrix.elixir}}
     strategy:
       fail-fast: false
       matrix:
-        flavour: ['community'] # 'social', 'cooperation'
-        otp: ['29.0.5'] # keep in sync with .tool-versions
-        elixir: ['1.20.3'] # keep in sync with .tool-versions
+        flavour: ${{ fromJSON(needs.flavours.outputs.test) }}
+        # from .tool-versions, via the `flavours` job (ERLANG_TOOL_VERSION and ELIXIR_TOOL_VERSION in the justfile)
+        otp: ${{ fromJSON(format('["{0}"]', needs.flavours.outputs.erlang)) }}
+        elixir: ${{ fromJSON(format('["{0}"]', needs.flavours.outputs.elixir)) }}
         with_docker: ['easy']
     env:
       FLAVOUR: ${{matrix.flavour}}
@@ -42,11 +60,15 @@ jobs:
       TEST_LOG_TRUNCATE: 340
       POOL_SIZE: 30
       TEST_LOG_LEVEL: notice
+      # turns on the localisation annotator, which adds the pages each string renders on to the `.pot` sources as `#. URLs:` comments for translators. Read when each extension compiles, so it must match the test jobs' env.
+      BONFIRE_POT_URL_BASE: https://campground.bonfire.cafe
       SECRET_KEY_BASE: "kSNSvYkWk14onNdbYzhEqFyG5TzpOO9+FFlk5sIrhTk0RV6+FeL/nM8DWQffDah4woepgQdrP6J8cjWGyehcWcRWvIIWXsghp0yY9/fEjgfUekD15P9LGRCmu6exIQ6g"
       SIGNING_SALT: "NPkqpeTx/q9xGQRWwRpqBWI7bCxeHMAF4L2PHntfjVtd8GZD2BQKe9KLnkIR5WbLVdZt24FWuR+Hy5WoXaZM4APydGvC2+w2enJmskOckX5VY1Bpvm7JGKu+QymgIgK/"
       ENCRYPTION_SALT: "l+QT/gkdX722f57qSAUc+bZcqm5ZduXY4D0hp0glEiKdR267JsZ1/CZlrlhADcD8kzuaZGFWvJ2dlr6sujbzGQV5e04lKVIsZh3gfd8eqQBckIqH6L8TDRRz4M07YE+F"
     steps:
     - name: Cancel any already running test workflows
+      # only a run that will test itself: a docs-only or version-only run (eg. a release push) must not stop tests already running
+      if: ${{ needs.check_file_changed.outputs.changed == 'true' }}
       uses: styfle/cancel-workflow-action@0.13.1
       with:
         access_token: ${{ github.token }}
@@ -57,26 +79,43 @@ jobs:
         elixir: ${{matrix.elixir}}
         flavour: ${{matrix.flavour}}
         github-token: ${{ secrets.GITHUB_TOKEN }}
+        # the cache key does not include env vars, so this keeps builds made with the annotator apart from older ones made without it
+        cache-suffix: -annotate
+
+  # The suites the `test` job runs, and how many jobs each is split over (with `mix test --partitions`), as the matrix list `test` reads. `federation-all` runs as its three steps instead, one job each.
+  # `db-down-migrations` is not a test suite: it's the rollback check, run as its own matrix job so a failing down-migration doesn't show a passing test suite as red (and vice versa)
+  suites:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.list.outputs.list }}
+    steps:
+    - id: list
+      run: |
+        list=$(jq -cn '{"backend": 4, "ui": 7, "federation-lib": 1, "federation-integration": 4, "federation-dance": 1, "openid-all": 1, "masto-api": 1, "paginator": 1, "db-down-migrations": 1}
+          | [to_entries[] | .key as $suite | .value as $n | range(1; $n + 1) | {suite: $suite, partition: ., partitions: $n}]') # 'sonix'
+        echo "list=$list" >> "$GITHUB_OUTPUT"
 
   test:
-    needs: [check_file_changed, prepare]
+    needs: [check_file_changed, flavours, prepare, suites]
     if: ${{ needs.check_file_changed.outputs.changed == 'true' }}
     runs-on: ubuntu-latest
-    name: ${{matrix.test_only}} flavour:${{matrix.flavour}} OTP ${{matrix.otp}} Elixir ${{matrix.elixir}}
+    # not shared via an anchor: `github.job` isn't set yet when a job's name is evaluated
+    name: ${{matrix.suite.suite}}${{ matrix.suite.partitions > 1 && format(' {0}/{1}', matrix.suite.partition, matrix.suite.partitions) || '' }} flavour:${{matrix.flavour}} db:postgres otp:${{matrix.otp}} elixir:${{matrix.elixir}}
     strategy:
       fail-fast: false
       matrix:
-        flavour: ['community'] # 'social', 'cooperation'
-        # `db-down-migrations` is not a test suite: it's the rollback check, run as its own matrix job so a failing down-migration doesn't show a passing test suite as red (and vice versa)
-        test_only: ['backend', 'ui', 'federation-all', 'openid-all', 'db-down-migrations']
-        otp: ['29.0.5'] # keep in sync with .tool-versions
-        elixir: ['1.20.3'] # keep in sync with .tool-versions
-        with_docker: ['easy']
+        flavour: ${{ fromJSON(needs.flavours.outputs.test) }}
+        suite: ${{ fromJSON(needs.suites.outputs.list) }}
+        # from .tool-versions, via the `flavours` job (ERLANG_TOOL_VERSION and ELIXIR_TOOL_VERSION in the justfile)
+        otp: &otps ${{ fromJSON(format('["{0}"]', needs.flavours.outputs.erlang)) }}
+        elixir: &elixirs ${{ fromJSON(format('["{0}"]', needs.flavours.outputs.elixir)) }}
+        with_docker: &with_dockers ['easy']
         # ^ test with latest versions + oldest supported (i.e. versions available in debian stable)
-    env:
+    env: &test_env
       FLAVOUR: ${{matrix.flavour}}
       # MIX_TEST_ONLY: ${{matrix.test_only}}
       WITH_DOCKER: ${{matrix.with_docker}}
+      DB_ADAPTER: ${{ github.job == 'test-yugabyte' && 'yugabyte' || 'postgres' }}
       CI: true
       MIX_ENV: test
       WITH_AI: "0"
@@ -84,10 +123,13 @@ jobs:
       TEST_LOG_TRUNCATE: 340
       POOL_SIZE: 30
       TEST_LOG_LEVEL: notice
+      # see the prepare job: must match its value, since the build comes from its cache
+      BONFIRE_POT_URL_BASE: https://campground.bonfire.cafe
       SECRET_KEY_BASE: "kSNSvYkWk14onNdbYzhEqFyG5TzpOO9+FFlk5sIrhTk0RV6+FeL/nM8DWQffDah4woepgQdrP6J8cjWGyehcWcRWvIIWXsghp0yY9/fEjgfUekD15P9LGRCmu6exIQ6g"
       SIGNING_SALT: "NPkqpeTx/q9xGQRWwRpqBWI7bCxeHMAF4L2PHntfjVtd8GZD2BQKe9KLnkIR5WbLVdZt24FWuR+Hy5WoXaZM4APydGvC2+w2enJmskOckX5VY1Bpvm7JGKu+QymgIgK/"
       ENCRYPTION_SALT: "l+QT/gkdX722f57qSAUc+bZcqm5ZduXY4D0hp0glEiKdR267JsZ1/CZlrlhADcD8kzuaZGFWvJ2dlr6sujbzGQV5e04lKVIsZh3gfd8eqQBckIqH6L8TDRRz4M07YE+F"
-    steps:
+    # shared with `test-yugabyte`
+    steps: &test_steps
     - uses: actions/checkout@v7
     # same composite action the prepare job ran, but in `restore` mode: the flavour install and build already happened there and are cached, so repeating them here only invalidates the restored build and costs ~6min per job (it still falls back to the full setup if the cache missed)
     - uses: ./.github/actions/prepare-bonfire
@@ -97,13 +139,194 @@ jobs:
         flavour: ${{matrix.flavour}}
         github-token: ${{ secrets.GITHUB_TOKEN }}
         setup: restore
+        cache-suffix: -annotate
+    # TODO: remove once heif_to_webp_test's "an animated AVIF emoji keeps its 3 frames as an animated WebP, with convert only" is understood: it fails here (the WebP is not animated) and passes locally. Prints what this runner's ImageMagick reads from the fixture and writes.
+    - name: Diagnose ImageMagick with an animated AVIF
+      if: matrix.suite.suite == 'backend' && matrix.suite.partition == 1
+      continue-on-error: true
+      run: |
+        set -x
+        convert -version || magick -version
+        convert -list format | grep -iE "avif|heic|heif|webp" || true
+        identify deps/bonfire_files/test/fixtures/formats/anim.avif || true
+        convert deps/bonfire_files/test/fixtures/formats/anim.avif /tmp/anim.webp && identify /tmp/anim.webp || true
+        exiftool -WebP_Flags /tmp/anim.webp || true
+        vipsheader -a /tmp/anim.webp 2>/dev/null | grep -iE "n-pages|page-height" || true
     - name: Run tests
-      if: matrix.test_only != 'db-down-migrations'
-      run: just test-${{matrix.test_only}}
+      if: matrix.suite.suite != 'db-down-migrations'
+      # which part of the suite this job runs (`test_run` passes `--partitions` to mix when there are several)
+      env:
+        MIX_TEST_PARTITION: ${{ matrix.suite.partition }}
+        TEST_PARTITIONS: ${{ matrix.suite.partitions }}
+      run: just test-${{ matrix.suite.suite }}
+    # failing tests still annotate the pages they reached, so this runs whatever the suite's result. The `localise_merge` job below combines the partitions' copies for `localise_push` to send to Transifex.
+    - name: Upload the annotated source strings
+      # the default flavour's only: the strings come from its build, and other flavours' partitions would upload under the same names
+      if: ${{ !cancelled() && matrix.suite.suite == 'ui' && matrix.flavour == needs.flavours.outputs.default && github.ref == 'refs/heads/main' }}
+      uses: actions/upload-artifact@v7
+      with:
+        name: localisation-annotated-${{ matrix.suite.partition }}
+        # the sources `localise-sync` gathered from every extension, which the annotator writes to
+        path: priv/localisation/*.pot
+        # fail here rather than in `localise_push`, which would only report a missing artifact
+        if-no-files-found: error
     - name: Check database down migrations
-      if: matrix.test_only == 'db-down-migrations'
-      # create + migrate first: the test DB is normally brought into being by the app booting during `mix test`, but this job runs no tests, so without ecto.create `ecto.rollback` finds no database
-      run: just db-create && just db-migrate && just db-rollback-all
+      if: matrix.suite.suite == 'db-down-migrations'
+      run: just db-check-down-migrations
+    # only reached when the suite passed
+    - name: Mark the suite as passing on Postgres
+      if: github.job == 'test'
+      run: touch postgres-passed
+    - uses: actions/upload-artifact@v7
+      if: github.job == 'test'
+      with:
+        name: postgres-passed-${{matrix.flavour}}-${{matrix.suite.suite}}-${{matrix.suite.partition}}
+        path: postgres-passed
+        retention-days: 1
+
+  # Each `ui` partition annotated only the strings its own tests rendered: merge their copies into the one `localisation-annotated` upload that `localise_push` reads. always(): failing tests still annotate the pages they reached.
+  localise_merge:
+    needs: [check_file_changed, flavours, test]
+    # only when the tests ran (passed or failed): if `prepare` failed they were skipped and uploaded nothing. Only the default flavour's `ui` partitions upload annotations, so a run without it has none to merge.
+    if: ${{ always() && needs.check_file_changed.outputs.changed == 'true' && github.ref == 'refs/heads/main' && contains(fromJSON('["success","failure"]'), needs.test.result) && contains(fromJSON(needs.flavours.outputs.test), needs.flavours.outputs.default) }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        flavour: ${{ fromJSON(format('["{0}"]', needs.flavours.outputs.default)) }}
+        otp: *otps
+        elixir: *elixirs
+        with_docker: *with_dockers
+    env: *test_env
+    steps:
+    - uses: actions/checkout@v7
+    - uses: ./.github/actions/prepare-bonfire
+      with:
+        otp: ${{matrix.otp}}
+        elixir: ${{matrix.elixir}}
+        flavour: ${{matrix.flavour}}
+        github-token: ${{ secrets.GITHUB_TOKEN }}
+        setup: restore
+        cache-suffix: -annotate
+    # each artifact goes into its own directory, named after it
+    - uses: actions/download-artifact@v8
+      with:
+        pattern: localisation-annotated-*
+        path: ${{ runner.temp }}/annotated
+    - name: Merge the partitions' annotations
+      run: just mix bonfire.localise.merge_annotations --into priv/localisation ${{ runner.temp }}/annotated/*
+    - uses: actions/upload-artifact@v7
+      with:
+        name: localisation-annotated
+        path: priv/localisation/*.pot
+        if-no-files-found: error
+
+  # Pushes the source strings the `ui` suite annotated to Transifex.
+  localise_push:
+    needs: [check_file_changed, localise_merge]
+    if: ${{ always() && needs.localise_merge.result == 'success' }}
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: read
+    uses: ./.github/workflows/localise-push.yaml
+    with:
+      from_current_run: true
+    secrets: inherit
+
+  # Changelog (on a mix.lock change) and docs, from the build `prepare` made, so no compile of their own. The docs are built in test env: `filter_modules` in mix.exs keeps the test helpers out.
+  docs:
+    needs: [check_file_changed, check_docs_changed, check_version_changed, flavours, prepare]
+    # only when `prepare` built the default flavour: a mix.lock change that picked other flavours leaves the docs to the next run that includes it. A docs-only or version-only push changes nothing in mix.lock, so it always falls back to the default flavour.
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && (needs.check_file_changed.outputs.changed == 'true' || needs.check_docs_changed.outputs.changed == 'true' || needs.check_version_changed.outputs.version_changed == 'true') && contains(fromJSON(needs.flavours.outputs.test), needs.flavours.outputs.default) }}
+    runs-on: ubuntu-latest
+    name: Generate docs and/or changelog
+    permissions:
+      contents: write
+      pull-requests: write
+    strategy:
+      matrix:
+        # the default flavour's build (see the `if:` above)
+        flavour: ${{ fromJSON(format('["{0}"]', needs.flavours.outputs.default)) }}
+        otp: *otps
+        elixir: *elixirs
+        with_docker: *with_dockers
+    env: *test_env
+    steps:
+    - uses: actions/checkout@v7
+    - uses: ./.github/actions/prepare-bonfire
+      with:
+        otp: ${{matrix.otp}}
+        elixir: ${{matrix.elixir}}
+        flavour: ${{matrix.flavour}}
+        github-token: ${{ secrets.GITHUB_TOKEN }}
+        setup: restore
+        cache-suffix: -annotate
+    - name: Generate changelog (if mix.lock changed)
+      if: ${{ needs.check_file_changed.outputs.changed == 'true' }}
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: just changelog
+    - name: Create Pull Request for changelog (if mix.lock changed)
+      if: ${{ needs.check_file_changed.outputs.changed == 'true' }}
+      uses: peter-evans/create-pull-request@v8
+      with:
+        token: ${{ secrets.GITHUB_TOKEN }}
+        commit-message: "changelog [skip ci]"
+        branch: changelog/update-${{ github.run_id }}
+        title: "Automated changelog update"
+        body: "This PR was created automatically by the workflow."
+        base: main
+        add-paths: docs/CHANGELOG-autogenerated.md
+    - name: Generate docs
+      run: just docs
+    # TODO: remove once instances older than Bonfire.Common.ReleaseCheck (which reads GitHub Releases) are rare: only their footer update notice reads this file
+    - name: Add version number (newest stable release)
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: just latest-stable-version "${{ github.repository }}" > ./docs/exdoc/VERSION
+    - name: Deploy docs
+      uses: peaceiris/actions-gh-pages@v4
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        publish_dir: ./docs/exdoc
+        cname: docs.bonfirenetworks.org
+
+  # Lists the suites that passed on Postgres (from the markers `test` uploads), so `test-yugabyte` only gets jobs for those, and a suite that failed on Postgres doesn't show up there as a passing job with every step skipped.
+  postgres-passed:
+    needs: [check_file_changed, test]
+    # always(): `test` fails as a whole if any one suite fails, but the suites that passed should still run on YugabyteDB
+    if: ${{ always() && needs.check_file_changed.outputs.changed == 'true' }}
+    runs-on: ubuntu-latest
+    outputs:
+      suites: ${{ steps.list.outputs.suites }}
+    steps:
+    - id: list
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        suites=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?per_page=100" --jq '[.artifacts[].name | select(startswith("postgres-passed-")) | ltrimstr("postgres-passed-")] | tojson')
+        echo "suites=$suites" >> "$GITHUB_OUTPUT"
+
+  # The same suites on YugabyteDB, each only once it has passed on Postgres, so a YugabyteDB failure points at YugabyteDB rather than at a bug both databases share.
+  # TODO: make this a job that re-runs the suites that passed on Postgres with one build variant changed (YugabyteDB, or `WITH_IMAGE_VIX=1`), so the media tests also run with the `Image` library, which the release image has and the default test build doesn't
+  # test-yugabyte:
+  #   needs: [check_file_changed, prepare, postgres-passed]
+  #   if: ${{ always() && needs.check_file_changed.outputs.changed == 'true' && needs.prepare.result == 'success' && needs.postgres-passed.outputs.suites != '[]' && needs.postgres-passed.outputs.suites != '' }}
+  #   runs-on: ubuntu-latest
+  #   name: ${{matrix.test_only}} flavour:${{matrix.flavour}} db:yugabyte otp:${{matrix.otp}} elixir:${{matrix.elixir}}
+  #   # YugabyteDB support is experimental, so its failures show per job without failing the workflow
+  #   continue-on-error: true
+  #   strategy:
+  #     fail-fast: false
+  #     matrix:
+  #       # TODO: the `postgres-passed` list now holds `<flavour>-<suite>-<partition>` names, so split those into flavour + suite instead of using a flavour list here
+  #       flavour: ${{ fromJSON(needs.flavours.outputs.test) }}
+  #       test_only: ${{ fromJSON(needs.postgres-passed.outputs.suites) }}
+  #       otp: *otps
+  #       elixir: *elixirs
+  #       with_docker: *with_dockers
+  #   env: *test_env
+  #   steps: *test_steps
 
   # This job summarizes the test results and sets an output for downstream workflows
   test_success:
@@ -125,11 +348,11 @@ jobs:
             echo "all_tests_passed=false" >> $GITHUB_OUTPUT
           fi
           
-  # This job runs when no tracked files have changed and cancels the workflow
+  # This job runs when no tracked files have changed and cancels the workflow: the inverse of `prepare`'s condition, so it doesn't cancel a docs-only run
   skip_workflow:
-    needs: check_file_changed
+    needs: [check_file_changed, check_docs_changed, check_version_changed]
     runs-on: ubuntu-latest
-    if: ${{ needs.check_file_changed.outputs.changed == 'false' }}
+    if: ${{ !(needs.check_file_changed.outputs.changed == 'true' || (github.event_name == 'push' && github.ref == 'refs/heads/main' && (needs.check_docs_changed.outputs.changed == 'true' || needs.check_version_changed.outputs.version_changed == 'true'))) }}
     steps:
       - name: Log skipped reason
         run: echo "No changes detected in tracked files. Cancelling workflow."

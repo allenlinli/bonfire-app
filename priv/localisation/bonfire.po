@@ -10,3 +10,76 @@
 #
 msgid ""
 msgstr ""
+
+#: lib/bonfire/web/views/about_live.ex:16
+#, elixir-autogen, elixir-format
+msgid "About "
+msgstr ""
+
+#: lib/bonfire/web/views/changelog_live.ex:17
+#, elixir-autogen, elixir-format
+msgid "About Bonfire"
+msgstr ""
+
+#: lib/bonfire/web/views/dashboard_live.ex:21
+#, elixir-autogen, elixir-format
+msgid "Active discussions"
+msgstr ""
+
+#: lib/bonfire/web/views/changelog_live.ex:31
+#, elixir-autogen, elixir-format
+msgid "Changelog"
+msgstr ""
+
+#: lib/bonfire/web/views/code_of_conduct_live.ex:17
+#: lib/bonfire/web/views/code_of_conduct_live.sface:4
+#, elixir-autogen, elixir-format
+msgid "Code of conduct"
+msgstr ""
+
+#: lib/bonfire/web/views/changelog_live.ex:18
+#, elixir-autogen, elixir-format
+msgid "Contribute"
+msgstr ""
+
+#: lib/bonfire/web/views/dashboard_live.ex:8
+#, elixir-autogen, elixir-format
+msgid "Home"
+msgstr ""
+
+#: lib/bonfire/web/views/impressum_live.ex:21
+#: lib/bonfire/web/views/impressum_live.sface:4
+#, elixir-autogen, elixir-format
+msgid "Impressum"
+msgstr ""
+
+#: lib/bonfire/web/views/privacy_policy_live.ex:16
+#: lib/bonfire/web/views/privacy_policy_live.sface:4
+#, elixir-autogen, elixir-format
+msgid "Privacy policy"
+msgstr ""
+
+#: lib/bonfire/web/views/code_of_conduct_live.ex:22
+#, elixir-autogen, elixir-format
+msgid "The instance operator(s) have not yet added a code of conduct. Please use your best judgment, and consult the [code of conduct of the Bonfire project](https://bonfirenetworks.org/conduct) as a reference."
+msgstr ""
+
+#: lib/bonfire/web/views/privacy_policy_live.ex:21
+#, elixir-autogen, elixir-format
+msgid "The instance operator(s) have not yet added a privacy policy. You can consult the [privacy policy of the Bonfire project](https://bonfirenetworks.org/privacy) as a reference."
+msgstr ""
+
+#: lib/bonfire/web/views/impressum_live.ex:26
+#, elixir-autogen, elixir-format
+msgid "The instance operator(s) have not yet added an impressum."
+msgstr ""
+
+#: lib/bonfire/web/router/routes.ex:299
+#, elixir-autogen, elixir-format
+msgid "Your session expired, please try again."
+msgstr ""
+
+#: lib/bonfire/web/views/admins_live.ex:17
+#, elixir-autogen, elixir-format
+msgid "admins"
+msgstr ""

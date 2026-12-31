@@ -2,24 +2,6 @@ import Config
 
 #### Base configuration
 
-verbs = [
-  "Boost",
-  "Create",
-  "Delete",
-  "Edit",
-  "Flag",
-  "Follow",
-  "Join",
-  "Like",
-  "Mention",
-  "Message",
-  "Read",
-  "Reply",
-  "Request",
-  "See",
-  "Tag"
-]
-
 config :needle, :search_path_fun, {Bonfire.Common.ExtensionBehaviour, :apps_to_scan}
 
 # Search these apps/extensions for Verbs to index (i.e. they contain modules with a declare_verbs/0 function)
@@ -31,8 +13,6 @@ config :bonfire_data_access_control,
     # :bonfire_social,
     # :bonfire,
   ]
-
-config :bonfire, :verb_names, verbs
 
 # # FIXME on older elixir versions
 # known_deps =
@@ -98,6 +78,7 @@ alias Bonfire.Data.Social.Created
 alias Bonfire.Data.Social.Feed
 alias Bonfire.Data.Social.FeedPublish
 alias Bonfire.Data.Social.Flag
+alias Bonfire.Data.Social.Moderation
 alias Bonfire.Data.Social.Follow
 alias Bonfire.Data.Social.Like
 alias Bonfire.Data.Social.Mention
@@ -150,9 +131,12 @@ common_assocs = %{
   object_caretaker:
     quote(do: has_one(:caretaker, unquote(Replied), foreign_key: :id, references: :object_id)),
 
-  # Indicates the creator of an object
-  # TODO: add :creator with join_through
-  created: quote(do: has_one(:created, unquote(Created), unquote(mixin))),
+  # Indicates the creator of an object, and `creator` through it, so one `creator` preload reaches an object's creator whether it has this mixin or (like `Media`) its own `creator`, in which case it mustn't have this mixin too
+  created:
+    quote do
+      has_one(:created, unquote(Created), unquote(mixin))
+      has_one(:creator, through: [:created, :creator])
+    end,
   object_created:
     quote(do: has_one(:created, unquote(Created), foreign_key: :id, references: :object_id)),
 
@@ -298,6 +282,24 @@ common_assocs = %{
           where: [table_id: "300STANN0VNCERESHARESH0VTS"]
         )
     ),
+  going_count:
+    quote(
+      do:
+        has_one(:going_count, unquote(EdgeTotal),
+          foreign_key: :id,
+          references: :id,
+          where: [table_id: "5ATTENDANCEG01NG0000000000"]
+        )
+    ),
+  interested_count:
+    quote(
+      do:
+        has_one(:interested_count, unquote(EdgeTotal),
+          foreign_key: :id,
+          references: :id,
+          where: [table_id: "5ATTENDANCE1NTERESTED00000"]
+        )
+    ),
 
   ### Multimixins
 
@@ -426,7 +428,8 @@ common_assocs = %{
           join_through: unquote(Bonfire.Data.Assort.Ranked),
           unique: true,
           join_keys: [scope_id: :id, item_id: :id],
-          on_replace: :delete
+          on_replace: :delete,
+          preload_order: {Bonfire.Data.Assort.Ranked, :preload_order, []}
         )
     )
 }
@@ -530,6 +533,9 @@ config :needle, Pointer,
   code:
     (quote do
        field(:dummy, :any, virtual: true)
+
+       # a thread-deduped feed's sort key (the thread's latest activity id), selected so the pagination cursor can read it
+       field(:thread_last_activity_id, :string, virtual: true)
        # pointables
        has_one(:circle, unquote(Circle), foreign_key: :id)
 
@@ -545,6 +551,9 @@ config :needle, Pointer,
        has_one(:message, unquote(Message), foreign_key: :id)
        has_one(:category, unquote(Category), foreign_key: :id)
        has_one(:geolocation, unquote(Geolocation), foreign_key: :id)
+
+       # when things happen (eg. events), so a feed sorted by it loads the start date with the object, for its pagination cursor
+       has_one(:time_span, Bonfire.Data.Time.TimeSpan, foreign_key: :id)
 
        # optional shared-user mixin (User-only), declared here too so heterogeneous preloads that include `:shared_user` (e.g. formatting a batch of actors for outgoing federation) don't raise an ArgumentError on non-User pointers and get silently dropped
        has_one(:shared_user, Bonfire.Data.SharedUser, foreign_key: :id)
@@ -628,6 +637,12 @@ config :bonfire_data_activity_pub, Actor,
 config :bonfire_data_activity_pub, Peer,
   code:
     (quote do
+       # the FASP registrations of this server, one row for each side (mixins)
+       # a FASP we use
+       has_one(:fasp_peer_provider, Bonfire.Fasp.Client.PeerProvider, unquote(mixin))
+       # a server using us as its FASP
+       has_one(:fasp_peer_client, Bonfire.Fasp.Provider.PeerClient, unquote(mixin))
+
        # circle memberships (e.g. a remote instance Peer silenced/ghosted into a circle)
        (unquote_splicing(common.([:encircles])))
      end)
@@ -916,7 +931,8 @@ config :bonfire_data_social, APActivity,
             :profile,
             :character,
             :post_content,
-            :feed_publishes
+            :feed_publishes,
+            :tree
           ])
         ))
 
@@ -1025,6 +1041,13 @@ config :bonfire_data_social, Flag,
            #  :named
          ])
        )
+     end)
+
+# a moderation record: the same mixins as a flag (its `Activity`, `named` reason, boundary, feed publishes, and `replied` for an undo), with no `Edge`
+config :bonfire_data_social, Moderation,
+  code:
+    (quote do
+       (unquote_splicing(edges))
      end)
 
 config :bonfire_data_social, Request,
@@ -1140,6 +1163,58 @@ config :bonfire_articles, Article,
        unquote_splicing(common.([:direct_replies]))
      end)
 
+config :bonfire_gatherings, Bonfire.Gatherings.Event,
+  code:
+    (quote do
+       # mixins
+       unquote_splicing(
+         common.([
+           :post_content,
+           :created,
+           :caretaker,
+           :peered,
+           :replied,
+           :tree,
+           :activity,
+           :language,
+           :sensitive,
+           :extra_info
+         ])
+       )
+
+       # multimixins
+       unquote_splicing(common.([:controlled, :tags, :media, :feed_publishes]))
+
+       # when and where: reusable mixins from other extensions
+       has_one(:time_span, Bonfire.Data.Time.TimeSpan, foreign_key: :id)
+       has_one(:primary_geolocation, Bonfire.Geolocate.PrimaryGeolocation, foreign_key: :id)
+
+       # how many answered going and interested (see `Bonfire.Gatherings.RSVPs`)
+       unquote_splicing(common.([:going_count, :interested_count]))
+     end)
+
+# a link kept in sync: its owner, when it is next due, and what it holds (see `Bonfire.Social.Import.Subscriptions`)
+config :bonfire_social, Bonfire.Social.Import.Subscription,
+  code:
+    (quote do
+       unquote_splicing(common.([:created, :extra_info]))
+       has_one(:time_span, Bonfire.Data.Time.TimeSpan, foreign_key: :id)
+     end)
+
+# the answers to an event, and an invitation to an event or group, are edges, with the same mixins as a like
+for {app, edge_type} <- [
+      bonfire_gatherings: Bonfire.Gatherings.RSVP.Going,
+      bonfire_gatherings: Bonfire.Gatherings.RSVP.Interested,
+      bonfire_gatherings: Bonfire.Gatherings.RSVP.NotGoing,
+      bonfire_invite_links: Bonfire.Invite.Links.Invited
+    ] do
+  config app, edge_type,
+    code:
+      (quote do
+         (unquote_splicing(edges))
+       end)
+end
+
 config :bonfire_data_social, PostContent,
   code:
     (quote do
@@ -1198,6 +1273,9 @@ config :bonfire_data_social, Replied,
        has_many(:thread_replies, unquote(Replied), foreign_key: :thread_id, references: :id)
        has_one(:thread_post, unquote(Post), foreign_key: :id, references: :thread_id)
 
+       # the thread's title, read straight off the root's `Named` with no boundary check on the root: anyone who can read a reply may see it, like an email subject
+       has_one(:thread_named, unquote(Named), foreign_key: :id, references: :thread_id)
+
        has_one(:thread_post_content, unquote(PostContent),
          foreign_key: :id,
          references: :thread_id
@@ -1237,73 +1315,90 @@ config :bonfire_data_social, Profile,
        unquote_splicing(common.([:controlled]))
      end)
 
+# the Media columns a profile points at, which `Bonfire.Files.Media.referenced_elsewhere?/2` checks before a Media row is deleted
+config :bonfire_files, Media,
+  referenced_by: [{Bonfire.Data.Social.Profile, [:icon_id, :image_id]}],
+  # the uploader that stored a Waffle-era Media such a column points at, for `Bonfire.Files.DataMigrations.MigrateWaffleEraFiles`. A list is a set: a profile's `image_id` holds banners and images, so the folder of the file decides
+  uploader_by_reference: [
+    {Bonfire.Data.Social.Profile,
+     [
+       icon_id: Bonfire.Files.IconUploader,
+       image_id: [Bonfire.Files.ImageUploader, Bonfire.Files.BannerUploader]
+     ]}
+  ]
+
 ######### other extensions
 
-config :bonfire_pages, Page,
-  code:
-    (quote do
-       # mixins
-       unquote_splicing(
-         common.([
-           :activities,
-           :activity,
-           :caretaker,
-           :created,
-           :post_content,
-           :like_count,
-           :boost_count
-         ])
-       )
+if Map.has_key?(Mix.Project.deps_paths(), :bonfire_pages) do
+  config :bonfire_pages, Page,
+    code:
+      (quote do
+         # mixins
+         unquote_splicing(
+           common.([
+             :activities,
+             :activity,
+             :caretaker,
+             :created,
+             :post_content,
+             :like_count,
+             :boost_count
+           ])
+         )
 
-       # multimixins
-       unquote_splicing(common.([:controlled, :tags, :media, :feed_publishes, :ranked]))
+         # multimixins
+         unquote_splicing(common.([:controlled, :tags, :media, :feed_publishes, :ranked]))
 
-       # special
-       #  has_one(:permitted, unquote(Permitted), foreign_key: :object_id)
+         # special
+         #  has_one(:permitted, unquote(Permitted), foreign_key: :object_id)
 
-       # add references of page sections
-       many_to_many(:sections, unquote(Pointer),
-         join_through: unquote(Bonfire.Data.Assort.Ranked),
-         unique: true,
-         join_keys: [scope_id: :id, item_id: :id],
-         on_replace: :delete
-       )
-     end)
+         # add references of page sections
+         many_to_many(:sections, unquote(Pointer),
+           join_through: unquote(Bonfire.Data.Assort.Ranked),
+           unique: true,
+           join_keys: [scope_id: :id, item_id: :id],
+           on_replace: :delete
+         )
+       end)
 
-config :bonfire_pages, Section,
-  code:
-    (quote do
-       # mixins
-       unquote_splicing(
-         common.([
-           :activities,
-           :activity,
-           :caretaker,
-           :created,
-           :post_content,
-           :like_count,
-           :boost_count
-         ])
-       )
+  config :bonfire_pages, Section,
+    code:
+      (quote do
+         # mixins
+         unquote_splicing(
+           common.([
+             :activities,
+             :activity,
+             :caretaker,
+             :created,
+             :post_content,
+             :like_count,
+             :boost_count
+           ])
+         )
 
-       # multimixins
-       unquote_splicing(common.([:controlled, :tags, :media, :feed_publishes, :ranked]))
+         # multimixins
+         unquote_splicing(common.([:controlled, :tags, :media, :feed_publishes, :ranked]))
 
-       # special
-       #  has_one(:permitted, unquote(Permitted), foreign_key: :object_id)
+         # special
+         #  has_one(:permitted, unquote(Permitted), foreign_key: :object_id)
 
-       # add references of page sections
-       many_to_many(:pages, unquote(Pointer),
-         join_through: unquote(Bonfire.Data.Assort.Ranked),
-         unique: true,
-         join_keys: [item_id: :id, scope_id: :id],
-         on_replace: :delete
-       )
-     end)
+         # add references of page sections
+         many_to_many(:pages, unquote(Pointer),
+           join_through: unquote(Bonfire.Data.Assort.Ranked),
+           unique: true,
+           join_keys: [item_id: :id, scope_id: :id],
+           on_replace: :delete
+         )
+       end)
+end
 
 config :bonfire_files, Media,
   code:
     (quote do
+       # the peers that hold a copy of this media (a multimixin)
+       has_many(:holds, Bonfire.Files.Hold, unquote(mixin))
+
        field(:url, :string, virtual: true)
 
        # Virtual fields for trending links aggregation
@@ -1329,7 +1424,8 @@ config :bonfire_files, Media,
        # (e.g. Feeds.target_feeds preloads both when publishing)
        # :tree because media can be published IN a group (a link post is exactly that, and it is most of what the threadiverse federates) so "which group is this in" has the same canonical answer for media as for a post, rather than only its tags
        unquote_splicing(
-         common.([:controlled, :created, :activity, :caretaker, :peered, :replied, :tags, :tree])
+         # no `:created`: media keeps its own `creator` (`creator_id`, also the file's storage owner)
+         common.([:controlled, :activity, :caretaker, :peered, :replied, :tags, :tree])
        )
      end)
 
@@ -1356,14 +1452,16 @@ config :bonfire_classify, Category,
            :profile,
            :character,
            :settings,
-           :extra_info
+           :extra_info,
+           :sensitive
          ])
        )
 
        # multimixins
        unquote_splicing(common.([:controlled, :feed_publishes]))
 
-       has_one(:creator, through: [:created, :creator])
+       # now added by the `created` mixin itself
+       # has_one(:creator, through: [:created, :creator])
 
        # add references of tagged objects to any Category
        many_to_many(:tags, unquote(Pointer),
@@ -1380,7 +1478,8 @@ config :bonfire_geolocate, Bonfire.Geolocate.Geolocation,
     (quote do
        # mixins
        unquote_splicing(
-         common.([:activity, :caretaker, :created, :actor, :peered, :profile, :character])
+         # no `:created`: a geolocation keeps its own `creator`
+         common.([:activity, :caretaker, :actor, :peered, :profile, :character])
        )
 
        # multimixins
@@ -1405,7 +1504,7 @@ config :bonfire_valueflows, ValueFlows.EconomicResource,
        # mixins
        unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
        # multimixins
-       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+       unquote_splicing(common.([:controlled, :tags, :feed_publishes, :media]))
        # has
        unquote_splicing(common.([:direct_replies]))
      end)
@@ -1416,7 +1515,7 @@ config :bonfire_valueflows, ValueFlows.Knowledge.ResourceSpecification,
        # mixins
        unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
        # multimixins
-       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+       unquote_splicing(common.([:controlled, :tags, :feed_publishes, :media]))
        # has
        unquote_splicing(common.([:direct_replies]))
      end)
@@ -1449,7 +1548,7 @@ config :bonfire_valueflows, ValueFlows.Planning.Intent,
        # mixins
        unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
        # multimixins
-       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+       unquote_splicing(common.([:controlled, :tags, :feed_publishes, :media]))
        # has
        unquote_splicing(common.([:direct_replies]))
      end)
@@ -1476,7 +1575,7 @@ config :bonfire_valueflows, ValueFlows.Proposal,
        unquote_splicing(common.([:direct_replies]))
      end)
 
-config :bonfire_valueflows_observe, ValueFlows.Observe.Observation,
+config :bonfire_valueflows, ValueFlows.Agreement,
   code:
     (quote do
        # mixins
@@ -1486,6 +1585,96 @@ config :bonfire_valueflows_observe, ValueFlows.Observe.Observation,
        # has
        unquote_splicing(common.([:direct_replies]))
      end)
+
+config :bonfire_valueflows, ValueFlows.ProposalList,
+  code:
+    (quote do
+       # mixins
+       unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
+       # multimixins
+       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+       # has
+       unquote_splicing(common.([:direct_replies]))
+     end)
+
+config :bonfire_valueflows, ValueFlows.AgreementBundle,
+  code:
+    (quote do
+       # mixins
+       unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
+       # multimixins
+       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+       # has
+       unquote_splicing(common.([:direct_replies]))
+     end)
+
+config :bonfire_valueflows, ValueFlows.Plan,
+  code:
+    (quote do
+       # mixins
+       unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
+       # multimixins
+       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+       # has
+       unquote_splicing(common.([:direct_replies]))
+     end)
+
+config :bonfire_valueflows, ValueFlows.Recipe,
+  code:
+    (quote do
+       # mixins
+       unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
+       # multimixins
+       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+       # has
+       unquote_splicing(common.([:direct_replies]))
+     end)
+
+config :bonfire_valueflows, ValueFlows.RecipeProcess,
+  code:
+    (quote do
+       # mixins
+       unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
+       # multimixins
+       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+       # has
+       unquote_splicing(common.([:direct_replies]))
+     end)
+
+config :bonfire_valueflows, ValueFlows.RecipeFlow,
+  code:
+    (quote do
+       # mixins
+       unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
+       # multimixins
+       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+       # has
+       unquote_splicing(common.([:direct_replies]))
+     end)
+
+config :bonfire_valueflows, ValueFlows.RecipeExchange,
+  code:
+    (quote do
+       # mixins
+       unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
+       # multimixins
+       unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+       # has
+       unquote_splicing(common.([:direct_replies]))
+     end)
+
+if Map.has_key?(Mix.Project.deps_paths(), :bonfire_valueflows_observe) do
+  config :bonfire_valueflows_observe, ValueFlows.Observe.Observation,
+    code:
+      (quote do
+         # mixins
+         unquote_splicing(common.([:activity, :caretaker, :peered, :replied]))
+         # multimixins
+         unquote_splicing(common.([:controlled, :tags, :feed_publishes]))
+         # has
+         unquote_splicing(common.([:direct_replies]))
+       end)
+end
 
 config :bonfire_poll, Bonfire.Poll.Question,
   code:
@@ -1554,4 +1743,25 @@ config :bonfire_poll, Bonfire.Poll.Vote,
     (quote do
        (unquote_splicing(edges))
        unquote_splicing(common.([:peered]))
+     end)
+
+# the owner of a customer record on a payment gateway is its caretaker
+config :bonfire_payments, Bonfire.Payments.GatewayCustomer,
+  code:
+    (quote do
+       (unquote_splicing(common.([:caretaker])))
+     end)
+
+# the owner of a seller's account on a payment gateway is its caretaker
+config :bonfire_payments, Bonfire.Payments.GatewayAccount,
+  code:
+    (quote do
+       (unquote_splicing(common.([:caretaker])))
+     end)
+
+# who made the link is who may revoke it, and it stops working when they may no longer invite
+config :bonfire_invite_links, Bonfire.InviteLink,
+  code:
+    (quote do
+       (unquote_splicing(common.([:created])))
      end)

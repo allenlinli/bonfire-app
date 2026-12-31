@@ -22,6 +22,9 @@ bonfire_deps =
 dep_paths =
   if Code.ensure_loaded?(Bonfire.Mixer), do: Bonfire.Mixer.dep_paths(bonfire_deps), else: []
 
+# whether an app is part of this build, to avoid warnings about configuring an app that is not available
+in_build? = fn app -> Map.has_key?(Mix.Project.deps_paths(), app) end
+
 #### Basic configuration
 
 # You probably won't want to touch these. You might override some in
@@ -61,7 +64,8 @@ config :bonfire,
   encryption_salt: "this-will-be-overriden-by-a-secure-string-in-runtime.exs"
 
 config :bonfire_common,
-  localisation_path: "priv/localisation"
+  # absolute, as the Gettext backend compiles from bonfire_common's own dir, which holds bonfire_common's own catalogues
+  localisation_path: Path.expand("../priv/localisation", __DIR__)
 
 endpoint_live_view = [
   # the time of inactivity allowed in the LiveView before compressing its own memory and state (LV's own default is 15000ms).
@@ -82,6 +86,8 @@ endpoint_render_errors = [
 ]
 
 config :bonfire, Bonfire.Web.Endpoint,
+  # Phoenix defaults to Cowboy, which is only compiled in on demand (see below)
+  adapter: Bandit.PhoenixAdapter,
   url: [host: "localhost"],
   check_origin: :conn,
   http: [
@@ -92,8 +98,23 @@ config :bonfire, Bonfire.Web.Endpoint,
   live_view: endpoint_live_view,
   pubsub_server: Bonfire.Common.PubSub
 
+# Cowboy is only compiled in when PLUG_SERVER is cowboy or cowboy_socket at build time (see mix.exs). Its `http` options are kept apart from the endpoint's, because runtime.exs can still switch to Bandit, which rejects them. runtime.exs merges them in when it keeps Cowboy.
+if System.get_env("PLUG_SERVER") in ["cowboy", "cowboy_socket"] do
+  config :bonfire, Bonfire.Web.Endpoint, adapter: Phoenix.Endpoint.Cowboy2Adapter
+
+  config :bonfire,
+    cowboy_http_options: [
+      transport_options: [max_connections: 16_384],
+      # Cowboy's default limit for one header value is 4096 bytes, under the `Signature` header of an RFC 9421 request signed with ML-DSA-65 (4.4 KB) or ML-DSA-87 (6.2 KB); Bandit takes 10,000 (name and value), nginx 8 KB per line
+      protocol_options:
+        [max_header_value_length: 8192] ++
+          if(config_env() == :dev, do: [idle_timeout: to_timeout(minute: 2)], else: [])
+    ]
+end
+
 if as_desktop_app? do
   config :bonfire, Bonfire.Desktop.Endpoint,
+    adapter: Bandit.PhoenixAdapter,
     server: true,
     url: [host: "localhost"],
     check_origin: :conn,
@@ -109,6 +130,7 @@ end
 
 # Optionally run a 2nd endpoint for testing federation (only used in dev/prod)
 config :bonfire, Bonfire.Web.FakeRemoteEndpoint,
+  adapter: Bandit.PhoenixAdapter,
   server: true,
   pubsub_server: Bonfire.Common.PubSub,
   render_errors: [view: Bonfire.UI.Common.ErrorView, accepts: ~w(html json), layout: false],
@@ -123,16 +145,18 @@ repos = [repo]
 config :bonfire, ecto_repos: repos
 config :paginator, ecto_repos: repos
 config :activity_pub, ecto_repos: repos
-config :rauversion_extension, :repo_module, repo
 config :activity_pub, :repo, repo
 config :activity_pub, :endpoint_module, Bonfire.Web.Endpoint
 config :paper_trail, repo: repo
 
-config :rauversion_extension, :user_schema, Bonfire.Data.Identity.User
-config :rauversion_extension, :router_helper, Bonfire.Web.Router.Helpers
-config :rauversion_extension, :default_layout_module, Bonfire.UI.Common.LayoutView
-config :rauversion_extension, :user_table, "pointers_pointer"
-config :rauversion_extension, :user_key_type, :uuid
+if in_build?.(:rauversion_extension) do
+  config :rauversion_extension, :repo_module, repo
+  config :rauversion_extension, :user_schema, Bonfire.Data.Identity.User
+  config :rauversion_extension, :router_helper, Bonfire.Web.Router.Helpers
+  config :rauversion_extension, :default_layout_module, Bonfire.UI.Common.LayoutView
+  config :rauversion_extension, :user_table, "pointers_pointer"
+  config :rauversion_extension, :user_key_type, :uuid
+end
 
 config :bonfire, Bonfire.Common.Repo, types: Bonfire.Geolocate.PostgresTypes
 
@@ -151,7 +175,7 @@ config :bonfire, Bonfire.Common.TestInstanceRepo,
 
 config :logger,
   handle_otp_reports: true,
-  handle_sasl_reports: true
+  handle_sasl_reports: false
 
 config :logger, :console,
   format: "$time $metadata[$level] $message\n",
@@ -159,7 +183,7 @@ config :logger, :console,
 
 config :elixir, :dbg_callback, {Untangle, :custom_dbg, []}
 
-config :untangle, env: config_env()
+config :untangle, env: config_env(), time: System.get_env("UNTANGLE_TIME") in yes?
 
 config :surface, :compiler,
   warn_on_undefined_props: false,
@@ -174,7 +198,10 @@ config :surf_context,
   skip_modules: [LiveSelect, SEO, Bonfire.UI.Common.CoreComponents]
 
 config :needle_uid, pride_enabled: false
-config :pride, use_rust: true
+
+if in_build?.(:pride) do
+  config :pride, use_rust: true
+end
 
 config :paper_trail,
   item_type: Needle.UID,
@@ -209,26 +236,27 @@ config :mime, :extensions, Bonfire.Files.MimeTypes.unique_extension_for_mime()
 
 IO.puts("Mime types prepared")
 
-config :os_mon,
-  disk_space_check_interval: 60,
-  memory_check_interval: 15,
-  disk_almost_full_threshold: 0.85,
-  start_cpu_sup: false
+if in_build?.(:wobserver) do
+  config :wobserver,
+    mode: :plug,
+    remote_url_prefix: "/admin/system/wobserver"
+end
 
-config :wobserver,
-  mode: :plug,
-  remote_url_prefix: "/admin/system/wobserver"
-
-config :sentry,
-  # dsn: "this-should-be-set-in-env-and-loaded-in-runtime.exs",
-  environment_name: Mix.env(),
-  # TODO? see https://hexdocs.pm/sentry/upgrade-10-x.html#actively-package-your-source-code
-  # NOTE: enabling `enable_source_code_context` errors with `Found two source files in different source root paths with the same relative path`
-  enable_source_code_context: false,
-  root_source_code_paths: [project_root] ++ dep_paths,
-  # NOTE: source_code_exclude_patterns moved to runtime.exs (cannot include regex in release config with Elixir 1.19+)
-  context_lines: 15,
-  tags: %{app_version: Mix.Project.config()[:version]}
+# the `sentry` dep is only included in dev and prod
+if config_env() != :test do
+  config :sentry,
+    # dsn: "this-should-be-set-in-env-and-loaded-in-runtime.exs",
+    environment_name: Mix.env(),
+    # TODO? see https://hexdocs.pm/sentry/upgrade-10-x.html#actively-package-your-source-code
+    # NOTE: enabling `enable_source_code_context` errors with `Found two source files in different source root paths with the same relative path`
+    enable_source_code_context: false,
+    root_source_code_paths: [project_root] ++ dep_paths,
+    # NOTE: source_code_exclude_patterns moved to runtime.exs (cannot include regex in release config with Elixir 1.19+)
+    context_lines: 15,
+    # to not send client IP addresses to Sentry:
+    before_send: {Bonfire.Common.Errors, :sentry_before_send},
+    tags: %{app_version: Mix.Project.config()[:version]}
+end
 
 # OpenTelemetry base configuration
 # This ensures OpenTelemetry is properly initialized with minimal setup
@@ -256,18 +284,22 @@ if System.get_env("WITH_LV_NATIVE") in ["1", "true"] do
 
   IO.puts("Native app config prepared")
 else
-  config :live_view_native,
-    modularity: :disabled
+  if in_build?.(:live_view_native) do
+    config :live_view_native,
+      modularity: :disabled
+  end
 
   IO.puts("Native app config skipped")
 end
 
 # NOTE: putting this here to avoid (LiveViewNative.PluginError) error in CI even when disabled
-config :live_view_native,
-  plugins: [
-    LiveViewNative.SwiftUI
-    # LiveViewNative.Jetpack
-  ]
+if in_build?.(:live_view_native) do
+  config :live_view_native,
+    plugins: [
+      LiveViewNative.SwiftUI
+      # LiveViewNative.Jetpack
+    ]
+end
 
 # TODO: refactor
 # if Code.ensure_loaded?(Bonfire.Mixer) and Code.ensure_loaded?(Hex) and Bonfire.Mixer.compile_disabled?() do
@@ -293,10 +325,24 @@ end
 # federation library
 import_config "activity_pub.exs"
 
-# include Bonfire-specific config files
+# apps in this build (empty until deps are fetched, eg. on a fresh checkout, in which case every config file is included)
+build_apps =
+  if Code.ensure_loaded?(Mix.Project) and Mix.Project.get() != nil and
+       File.ls("deps") not in [{:ok, []}, {:error, :enoent}],
+     do: Mix.Project.deps_paths() |> Map.keys() |> Enum.map(&to_string/1),
+     else: nil
+
+# include Bonfire-specific config files, except those of an extension (i.e. a dir in `extensions/` or `forks/`) that is not part of this build, to avoid warnings about configuring an app that is not available
 for config <- "bonfire_*.exs" |> Path.expand(__DIR__) |> Path.wildcard() do
+  app = Path.basename(config, ".exs")
+
+  skip? =
+    build_apps && app not in build_apps &&
+      (File.dir?(Path.join(project_root, "extensions/#{app}")) or
+         File.dir?(Path.join(project_root, "forks/#{app}")))
+
   # System.get_env("MIX_QUIET") || IO.inspect(include_config: config)
-  import_config config
+  if !skip?, do: import_config(config)
 end
 
 IO.puts("Extensions compile-time configs prepared")
@@ -318,6 +364,26 @@ else
 end
 
 IO.puts("Flavours compile-time configs prepared")
+
+# here rather than in dev.exs: CI generates the changelog from the test build. versioce is only installed in dev and test, so prod never reads this.
+config :versioce, :changelog,
+  # Important: indicate date of last release, to generate a changelog for issues closed since then
+  # closed_after: System.get_env("CHANGES_CLOSED_AFTER", "2025-06-05"),
+  changelog_file: "docs/CHANGELOG-autogenerated.md",
+  # datagrabber: Versioce.Changelog.DataGrabber.Git,
+  datagrabber: Bonfire.Common.Changelog.Github.DataGrabber,
+  # formatter: Versioce.Changelog.Formatter.Keepachangelog,
+  formatter: Bonfire.Common.Changelog.Formatter,
+  # sections for open issues, listed first, to check before a release; their icons must be in no anchor list
+  extra_sections: ["work in progress": ["🚧"], "new issues": ["🆕"]],
+  anchors: %{
+    added: ["✨", "💡", "👷", "✅"],
+    changed: ["🚀", "💅", "🎨", "📝", "🌏", "⚡", "🔧", "👶", "🗄️", "📦", "💜", "💛", "❤️", "📰", "🔍", "🛡️", "💬"],
+    deprecated: ["♻️"],
+    removed: ["⚰️"],
+    fixed: ["🐛"],
+    security: ["🚨", "🔒"]
+  }
 
 # finally, append/override config based on env, which will override any config set above (including from imported files)
 import_config "#{env}.exs"

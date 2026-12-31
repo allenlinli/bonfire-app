@@ -76,7 +76,7 @@ The easy way consist in using bare-metal elixir, and docker-managed tooling, dat
 
 #### Dependencies:
   - Recent versions of [Elixir](https://elixir-lang.org/install.html) (1.15+) and OTP/erlang (25+)
-  - [yarn](https://yarnpkg.com)
+  - A recent [node.js / npm](https://nodejs.org) which provides Yarn via corepack: run `mise install`, or follow [Yarn's install guide](https://yarnpkg.com/getting-started/install)
   - Recent versions of Docker & [docker-compose](https://docs.docker.com/compose/install/)
 
 - Make sure you've set the env to indicate your choice
@@ -112,8 +112,7 @@ You may also want to put this in the appropriate place in your system so your ch
 
 - Dependencies:
   - Recent versions of [Elixir](https://elixir-lang.org/install.html) (1.15+) and OTP/erlang (25+)
-  <!-- - Recent versions of [Rust](https://www.rust-lang.org/tools/install) and Cargo -->
-  - [yarn](https://yarnpkg.com)
+  - A recent [node.js / npm](https://nodejs.org) which provides Yarn via corepack: run `mise install`, or follow [Yarn's install guide](https://yarnpkg.com/getting-started/install)
   - Postgres 12+ (or preferably 17+) with [Postgis](https://postgis.net/install/) extension
   - [Meili Search](https://docs.meilisearch.com/learn/getting_started/installation.html) (optional)
 
@@ -144,6 +143,8 @@ You can also choose to use nix to setup your development environment.
   ```
 
 The tool direnv is necessary for the nix setup as the nix shell environment will use variables defined on `.envrc` to set itself up.
+
+It also sets `WITH_DOCKER=no` and `WITH_NIX=flake` for you. The second is what tells `just dev` to start postgres and meilisearch from the devShell; without it, `WITH_DOCKER=no` means those run elsewhere, bare-metal or on another host, and nothing is started for you.
 
 Note: when you run `direnv allow` on the bonfire-app directory for the first time, nix will automatically fetch the dependencies for bonfire. The process will take a while as it's downloading everything needed to use the development environment. Afterwards you will be able to use just fine. Proceeding times you enter the directory, the shell with automatically set up for your use without downloading the packages again.
 
@@ -194,6 +195,8 @@ just setup-dev
 
 This command will take a while to complete. Soon we will streamiline the setup process to be more lightway, bear with us for the moment.
 
+If it ends with an `error: Recipe ... failed` line, see [Troubleshooting](#troubleshooting) before running `just dev`.
+
 You should now be able to run the app with:
 
 ```
@@ -214,7 +217,7 @@ To create an account, go to http://localhost:4000/signup and enter your email ad
 
 You can sign up at that page even though instances are invite-only by default, if you are the first to sign up you'll be able to do so without email confirmation and will automatically be made an instance admin (where you can then generate invite links or enable open sign ups).
 
-However, for any future signups know you can find the confirmation link in the server logs.
+However, for any future signups know you can find the confirmation link in the server logs. Open it in a browser to confirm the email address, and press the button if the page that opens shows one.
 
 > You can also sign up via CLI by entering something like this in your app's Elixir console: `Bonfire.Me.make_account_only("my@email.net", "my pw")`
 
@@ -262,6 +265,20 @@ By default, the `justfile` requires symlinks, which can be enabled with the help
 See the [pull request adding WSL support](https://github.com/bonfire-networks/bonfire-app/pull/111) for details about usage without symlinks.
 
 ## Troubleshooting
+
+### `Bonfire.RuntimeConfig.config/0 is undefined` when running `just dev`
+
+`just setup-dev` did not finish, so it did not copy the flavour's files into `lib/` (check that `lib/bonfire/` exists). Run `just setup-dev` again and fix the first error it shows. A common cause is a JS deps error: see the next section.
+
+### JS deps errors: `Node.js / npm is not installed`, `corepack is not installed`, `'yarn' is yarn 1.x here`, or `Killed`
+
+`just setup-dev` installs the JS deps of extensions with Yarn, which corepack provides. Each extension pins its Yarn version in its `package.json`, and corepack uses that version.
+
+- If Node.js, npm or corepack is missing: install Node.js with `mise install` in the bonfire-app directory, or follow [Yarn's install guide](https://yarnpkg.com/getting-started/install).
+- If it says `yarn` is version 1.x: an old global Yarn 1 (for example from your OS packages or `npm -g install yarn`) comes before corepack's `yarn` on your PATH. Run `which -a yarn` to find it, remove it (for example `npm -g uninstall yarn` or `sudo apt remove yarnpkg`), then run `corepack enable`.
+- If it says `Killed` while installing `iconify_ex`: your machine ran out of memory downloading the icon sets (about 450 MB). Add `WITH_ICON_SETS=0` to your `.env` to skip them. The UI's existing icons still work, but a new icon shows as a fallback icon until you remove that line and run `just js-ext-deps`.
+
+Then run `just setup-dev` again.
 
 ### EACCES Permissions Error
 
@@ -318,6 +335,23 @@ config :bonfire, Bonfire.Common.Repo,
   timeout: to_timeout(minute: 1),
   [...]
 ```
+
+### `just dev` stops after `Application rustler_precompiled started` with `terminated ... by signal 4` and `exit code 132`
+
+Example:
+
+```
+[info] Application rustler_precompiled started at :"localenv@127.0.0.1"
+error: recipe `dev-run` was terminated on line 299 by signal 4
+error: recipe `dev` failed on line 289 with exit code 132
+```
+
+Signal 4 means illegal instruction (SIGILL). Some dependencies ship precompiled Rust NIFs, built for modern CPUs, and a virtual machine with a generic emulated CPU (for example the default QEMU CPU type in Proxmox) may not support the instructions they use.
+
+There are two possible fixes:
+
+- Make the VM expose your real CPU. In Proxmox, set the VM's CPU type to `host` (Hardware, Processors, Type), then restart the VM. Other hypervisors have a similar "host CPU" or "CPU passthrough" option.
+- Build the NIFs from source instead of using the precompiled ones: run `RUSTLER_BUILD_ALL=true just dev`. This needs a Rust toolchain (`rustc` and `cargo`, for example from [rustup](https://rustup.rs)) and makes the first compile slower.
 
 ### Compilation errors like `(ArgumentError) could not load module Needle.ULID due to reason :unavailable` or `(ArgumentError) could not load module Poison.Encoder due to reason :unavailable`
 

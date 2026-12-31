@@ -65,6 +65,14 @@ priv/seed_data
 assets/static/data
 priv/repo
 
+# translations gathered from extensions by `just localise-sync` (files, not dirs, so the app's own can be re-included below)
+priv/localisation/.synced
+priv/localisation/*.pot
+priv/localisation/*/LC_MESSAGES/*
+# the app's own domains, and those whose extension doesn't ship its catalogues yet
+!priv/localisation/*/LC_MESSAGES/bonfire.po
+!priv/localisation/*/LC_MESSAGES/errors.po
+
 # user-local overrides for mess
 deps.path
 deps.path.*
@@ -96,10 +104,10 @@ benchmarks/output
 .vscode/
 .local
 screenshots/
+test-results/
 ./assets
 .elixir-tools
 .claude
-.impeccable.md
 PRODUCT.md
 # we use yarn, so ignore others
 assets/package-lock.json
@@ -127,3 +135,14 @@ src-tauri/gen/android/keystore.properties
 /cache-symlinks
 .dexter.db*
 /config/deploy/sonic.cfg
+/config/deploy/Caddyfile2*
+/config/deploy/postgres.conf.tmpl
+/config/deploy/.*.base
+/config/deploy/*.bak
+config/deploy/apache.conf
+config/deploy/bonfire.service
+config/deploy/Caddyfile2
+config/deploy/Caddyfile2-https
+config/deploy/nginx.conf
+plans
+/tmp

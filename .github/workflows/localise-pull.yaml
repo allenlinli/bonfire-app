@@ -1,0 +1,67 @@
+name: Pull translations from Transifex
+on:
+  workflow_call: # from localise.yaml.disabled, if turned back on
+  # TODO: off, pull translations locally with `just localise-tx-pull` instead. `.tx/config` points every extension's resource at its own repo (`extensions/<ext>/priv/localisation`), which this job neither clones nor commits to, so it pulled the extensions' translations and dropped them, and its PR only carried the app's own `bonfire.po` and `errors.po`. Its Elixir, Hex and deps cache setup is unused too: `localise-prune` skips the coverage escript whenever `CI` is set. Re-enable once it can open PRs in the extensions' repos, or pulls the app's resources only
+  # workflow_dispatch:
+  # schedule:
+  #   - cron: '0 3 * * 1' # Mondays, 03:00 UTC
+
+# Opens a PR with the latest translated .po files, so step 1 (amd64) and step 2 (arm64) of the next release both build from the same commit.
+# No bonfire build here: `tx pull` and `localise-prune` are plain shell. The pruning drops the locales ex_cldr cannot compile, and the PR's own test run covers the rest.
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  pull:
+    name: Pull translations
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: extractions/setup-just@v4
+      # the versions and the flavour test.yaml's runs build with (from .tool-versions and the justfile), so the cache key below matches the one they save
+      - name: Read the CI versions and flavour
+        id: ci
+        run: |
+          echo "erlang=$(just --evaluate ERLANG_TOOL_VERSION)" >> $GITHUB_OUTPUT
+          echo "elixir=$(just --evaluate ELIXIR_TOOL_VERSION)" >> $GITHUB_OUTPUT
+          echo "flavour=$(just --evaluate CI_FLAVOUR)" >> $GITHUB_OUTPUT
+      - uses: ./.github/actions/install-tx
+      # for the coverage escript that `localise-prune` runs: it needs Elixir but not a compiled Bonfire
+      # Hex and rebar installed outside the project dir instead, as in `prepare-bonfire`: from the project dir `mix` loads `config/`, whose `Mix.Project.deps_paths()` checks need Hex already
+      - uses: erlef/setup-beam@v1
+        with:
+          otp-version: ${{ steps.ci.outputs.erlang }}
+          elixir-version: ${{ steps.ci.outputs.elixir }}
+          install-hex: false
+          install-rebar: false
+      - name: Install hex and rebar
+        working-directory: ${{ runner.temp }}
+        run: |
+          mix local.hex --force
+          mix local.rebar --force
+      # the escript is reached through `deps/bonfire_common` (at the commit `mix.lock` pins), and `localise-prune` fetches deps for that. Restoring test.yaml's cache makes that fetch near nothing. Restore only: the paths must match the saved ones exactly, so `_build` comes down too though nothing here compiles.
+      - uses: actions/cache/restore@v6
+        with:
+          path: |
+            deps
+            _build
+          key: ${{ runner.os }}-otp${{ steps.ci.outputs.erlang }}-elixir${{ steps.ci.outputs.elixir }}-${{ steps.ci.outputs.flavour }}-annotate-mix-${{ hashFiles('mix.lock', 'config/**') }}
+          restore-keys: ${{ runner.os }}-otp${{ steps.ci.outputs.erlang }}-elixir${{ steps.ci.outputs.elixir }}-${{ steps.ci.outputs.flavour }}-annotate-mix-
+      - name: Pull translations
+        env:
+          TX_TOKEN: ${{ secrets.TX_TOKEN }}
+        run: |
+          tx pull --minimum-perc 5 -f -a
+          just localise-prune
+      - name: Create Pull Request for translations
+        uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "translations [skip ci]"
+          branch: localisation/pull-${{ github.run_id }}
+          title: "Automated translations update"
+          body: "This PR was created automatically by the localise-pull workflow."
+          base: main
+          add-paths: priv/localisation/**

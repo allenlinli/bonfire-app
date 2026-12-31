@@ -7,6 +7,496 @@ SPDX-License-Identifier: CC0-1.0
 
 # Changelog: past releases
 
+## Bonfire [1.2 (unreleased)]
+
+### Added
+
+- ✨ Settings are redesigned to be easier to find, for members and admins (thanks @ivanminutillo and @mayel):
+  - Search finds a setting by its name or description, and takes you straight to it
+  - Pages are grouped by topic, eg. **Appearance**, **Discussions**, **Privacy & safety** and **Your data**, and each extension with settings of its own has a page
+  - Admins can change many more settings without editing config files, eg. upload limits and image sizes, federation, sign-up, the texts visitors see, and how much of the server Bonfire uses. Performance settings set by the server's environment show as read-only
+  - Moderators and other roles see and change only the instance settings their role allows
+  - Settings also show up where they apply, eg. on the feed page, on the notifications page, and under **Customize** in the sidebar. They stay in the settings pages too, so search still finds them
+  - Choose how far back feeds go by default (a day, week, month, year or all time) [#2163](https://github.com/bonfire-networks/bonfire-app/issues/2163), and how many levels of replies load at a time [#776](https://github.com/bonfire-networks/bonfire-app/issues/776)
+  - The theme picker shows a preview of each theme, and warns when custom colours make text hard to read
+
+- ✨ Organise, discover and attend events across the fediverse. See the [events guide](user_guides/events.md) (thanks @mayel and @ivanminutillo):
+  - Answer an event with **Going**, **Interested** or **Not interested**. Only the organiser sees who answered. To tell your followers about an event, boost it. People can answer from Mobilizon and Friendica too
+  - Organisers choose who can see and attend: **Open**, **Ask to attend** (they approve each request), **Local community** or **Private**, and can invite people and circles
+  - The events page has three tabs: **Discover**, **Following**, and **My events** for those you organise or answered Going or Interested [#2701](https://github.com/bonfire-networks/bonfire-app/issues/2701)
+  - Browse by month or day in a calendar, as a list, as tiles or on a map
+  - Add an event to your calendar app, or subscribe to a whole feed of events (iCal)
+  - Import events from a calendar file or link, an Eventbrite organiser, a Spektrix venue, or a web page that lists its events, and keep them in sync
+  - An upcoming events widget, which can show the events of one circle, and can be embedded on other websites as an agenda, rows or tiles. See the [embedded widgets guide](user_guides/embedded-widgets.md)
+  - Built together with [Lauti](https://lauti.org/) and coordinated with Mobilizon, following [FEP-8a8e](https://w3id.org/fep/8a8e), [FEP-1cdb](https://codeberg.org/fediverse/fep/src/branch/main/fep/1cdb/fep-1cdb.md) (who attends and who sees it) and [FEP-2fa1](https://fediverse.codeberg.page/fep/fep/2fa1/) (categories)
+
+- ✨ Media and uploads (thanks @mayel):
+  - Images, videos and other files attached to direct messages from other servers are now stored on this instance, so the sender's server can no longer know when each recipient opens them or log their IP address. A file that can't be downloaded stays a link to the sender's server. Admins set how many files get downloaded at once in the background with `QUEUE_SIZE_REMOTE_MEDIA` (1 by default)
+  - Admins choose which other media from other servers this instance keeps a copy of, for each kind of media
+  - Attachments sent to other servers give their width, height and size in bytes, so apps can lay them out before loading them, and servers can refuse one that is too big without downloading it
+  - A file uploaded again with the same content and for the same use (eg. a post image) reuses the copy already stored instead of storing a duplicate one. Deleting one of them keeps the file while others are still using it [#829](https://github.com/bonfire-networks/bonfire-app/issues/829)
+  - Admins can move uploaded files to another storage, eg. from the server's disk to S3, with `Bonfire.Files.move_all_to_storage/2` in the console (though needs more testing). Links to the files keep working [#902](https://github.com/bonfire-networks/bonfire-app/issues/902)
+
+- ✨ Delete some of your data without deleting your profile: pick what to delete with the same filters as feeds (eg. posts older than 6 months), check the count and a preview, then confirm. You choose whether other servers are asked to delete their copies (thanks @mayel)
+- ✨ Admins can delete old posts from other servers that nobody here cares about. By default it keeps those that people here interacted with, and shows a count and a preview first (thanks @mayel)
+- ✨ Import block lists from a file or a link, including Mastodon's format, sorted into silences and blocks by severity. A list imported from a link can be kept in sync. Admins can import one for the whole instance (thanks @mayel)
+- ✨ Subscribe to your own feeds, such as bookmarks or notifications, in a feed reader (RSS or Atom) through a private link. You can reset the links of one feed or all of them, which stops the old ones working (thanks @mayel)
+- ✨ Show times with the 12-hour or 24-hour clock, or as your language does (thanks @mayel)
+- ✨ A **group updates** widget for the dashboard shows posts from your groups, with a tile for each group (thanks @ivanminutillo)
+- ✨ Show the sidebar menu as tiles, a grid of icons that leaves more room for your groups. Choose **List** (the default) or **Tiles** under **Customize**, **Look**. Admins can set the default for the instance (thanks @ivanminutillo)
+- ✨ Manage your feeds from the feed page: a **+** beside the tabs lets you pin, unpin and reorder feeds, choose your default one, and copy a feed's RSS, Atom or calendar link (thanks @ivanminutillo)
+- ✨ Admins can write as many custom text widgets as they like, each with its own name, and edit or delete them. Before, a second one replaced the first (thanks @ivanminutillo)
+- ✨ Admins can arrange the widgets of the About page (thanks @mayel)
+- ✨ ActivityPub actors now list the keys that can sign their HTTP requests (Ed25519 and post-quantum ML-DSA) under `authentication`, as the W3C Controlled Identifiers spec asks, next to `assertionMethod` for object proofs. Bonfire also reads it from other servers: a key listed there can sign a delivery, and tells Bonfire which algorithms that server checks, so it can sign to it with Ed25519 or ML-DSA instead of RSA. Keys that `authentication` or `assertionMethod` names by id, listed elsewhere in the JSON document, are found too (thanks @mayel)
+- ✨ Admins can choose which HTTP signature algorithms this instance prioritises when signing, and which it refuses, eg. to de-prioritise or drop one that a security advisory discourages without waiting for a new Bonfire release. The instance settings list them in order, to move up or down and turn on or off, in place of the post-quantum signature level select. (thanks @mayel)
+- ✨ Admins get an email when a disk the instance uses is running out of space: free space under 10 GB or under 10% of the disk, whichever is smaller, checked every hour. The email also goes out when memory runs high or the instance stays overloaded. Both limits and the paths to watch (the uploads folder and `/` by default) can be changed in config. Each admin gets it at their account's email address (or, when no admin can be emailed, the instance's sender address), in production only (thanks @mayel)
+
+### Changed
+
+- 💅 Groups are easier to find and follow (thanks @ivanminutillo):
+  - The groups page opens on the updates from your groups, with a tile for each group to see only its posts, and a button to the directory. If you haven't joined any, it opens on the directory
+  - The group header is calmer, and now starts open in groups you joined. **Fold group headers** in your settings folds it again
+  - The composer lists the groups and topics where you can post, with their pictures, and keeps the audience you chose when you switch between them
+
+- 💅 The composer (thanks @ivanminutillo):
+  - Each audience has a one-line explanation, and topics are listed under their group
+  - Closing it with text in it asks whether to keep or discard the draft
+  - On phones, the title is the menu to choose what kind of post to write
+
+- 💅 Quote posts (thanks @mayel):
+  - A quote from another server that needs approval shows as a link until the approval is checked, and becomes a link again if it is revoked
+  - Quoting a post from another server always asks that server, so other servers can show the quote as approved
+  - When someone quotes your post without needing your approval, you are told, and can revoke it
+  - Editing or deleting a post also reaches the servers of the people it quotes, or who quoted it
+  
+- 🚀 Media and uploads (thanks @mayel):
+  - The upload limit for images (avatars, banners and post images) rose from 5 to 10 MB by default. Admins no longer set this upload limit but instead set the largest image file the instance serves as it is (0.5 MB by default) and how many times bigger than that size members can upload (20x by default, meaning 10 MB). A small image is kept as it was uploaded, with its metadata removed and its pixels untouched, where `exiftool` or `jpegtran` is installed
+  - 🔒 Files downloaded from other servers are checked before and while they download: the type and size the server declares, the type of the first bytes, a size limit for each kind of file, and a time limit for the whole download. A download that breaks off is tried once more. Files are streamed to disk, so a large one no longer has to fit in memory
+  - Uploads are stored through Bonfire's Entrepot library, and Bonfire no longer uses the Waffle library. An upgrade step converts the records of files uploaded with earlier versions
+
+- 💅 Circles have a new page: add people from a search, undo a removal, see who follows you, and follow everyone in the circle at once (thanks @ivanminutillo)
+- 💅 Blocking, silencing and ghosting are one dialog, which says what each choice does and shows what already applies (thanks @ivanminutillo)
+- 💅 A content warning now covers the text and the media of a post together: it says how many images and videos it hides, one button shows everything, and another hides it again (thanks @ivanminutillo)
+- 💅 Feed filters apply at once. The panel is shorter, with the less used filters behind a row that shows how many are in use, and **Reset** and **Save** appear only after a change (thanks @ivanminutillo)
+- 💅 On phones, pages have a clearer header, with either the menu or a back button. Messages is always in the bottom bar, and your profile picture is no longer there (thanks @ivanminutillo)
+- 💅 When federation is turned off, the app hides what only matters for federating, such as the domain in usernames (thanks @ivanminutillo)
+- 💅 The emoji picker opens as a sheet on phones, has emoji names in 28 languages, and loads its list from your instance instead of another company's server (thanks @ivanminutillo)
+- 💅 Writing a direct message is simpler: one search field, with the people you picked inside it. On desktop, **New Message** takes the place of **Compose** in the sidebar on message pages (thanks @ivanminutillo)
+- 💅 Posts in feeds are calmer: the "boosted", "liked" and "pinned" lines are smaller, and post titles stand out more. Clicking the handle of someone from another server opens their profile here (thanks @ivanminutillo)
+- 💅 Visitors who aren't signed in and open a post from another server are sent to the original (thanks @mayel)
+- 📝 An account can have 4 profiles by default (instead of 6), but admins, and people whose role can invite others (like moderators), can have more (thanks @mayel)
+- 📝 Groups that only local people may join no longer accept requests to join from other servers (thanks @mayel)
+- 📝 People whose role lets them block for the whole instance can edit the federation allowlist (thanks @ivanminutillo)
+- 📝 Signing in through an external provider uses PKCE, and works with providers that give no secret (thanks @mayel)
+- 📝 In the GraphQL API, `spatialThings` is a paged connection and replaces `spatialThingsPages` (thanks @mayel)
+- 🚀 Feeds load more smoothly in Chrome, which no longer recalculates the style of the whole page each time a post is added (thanks @ivanminutillo)
+- 📝 Bonfire no longer needs the PostGIS database extension (thanks @mayel)
+- 📝 The notice of a new version in the footer only offers releases at least as stable as the one you run, eg. no alphas on a stable instance (thanks @mayel)
+- ✨ When the connection drops, the app says so and the composer keeps the text of your post or reply, its content warning, your audience and what you were replying to. If it can't restore the audience, it asks you to choose again before you can post (thanks @ivanminutillo)
+- ✨ Admins choose who can see the list of local users and the instances this one knows: everyone, signed-in people, admins only, or nobody. Apps asking for the instance's peers (`/api/v1/instance/peers`) follow the same setting. When it's not set, peers stays public, except on instances that federate only with an allowlist [#2654](https://github.com/bonfire-networks/bonfire-app/issues/2654) (thanks @cranioisthinking and @mayel)
+- 📝 The instance's bot, which signs the requests this instance makes to fetch from other servers and receives messages for the moderators, is now `@Instance_Bot`, named "<instance> bot". Each instance makes it when upgrading, which also ends the "authentication NOT PASSED" refusals from GoToSocial servers that held an old key of the previous bot. The previous `@Federation_Bot` account stays, and messages to it still reach the moderators. Admins can replace the bot again with a new id and handle in config, as [FEDERATION.md](../FEDERATION.md) explains (thanks @mayel)
+- 🔒 This instance no longer signs requests with Ed25519 by default, as the NSA's December 2026 advisory expects 256-bit elliptic curves to fall first. Servers that check post-quantum (ML-DSA) signatures get those, and the rest get RSA. Ed25519 signatures from other servers are still accepted, and `prefer: ["ed25519"]` signs with it again (thanks @mayel)
+- 🚀 Compiling/running the app prints less in logs: the assets watcher no longer lists each file it copies and skips `node_modules` and test results, `just` no longer echoes the script of some recipes, the database migration status shows once (after migrating, or when a migration fails) instead of twice, and the router compiles without as many warnings. The assets watcher now copies with `rsync`, which the `deps-*-build.sh` scripts install (thanks @mayel)
+- 🚀 New Docker and Co-op Cloud installs create their database with Postgres's builtin locale, so it can move between Debian and Alpine images without breaking text indexes. This needs Postgres 17 or later, so with an older one set `DB_INITDB_ARGS=--encoding=UTF8`. Existing databases don't change, and shouldn't switch between those images (thanks @mayel)
+- ✨ Extensions now ship their own translations. Each one keeps its English strings and translations in the `priv/localisation` folder in the extension's own repo, and `just localise-sync` gathers them into the app (it runs automatically when extensions are installed or updated). A third-party extension only needs to include that folder in its package [#2646](https://github.com/bonfire-networks/bonfire-app/issues/2646) (thanks @cranioisthinking and @mayel)
+
+### Fixed
+
+- 🔒 More checks on poll votes (thanks @mayel)
+- 🐛 A verified link shows as verified only on the profile of the person it was verified for, not of everyone who added the same link (thanks @mayel)
+- 🐛 Line breaks in a post are kept on its page, on other servers and in apps, and no longer show as double line breaks on Mastodon [#2737](https://github.com/bonfire-networks/bonfire-app/issues/2737) (thanks @DeadSuperHero and @mayel)
+- 🐛 In the list of direct messages, old conversations with a new reply could be missing and others could show twice (thanks @ivanminutillo)
+- 🐛 A poll opened from the dashboard shows its author's picture and the full menu [#2704](https://github.com/bonfire-networks/bonfire-app/issues/2704) (thanks @lelehier and @mayel)
+- 🐛 Group pictures are back in the sidebar [#2633](https://github.com/bonfire-networks/bonfire-app/issues/2633) (thanks @ccamara and @ivanminutillo)
+- 🐛 Some buttons in the settings were hard to see [#2718](https://github.com/bonfire-networks/bonfire-app/issues/2718) (thanks @da5nsy and @ivanminutillo)
+- 🐛 Admins can change who sees an instance circle, eg. to make it public [#2705](https://github.com/bonfire-networks/bonfire-app/issues/2705) (thanks @DeadSuperHero and @mayel)
+- 🐛 The 1.1.1 upgrade step that sorts link previews by kind failed on some of them [#2653](https://github.com/bonfire-networks/bonfire-app/issues/2653) (thanks @weingaertnerit and @mayel)
+- 🐛 RSS and Atom feeds of a named feed, such as the local one, had no description, and their title was the page's heading rather than the feed's name. Feed readers now show the feed's name and description (thanks @mayel)
+- 🐛 The RSS and Atom feed of a group's discussions held the whole instance's discussions, and on a busy instance often timed out. It now holds the group's discussions and its topics' (thanks @mayel)
+- 🐛 Pinning a post you aren't allowed to pin showed nothing; it now says you don't have permission (thanks @mayel)
+- 🐛 Deleting a video or document no longer leaves its thumbnail in storage (thanks @mayel)
+- 🐛 A video from a link whose preview image also gave its alt text (eg. from Facebook) failed to show. It now shows, with that image as its poster (thanks @mayel)
+- 🐛 A link preview naming its author's fediverse account failed to show when that account lists its verified domains as a single domain rather than a list (thanks @mayel)
+- 🐛 More incoming activities that can never succeed were retried and shown as errors: one asking for something the sender isn't allowed to do, a boost of a post that isn't public, a request to join a group hosted elsewhere, one relayed for something this instance had since deleted, an undo of something never received, a post served from a server that doesn't own it, or an activity of a type no extension handles. They now stop at once, and Federation Status shows them as cancelled, with a reason in your language that names what was missing (thanks @mayel)
+- 🐛 Bad links, often from bots, showed an error or made the instance do work for nothing: a history, circle or reply link with a missing or made-up id, a Mastodon API status link with a made-up id, a GraphQL activity or object lookup with a missing or made-up id, an RSS or Atom link to the feed of someone who doesn't exist, a made-up page under `/public/`, a user directory link for an instance this one doesn't know, or a feed link with a page cursor the feed can't use. They now get "not found" (or "bad request" for the cursor) before any work is done for them (thanks @mayel)
+- 🐛 An app signed in with a login whose app registration had since been deleted got a server error on every request, so it never asked to sign in again. It now gets "unauthorized" (thanks @mayel)
+- 🚀 The feed of all known groups timed out on a busy instance when showing only local groups. It now loads quickly (thanks @mayel)
+- 🐛 Posts, profiles and link previews could not be fetched from a public server whose DNS also lists a link-local IPv6 address (`fe80::`), so boosts of its posts were lost. That address is now ignored, and the server's other addresses are checked as before (thanks @mayel)
+- 🚀 Deleting something took several seconds on a big instance, as the database read all boundary grants each time. The index that keeps grants unique now also finds them by subject. Upgrading rebuilds it on startup, which can take a while on a big instance and needs free disk space of about the size of the old index until that one is dropped (thanks @mayel)
+- 🚀 An app checking a feed for newer posts when there were none sometimes waited many seconds or got an error on a busy instance. It now gets an empty page quickly (thanks @mayel)
+- 🐛 An app loading a feed only a few posts at a time could miss some, when they came just after many posts hidden by boundaries (thanks @mayel)
+- 🐛 Importing a list of accounts to follow or block gave up on some of them when many were on the same server, as this instance limits how often it asks one server. Those now wait and go on (thanks @mayel)
+- 🐛 An imported account that this instance doesn't federate with failed with "No AP id in WebFinger". The import status page now gives the actual reason (thanks @mayel)
+- 🐛 A link to a feed that doesn't exist, or that belongs to someone else, showed everything you can see under that feed's name. It now says "Feed not available" [#2707](https://github.com/bonfire-networks/bonfire-app/issues/2707) (thanks @DeadSuperHero and @mayel)
+- 🐛 Vertical videos play in portrait when shown fullscreen on phones [#2695](https://github.com/bonfire-networks/bonfire-app/issues/2695) (thanks @lelehier and @mayel)
+- 🐛 When writing an article, the composer spaces paragraphs as the published article does [#2715](https://github.com/bonfire-networks/bonfire-app/issues/2715) (thanks @DeadSuperHero and @mayel)
+- 🐛 Banners stored on S3-compatible storage didn't show on other people's profiles [#2377](https://github.com/bonfire-networks/bonfire-app/issues/2377) (thanks @lelehier and @mayel)
+- 🐛 The import success rate counted items still waiting as failed. It now counts only finished ones [#2538](https://github.com/bonfire-networks/bonfire-app/issues/2538) (thanks @xplosionmind and @mayel)
+- 🐛 The back and bell buttons could get a smaller tap area when a page gave them its own styling [#2554](https://github.com/bonfire-networks/bonfire-app/issues/2554) (thanks @cranioisthinking and @mayel)
+- 🐛 Some links lost the label that screen readers announce (thanks @mayel)
+- 🐛 A post with neither a title nor text for its link-preview card could keep one of the server's processor cores busy forever (thanks @ivanminutillo)
+- 🐛 Link previews of posts and pages that have a title now show it (thanks @ivanminutillo)
+- 🐛 Silencing an instance by its domain didn't hide its posts (thanks @ivanminutillo and @mayel)
+- 🐛 Instances blocked for everyone didn't show as blocked on the instances page, and couldn't be unblocked there (thanks @ivanminutillo)
+- 🐛 Hiding one conversation from a Mastodon app removed all of them from the inbox. No messages were deleted (thanks @ivanminutillo)
+- 🐛 After you limited who can reply to a public or local post, you could no longer edit its boundaries (thanks @ivanminutillo)
+- 🐛 Minimising the composer in a group put back the group's default audience over the one you chose (thanks @ivanminutillo)
+- 🐛 The order of the dashboard's widgets was forgotten when the server restarted. While customizing, a widget can now be dragged into an empty area, and **Undo** puts it back where it was (thanks @ivanminutillo)
+- 🐛 A feed set to **Today** with no posts jumped to all posts when infinite scroll was on (thanks @ivanminutillo)
+- 🐛 Feeds grouped by thread could come back empty after the connection dropped (thanks @ivanminutillo)
+- 🐛 The **Done** button for alt text didn't show on the newest upload (thanks @ivanminutillo)
+- 🐛 Settings (thanks @ivanminutillo):
+  - Saving a setting from a page left open could undo others saved since
+  - Changing whether new profiles are discoverable by default also changed the admin's own profile
+  - Switches showed as off, and numbers as empty, when the instance's default was in use
+  - A limit of 0 attachments per post broke the composer; it must now be at least 1
+- 🐛 Deleting an image used as an avatar or banner deleted the whole profile record (thanks @mayel)
+- 🐛 Some posts from other servers refused every like and reply after a failed import. An upgrade step repairs them (thanks @mayel)
+- 🐛 A boosted, quoted or replied-to post is fetched on behalf of the person who received it, so servers can return what that person may see (thanks @mayel)
+- 🐛 Friendica and other servers that ask for JSON but accept anything were redirected in a loop (thanks @mayel)
+- 🐛 A ban from a group can be lifted by any of its moderators, not only the one who made it (thanks @mayel)
+- 🐛 Apps listening for live updates were disconnected when nothing happened for a while (thanks @mayel)
+- 🐛 Previews of web pages that don't use UTF-8 showed garbled text (thanks @mayel)
+- 🐛 Cleaning up old federation data forgot that local posts had been deleted, so other servers got "not found" instead of "deleted" (thanks @mayel)
+
+## Bonfire [1.1.2 (2026-12-03)]
+
+### Security
+
+- 🔒 An activity carrying a valid Linked Data signature (RsaSignature2017) could be altered and still verify, as data the JSON-LD processing drops didn't change the signed hash. Only instances verifying LD signatures were affected (`incoming_signatures: [ld_signatures: :verify]`, off by default since 1.1.1) [GHSA-857j-v5vv-64pp] (thanks Ozgun Kultekin (wakefield.co) for the report, and Marcel Otto for help adding a safe mode to the `json_ld` library)
+
+### Added
+
+- ✨ Federation Status now shows extra notes on activities that went through but deserve a look. For an incoming activity, the note flags a proof or signature that failed or couldn't be checked, one that covered only part of the activity, or one accepted only because the instance is configured to accept unsigned or invalid activities. A refused activity now says why in its error details, eg. which signature check failed (thanks @mayel)
+
+### Changed
+
+- 🚀 Bonfire logs much less when it compiles, starts and loads pages: debug traces of normal results, supervisor start-up reports and per-request settings lookups are gone, and many compiler warnings are fixed at their cause, so real problems stand out (thanks @mayel)
+
+### Fixed
+
+- 🐛 Some servers refused activities from Bonfire 1.1.1 because it signed them with an Ed25519 key they can't check. Many servers publish an Ed25519 key only to sign object proofs on their own posts, so this instance no longer reads that key as a sign that they check Ed25519 signatures. They get the usual RSA signature, unless they sign to us with Ed25519 or say they accept it [#2655](https://github.com/bonfire-networks/bonfire-app/issues/2655) (thanks @cranioisthinking and @mayel)
+- 🐛 An RSS or Atom feed link with a page cursor the feed can't use, such as one from a feed sorted another way or one a crawler made up, caused a server error. The server now answers it with "bad request" (thanks @mayel)
+- 🐛 RSS and Atom feeds ignored the sort in their link, so a feed sorted by most liked, boosted or replied came out by date. They now keep that sort, and their next pages work (thanks @mayel)
+- 🐛 A research paper preview whose author was given as an object with its own details, eg. a journal with a biography, broke the feed it was in. The preview now shows the author's name (thanks @mayel)
+- 🐛 Updating a profile, or the instance's own actor, replaced its signing key. Servers that keep the first key they fetched, such as GoToSocial, then refused everything that profile signed, eg. fetches showed "authentication NOT PASSED". The key now stays. A GoToSocial server that already holds an old key keeps refusing until its admin expires this instance's keys (thanks @mayel)
+- 🐛 On Erlang/OTP 29.1.2, which can't store post-quantum (ML-DSA) keys, sending to servers that check them failed. On that version, this instance now signs with the usual RSA key. Use OTP 29.1.3 or later to sign with ML-DSA. The Docker images already do (thanks @mayel)
+- 🐛 An upgrade step in 1.1.1 that merged duplicate circles could also undo some sharing added to posts or groups after they were published, so people they were shared with lost access. It now only merges circles (thanks @mayel)
+- 🐛 Signed in to an account without a profile selected, you saw the instance's or browser's language instead of the one set on your account (thanks @mayel)
+- 🐛 With the open science extension, fetching a link's details (eg. a DOI or ORCID work link) sometimes failed (thanks @mayel)
+
+## Bonfire [1.1.1 (2026-12-01)]
+
+### Added
+
+- ✨ Choose and order the widgets on the guest homepage and the dashboard (thanks @mayel and @ivanminutillo):
+  - Admins set them for the guest homepage and for members' dashboards, in a new **Widgets** page in the instance settings, with a tab for each
+  - Members set their own dashboard the same way, in their settings, and their choices beat the instance's
+  - **Customize**, under the sidebar widgets, puts the dashboard itself in edit mode: drag widgets to reorder them or move them between the main area and the sidebar, remove one, add hidden ones, and set a widget's own options. A widget too wide for the sidebar goes in the main area. **Done** ends edit mode
+  - ✨ **Customize** has tabs to change your own setup while you see the result: **Layout** (edit mode), **Look** (theme, font, accent) and **Habits** (your default boundary) (thanks @ivanminutillo)
+  - Each member picks which feed the dashboard's feed widget shows. The community flavour shows **My groups** when nobody has picked one
+  - ✨ A welcome widget that shows the instance's welcome text on the dashboard (thanks @mayel)
+  - ✨ A circle members widget shows the people in a circle you pick, as a list, a grid or photo tiles. Visitors see only the members they may see, and nothing for a circle they can't see (thanks @mayel)
+  - ✨ A custom text widget: admins write a title and markdown text, and add it to the dashboard or the guest homepage (thanks @mayel and Mentaal.nl)
+  - ✨ Instance widgets (Spotlight, circle members, rules, moderators, instance facts, community links, groups, recent users, popular topics and custom text widgets) can be embedded on other websites with a small script. Admins list the websites that may embed them in `IFRAME_ALLOWED_ORIGINS`. Copies are cached, and the cache is cleared when a widget changes; `CACHE_WIDGET_EMBEDS=false` turns it off. See the [embedded widgets guide](user_guides/embedded-widgets.md) (thanks @mayel)
+- ✨ A **Your media** panel in the composer lists your earlier uploads, last used first, filtered by type: **Insert** places one in the text, **Attach** only attaches it, and a tile can be dragged into the text (thanks @ivanminutillo and @mayel):
+  - Images, videos and audio can go inside the text of a post, article or poll
+  - Paste or drop a file in the editor, or drag one from the uploads list, and it is uploaded and placed on its own line where you dropped it. **Insert in text** puts an upload at the cursor, in the editor or in the poll field last typed in
+  - Pasting the same image twice uploads it once 
+  - The post shows each one where it was placed, at its own size up to the width of the text, without cropping. Uploads not placed in the text show as attachments, as before
+  - Poll questions and options can also have images
+  - A link to a video or audio page, alone on its line, shows as a player in the text
+  - Media from this instance that the text links to is attached to the post, so other servers get it too
+  - Direct messages can now take uploads too, attached or placed in the text
+  - Pasted `<iframe>`, `<video>` and `<audio>` tags become links where they were, instead of being dropped
+  - ✨ HEIC, HEIF and AVIF photos (eg. from phones) can be uploaded, and are converted to WebP (thanks @mayel)
+  - ✨ Link previews show a player for any site whose oEmbed gives one, including audio such as SoundCloud, not only video. A page whose oEmbed only quotes the page (WordPress and most news sites) stays a link card (thanks @mayel)
+  - 💅 The composer shows an image at full width while you write its alt text. The newest upload gets its own row with its alt text field open, and **Done** closes it (thanks @mayel and Tommi)
+- ✨ Admins choose who can see who moderates the instance: everyone, signed-in people only, or nobody. It applies wherever moderators are listed: the guest homepage, the About page and widgets. People can still message the moderators either way [#2573](https://github.com/bonfire-networks/bonfire-app/issues/2573) (thanks @mayel)
+- ✨ Admins can make someone an admin, or revoke an admin, from more places than their profile (thanks @mayel and Zelf)
+- ✨ The **Trending** feed is back and improved: it ranks the posts of the last week by boosts, likes and replies. Everyone signed in shares one list that is kept for 15 minutes, so it loads quickly, and a post you may not see, or one by an author you silenced, is left out for you (thanks @mayel)
+  - ✨ Same with **Images**, **Videos**, **Audio** and **Documents** feeds. Each lists uploaded files and links together, so a video file and a link to a video player are both in Videos, and a PDF and a link to a document on Scribd, SlideShare, Issuu or Speaker Deck are both in Documents. Research papers stay in **Research** (thanks @mayel)
+- ✨ A new page to browse events (work in progress)
+- ✨ Groups, topics and labels can have their own colour and icon, set by people who can configure them (labels get a settings page). The icon shows when there is no image, and the colour as a band on the header when there is no banner (thanks @mayel)
+- ✨ Admins can show the instance banner in the top left corner in place of the icon, with a new toggle on the **Branding** page in the instance settings. The banner fills the width of the sidebar header and sits flush against the left edge, the instance name beside it is hidden, and the icon shows again if no banner is set (thanks @mayel)
+- ✨ The Spotlight, Groups and Top discussions widgets can show as a carousel or as a list. Admins and members set this on the widget in edit mode (thanks @ivanminutillo)
+- ✨ The guest homepage shows a line of the newest members' faces, eg. "Mara, Teodor and 406 others are here · Open to new members". Faces and names show only when the people directory is public (thanks @ivanminutillo)
+- 📝 Mastodon apps' About this server shows the instance's rules and its code of conduct (`/api/v1/instance/extended_description`) (thanks @ivanminutillo)
+
+
+### Changed
+
+- 💅 The latest activity feed is a widget, so it can be moved or removed on the dashboard, and admins can remove the recent activity from the guest homepage [#2573](https://github.com/bonfire-networks/bonfire-app/issues/2573) (thanks @mayel)
+- 💅 The guest homepage's sections (introduction, moderators, instance facts, community links, rules, spotlight, groups and recent activity) are now widgets, so admins can reorder or remove them. The Spotlight and public groups toggles moved from the About settings to the Widgets page (thanks @mayel)
+- 📝 Mastodon API improvements, so more apps work as expected (thanks @ivanminutillo):
+  - Home, list and favourites timelines show posts, replies and boosts with no 7-day limit, and page correctly
+  - Mutes and blocks are separate, paged lists, and one rule decides what muting and blocking hide everywhere
+  - Pinned posts, bookmarks, and marking a conversation read or dismissing a notification work (before, some returned 404)
+  - Follower counts count only accepted follows, as profiles on the web do; the following list shows accounts only; groups show follower and post counts
+  - Uploaded media is stored as the type detected in the file, and its metadata gives width, height and blurhash
+  - The instance endpoints (v1 and v2) give the streaming URL and full image URLs, and the list of known instances leaves out blocked ones
+  - Streaming, reactions and posting go through the same code as the GraphQL API, and counts are loaded in batches, so pages need fewer database queries
+  - A link with a video or audio player is a card, not a video attachment
+- 🚀 The selected theme and icon set are fetched once per page load, and the "more" menu on activities loads faster (thanks @ivanminutillo)
+- 💅 Animated PNGs are no longer turned into still images: one that fits the size limit is kept as is, a bigger one is refused (thanks @mayel)
+- 💅 An article's byline no longer repeats the author's name when the article is shown under that same author (thanks @mayel)
+- 📝 The file types offered for upload, in the composer and to apps through the Mastodon API, now depend on the tools installed on the server, and the log lists at startup the types left out. The install scripts and Docker images add `gifsicle`, `webp` (for `webpmux`) and HEIF support for this; admins of other installs should install them too (thanks @mayel)
+- 📝 Instances built without the `Image` library (`WITH_IMAGE_VIX=0`, as in the Docker images) generate no link-preview cards for posts, and use the instance icon instead (thanks @mayel)
+- 📝 Web and mobile apps on other domains can load avatars, attachments and default images. Admins whose reverse proxy serves `/images` or uploads itself need to add the `Access-Control-Allow-Origin: *` header there too (thanks @ivanminutillo)
+- 💅 The banner on the About page and the guest board keeps the same 3:1 ratio as the one in the instance settings at every screen width, instead of being cropped to 4:1 on wider screens (thanks @mayel)
+- 📝 A link preview is given its kind when it is saved, so feeds no longer read its metadata to sort it: a plain link, a research paper, a video or audio player, a document, or a book, profile, event, recipe, place or product. After upgrading, a background job gives the existing previews their kind, which can take a while on a large instance, and the Link, Video, Audio and Documents feeds fill up as it runs. Admins can set which hosts count as audio or document players with `audio_embed_hosts` and `document_embed_hosts` in the files config (thanks @mayel)
+- 📝 A link to a PDF, RTF or other file that is not a web page is saved as that kind of file, and shows in Documents (thanks @mayel)
+- 🚀 Feeds sorted by most liked, boosted or replied read an index, and list only posts that have at least one, since a post nobody reacted to is not trending. The all-time sort went from 35 to 12 seconds on a large instance. A popularity sort reads at most 30 days of posts, and on a feed of media it reads 7 days unless a window is chosen (thanks @mayel)
+- 💅 A link preview is sent to other servers in the FEP-8967 form: a link with a video or audio player has a `preview` of type Video or Audio, and any other link has one of type Page. A received `preview` is read first, and for a Video or Audio one this server finds the player itself (thanks @mayel)
+- 📝 Checking linked Data signatures (`RsaSignature2017`) on incoming ActivityPub documents is now optional with `VERIFY_LD_SIGNATURES=1` (thanks @mayel)
+- 💅 Instance admins can open and change the settings of any group the instance hosts, without being a member or moderator of it. A notice under the group's moderators says so. When a group's access settings change, you are asked whether its topics should follow them, where before topics copied the group's settings only when they were created (thanks @mayel)
+- 📝 The Spotlight embed moved to the widget embed. Its old addresses redirect there, so existing snippets keep working. The circle embed (`/circle/:id/embed`) is gone without a redirect: admins who embedded a circle replace the snippet with the widget script, `data-widget="circle_members"` and `data-circle="<circle id>"`, as the [embedded widgets guide](user_guides/embedded-widgets.md) shows (thanks @mayel)
+- 💅 On the groups page, the Directory and Latest updates switch and the filters sit together under the tabs, **All known groups** is called **Discover**, and directory cards show the faces of the first members, or of the moderators when members are hidden (thanks @ivanminutillo)
+- 🐛 When an account has several admin profiles, revoking admin from one of them no longer takes admin powers away from the others. The account stops being an admin only when none of its profiles is an admin (thanks @mayel)
+- 💅 The guest homepage header is one row, with the logo and name on the left, and **Sign in**, **Sign up** and a menu of the other pages on the right (thanks @ivanminutillo) 
+- 💅 Guests see Sign in and Sign up in the left sidebar, under the instance tagline, instead of at the bottom of the right sidebar (thanks @ivanminutillo)
+- 💅 The moderators and community links on the guest homepage and About look the same as the dashboard's widgets (thanks @ivanminutillo)
+- 💅 Dashboard widgets have a new look (thanks @ivanminutillo):
+  - Who to follow shows 3 people with a Follow button
+  - Groups shows 5 groups with how to join them
+  - Popular topics shows chips with counts
+  - At a glance shows an icon per fact
+- 💅 The Trending links widget is redesigned. Each link shows its source, its title and how many posts share it, with a link to the newest one (thanks @ivanminutillo)
+- 💅 The widget settings pages for the instance and for members use the same edit mode as the dashboard (thanks @ivanminutillo)
+- 💅 The mobile dock is a floating bar with a blurred background, and a pill marks the current tab (thanks @ivanminutillo)
+- 💅 The left sidebar has taller rows, larger icons and uppercase section headers. The current page is marked with a bold label instead of a filled background (thanks @ivanminutillo)
+- 💅 Widgets in the right sidebar have a transparent background with a border in every theme (thanks @ivanminutillo)
+- 💅 A direct message reads as a conversation: its title is "Conversation", it shows no boost or like counts, and it has no "Be the first to share your thoughts" (thanks @ivanminutillo)
+- 💅 Rounded corners and muted text use the theme's values throughout the core UI, and text meant to be bold is now bold (thanks @ivanminutillo)
+- 💅 Primary buttons in the dark theme have dark text, so they reach WCAG AA contrast (thanks @ivanminutillo)
+
+
+### Fixed
+
+- 💅 Less jumping while pages load: the sidebar, the Join, Follow and Reply buttons, and like, boost and reply counts keep their place (thanks @ivanminutillo)
+- 🐛 Mentions and hashtags in posts made on Bonfire no longer show a link preview on Mastodon [#1754](https://github.com/bonfire-networks/bonfire-app/issues/1754) (thanks @mayel and @ivanminutillo)
+- 🔒 More checks for uploads that risk leaking the location where they were taken (thanks @mayel):
+  - GIFs, WebP images, custom emoji, and JPEGs with an unusual extension (`.jpe`, `.jfif` or none) lose their metadata, including GPS, without re-encoding. Before, they were stored exactly as sent
+  - Videos (MP4 and WebM) that carry a location have it removed, without re-encoding
+  - Every file is checked for a location after processing, and one that still has it (eg. a PDF) is refused, with a message naming the file
+  - Files are stored under the extension of their real type, whatever their name says
+- 🔒 SVG uploads and the favicons fetched from other sites are sanitised. Servers without the sanitiser refuse SVG uploads (thanks @mayel)
+- 🐛 When an upload fails, the composer no longer sends the post without it: stopping and nameing the file and reason, and keeping your text and files to try again. Files already stored for that post are deleted (thanks @mayel)
+- 🐛 An upload that needs a tool the server lacks (eg. `ffmpeg`), or a corrupted file, is refused with a message instead of crashing (thanks @mayel)
+- 🐛 Images, and thumbnails of videos, that are smaller than the target size are no longer enlarged when resized (thanks @mayel)
+- 🐛 Link previews find the oEmbed of pages that announce it as `text/json+oembed` or only as XML (eg. SoundCloud), and read Twitter card tags written with `property=` (thanks @mayel)
+- 🐛 A link whose page couldn't be previewed (it answered with an error, or had no title, description, image or embed) no longer shows an empty card with only the site's icon and its address: the post shows the plain link, and the next post of that link tries again. Empty previews saved before are removed in the background after upgrading, along with links from other servers that came with nothing to show (thanks @mayel)
+- 🐛 Links that another server names with their own address, such as the online location of a Gancio event, get a preview of the page instead of a card with the address as its title (thanks @mayel)
+- 🐛 Profiles and posts from servers that send image sizes as text, or not as numbers, no longer fail to load (thanks @mayel)
+- 🐛 Quote posts from Bluesky (through Bridgy Fed) and Friendica left an empty link attachment named "RE: …". The ones already saved are removed (thanks @mayel)
+- 🐛 An attachment from another server with no media type (a link to a file from Lemmy, an image from Bluesky) is saved with the type its file name gives, or as a remote file, instead of being dropped (thanks @mayel)
+- 🔒 Embedded players only load from `https` addresses (thanks @mayel)
+- 🐛 Places from other servers, or saved with coordinates, no longer show with latitude and longitude swapped on the map, and a place the geocoder can't find is saved without a map point instead of failing (thanks @mayel)
+- 🐛 When a Ghost article is updated with a new feature image, the post's image is replaced too (thanks @mayel)
+- 🐛 On the sign-in-link login form, **Send sign-in link** always emails a link, even when the password field has something in it (eg. filled in by a password manager). Before, it tried to log in with that password and showed "Account not found" when the saved password was old. Pressing Enter in the password field still signs in with it [#2590](https://github.com/bonfire-networks/bonfire-app/issues/2590) (thanks @aaronprx and @mayel)
+- 🐛 Ice Cubes and Mastodon for iOS failed to load the home timeline on some posts with a link preview (thanks @ivanminutillo)
+- 🐛 The Mastodon API answers a JSON error instead of a web page for paths it doesn't serve (thanks @ivanminutillo)
+- 🐛 Posting through the Mastodon API keeps `scheduled_at`. A post with no `visibility` uses your default audience instead of becoming public (thanks @ivanminutillo)
+- 🐛 The list of direct messages shows previews as plain text instead of raw markdown (thanks @ivanminutillo)
+- 🐛 The reply composer names the author of the post you're replying to (thanks @ivanminutillo)
+- ♿ Closing a modal or a post preview puts keyboard focus back on the button that opened it. Skip to main content now moves focus (thanks @ivanminutillo)
+- ♿ Screen readers announce which sort, time and origin option a feed menu has selected, and the keyboard can reach the origin options (thanks @ivanminutillo)
+- 🐛 In the mobile drawer, the logo, instance name and domain are aligned on one row (thanks @ivanminutillo)
+
+## Bonfire [1.1 (2026-11-18)]
+
+### Added
+
+- ✨ Federation for public groups, plus general improvements. See the [Groups guide](user_guides/groups.md) and the [Running a Group guide](user_guides/group-moderation.md) (thanks @mayel and @ivanminutillo):
+  - Public groups and announcement channels can now federate: people on other Bonfire instances and fediverse apps can find, join or follow them and take part in the conversation, with their topics and subgroups, using plain ActivityPub with FEP-1b12 [#745](https://github.com/bonfire-networks/bonfire-app/issues/745) [#743](https://github.com/bonfire-networks/bonfire-app/issues/743) [#673](https://github.com/bonfire-networks/bonfire-app/issues/673) [#1390](https://github.com/bonfire-networks/bonfire-app/issues/1390)
+  - Groups and topics can now be found in search, with a Groups tab. After upgrading, admins should re-index existing groups, topics and hashtags, in the Elixir (iex) console: `Bonfire.Search.Indexer.reindex_from_db(only: [Bonfire.Classify.Reindex, Bonfire.Tag.Reindex])`. 
+  - Moderation across instances: a group's removals, locks, bans and reports reach the instances that follow it, and a moderator acting on a group hosted elsewhere sees the action applied once that group confirms it, or at once with **Apply it here now** [#2269](https://github.com/bonfire-networks/bonfire-app/issues/2269)
+  - Moderators can add people from this instance directly, which is how invite-only groups grow, take a post out of a group without deleting it, and archive or restore a group, which other instances follow too; locks, hides and bans are recorded on the group's moderation page [#572](https://github.com/bonfire-networks/bonfire-app/issues/572) [#601](https://github.com/bonfire-networks/bonfire-app/issues/601) [#2353](https://github.com/bonfire-networks/bonfire-app/issues/2353)
+  - Making someone a moderator also makes them a member, so they can read the group's posts [#2365](https://github.com/bonfire-networks/bonfire-app/issues/2365)
+  - Moderators can pin posts to the top of a group or topic, shown in a pinned carousel; other apps such as Lemmy show them as featured [#2424](https://github.com/bonfire-networks/bonfire-app/issues/2424)
+  - The groups page has a **Directory** of groups and feed of **Latest updates** showing posts from your groups or from all known groups; it opens on your groups' updates if you're a member of any, or on the directory, and you can choose which in settings
+  - Searching the directory finds any public group (not just filtering those on screen), while toggling to **Private only** finds non-public groups you're able to see
+  - You can look up federated groups by URL or !name in the groups search 
+  - A group's or topic's header shows its full fediverse address, which you can copy as `name@instance`, `!name@instance` (for Lemmy and others), `@name@instance` (for Mastodon and others) or as a link. The form you pick is remembered, and the address then shows in that form
+  - Groups can be marked sensitive, when created or in their settings. Their banner, icon and description are hidden behind a warning until shown, the group page shows a notice before showing the feed, and new posts in the group default to having the content warning on. Groups marked NSFW on Lemmy, PieFed or Mbin arrive marked [#2458](https://github.com/bonfire-networks/bonfire-app/issues/2458)
+  - Your groups' latest updates can be shown on your dashboard
+  - Instance admins can have new accounts turn on notifications for a group, next to the existing auto-join option in the group's settings, so new members get the group's new posts in their notifications (thanks Mentaal and @mayel)
+  - A group's discussions, and the Recent discussions feed, have two tabs. **Discussions** shows each thread once. **Latest updates** shows every post as it arrives. Each tab has a menu to change the order:
+    - threads can be sorted by latest reply, newest thread, or most replies, boosts or likes
+    - posts can be sorted by newest first, or by most replies, boosts or likes
+    - the order you pick stays until you leave the page, as in a thread's view options (thanks Mentaal and @mayel)
+  - Following a group, turning its bell on, or joining it offers its sub-topics too, so you can follow or be notified about some or all of them in one step; unfollowing or turning the bell off offers to stop them too. Following or a bell covers only what you explicitly ask: a group's own posts, not those in its sub-topics
+  - The sidebar lists the groups you pinned: while it's open, a new post moves its group to the top with a dot (or a topic under it, with the group expanded), except your own posts, and adds a followed group you haven't pinned, with a button to pin it
+  - 📖 See the [Groups guide](user_guides/groups.md) and the [Running a Group guide](user_guides/group-moderation.md)
+
+- ✨ Rebuilt notifications, see the [Notifications guide](user_guides/notifications.md) [#2314](https://github.com/bonfire-networks/bonfire-app/issues/2314) (thanks @mayel and @ivanminutillo):
+  - A bell on a person, a group, a topic or a discussion: **Notify me about new posts** from someone, a group or a topic, or **Notify me about replies** on a discussion, even a single branch of one. It's off until you press it, and following or joining never turns it on. A group's bell doesn't cover its sub-topics, and a post notifies you once even if you rang both
+  - A group on another instance sharing a post you published in it doesn't notify you about your own post
+  - For each kind of notification, choose whether it shows in your notifications, whether it's pushed, and whether it's emailed: off, in the digest, or instantly
+  - Email notifications: kinds set to instant arrive as they happen, and the rest go into one digest per account, daily, weekly or monthly, with a section per profile
+  - Push notifications to browsers and mobile apps, on every device where you turned them on
+  - The Replies tab shows replies to your posts and in discussions you started, and **Unsubscribe…** stops every bell in one step
+  - Choose who you hear from: hide mentions and messages from people you don't follow (unless they're replying to you), or anything from people you don't follow, who don't follow you, or who are new to this instance; what's hidden waits under the **Hidden** tab
+  - 📖 See the [Notifications guide](user_guides/notifications.md)
+
+- ✨ Replies to your posts from people on other servers now reach your followers on other servers too, as do edits and deletions of those replies (inbox forwarding). Only replies signed by their author are passed on, exactly as received, so their followers can trust them. Tested with Mastodon, Mitra and Fedify (thanks @mayel)
+- ✨ Admins can restrict signups to allowed email domains or SSO providers, or turn off passwords so people sign in with an emailed link by default instead. Signing up then asks for no password, though people can still set one. [#2324](https://github.com/bonfire-networks/bonfire-app/issues/2324) (thanks @mayel)
+- ✨ When silencing, ghosting or blocking someone, choose whether to also unfollow them and send a Block to their server [#2310](https://github.com/bonfire-networks/bonfire-app/issues/2310) (thanks @mayel)
+- ✨ Keyword filters now have two lists, for you and for the whole instance: **Hide completely**, where a matching post is gone as if it were deleted, and **Hide behind a warning**, where it shows closed behind a content warning which you can still open. A keyword can be moved from one list to the other with one click. If the instance moderators set a warning keyword list for the instance, posts from other servers are accepted but marked sensitive, and local posts are published with a content warning added. [#1001](https://github.com/bonfire-networks/bonfire-app/issues/1001) (thanks @mayel)
+- 🚧 Confirm your identity before sensitive actions (sudo mode), starting with deleting your account [#2281](https://github.com/bonfire-networks/bonfire-app/issues/2281) (thanks @ivanminutillo and @mayel)
+- ✨ The app can optionally use a YugabyteDB database (thanks @mayel)
+- ✨ Communities define their own vocabulary (names and text) for widget titles (thanks @mayel)
+- ✨ Reword the "Top discussions" and "Trending" blocks: pick a built-in wording (like "Hot discussions" or "What is buzzing"), or choose **Custom…** and write your own title, empty message and "View all" label, in Preferences → Behaviours, for yourself or for the whole instance (admins). Instances can also add their own wordings in config (thanks @mayel)
+- ✨ A group's rules show the instance's community rules under a fold. In a group's rules settings, the instance's rules show as already ticked and can't be unticked (thanks @mayel)
+- ✨ Community rules can be put in order, by dragging or with up/down buttons: categories, the sections in each, and the rules in each section. A group starts from the instance's order and can change its own without touching the instance's. Rules now show under their category headings. The code of conduct page also shows the rules. (thanks @mayel)
+- ✨ PWA: Push notification permission prompt (thanks @ivanminutillo)
+- ✨ A Feedback widget to ask people what they want of the instance (or flavour). Its button opens a feedback form, or, with no form, the composer to post in a group or topic the admins pick. Admins set its title, text, button and form address in the instance settings, and the "Getting started" checklist's wishes step uses the same ones, and an instance can show it on every page (thanks @mayel)
+- ✨ Admins can choose whether the dashboard's content widgets (top discussions, recent articles, polls closing soon and the spotlight) show posts from everywhere or only from this instance, in the instance settings (thanks @mayel)
+- ✨ A "Message the moderators" button to reach the instance's moderators, on the moderators widget, the guest homepage and the About page, and messages and mentions of the instance's federation account reach all its moderators. (thanks @mayel)
+- ✨ Show your password while creating an account [#2346](https://github.com/bonfire-networks/bonfire-app/issues/2346) (thanks @sarahsquirrel and @ivanminutillo)
+- ✨ International handles, supporting unicode usernames (for remote users, and optionally for creating local ones) and domain names (thanks @mayel)
+- 🔒 Posts and activities are now signed with object integrity proofs (FEP-8b32), and proofs on what arrives are checked, so a post passed on by a group or another server can be trusted by its author's own signature. Groups pass on their members' activities unchanged, so those proofs still verify. Tested with Mastodon, Mitra and Fedify (thanks @mayel)
+- 🔒 Post-quantum signatures: what this instance sends to other servers can now be signed with post-quantum keys (ML-DSA), which future quantum computers are not expected to be able to forge, or with Ed25519 keys. They are used only with servers that can check them, such as Pixelfed; every other server gets the usual signature, so nothing breaks. Signatures from other servers made with these keys are checked too. Admins choose how strong the post-quantum keys are in the federation settings (thanks @mayel)
+- ✨ Admins can let specific hosts through the protection against requests to internal addresses, with the `ssrf_allow_hosts` setting [`d6f5f27`](https://github.com/bonfire-networks/bonfire-app/commit/d6f5f274ecfe797d8ea94701fe0fe750b448dd8c) (thanks @mayel)
+- ✨ Admins can delete a user's data, after confirming their identity, choosing to delete only that profile or the whole account (which says how many profiles go with it) along with all their data [#1357](https://github.com/bonfire-networks/bonfire-app/issues/1357) (thanks @mayel)
+- ✨ Apps can find out how to register with this instance: when it is an SSO provider, its OAuth server metadata gives the `app_registration_endpoint` (as Mastodon does), and WebFinger gives its OpenID issuer (thanks @mayel)
+- ✨ Import a whole account archive (a zip file) from another Bonfire instance or other apps like Mastodon. After uploading it, you see what it holds and how much of each (content, likes, bookmarks, follows, circles, blocks, profile), and can choose what to import (thanks @mayel):
+  - Media like images in your posts come from the archive, so they're kept even when your old server is gone
+  - Your old bio, location, avatar and banner fill in what your profile here doesn't have yet, without overwriting anything
+  - Boosts come in only if you tick "Also import boosts"
+  - Posts that only you could see on your old account (a private mention to nobody, or a message to someone whose account is gone) come in visible only to you
+  - Your imported posts are listed in your outbox, so other servers can find them, without being sent to anyone again
+  - Posts still come in when your old server is gone or doesn't answer, credited to your old account, and posts this instance already had are imported too
+- ✨ A groups carousel widget, and the guest homepage shows groups as compact cards with a Join button (thanks @ivanminutillo)
+- ✨ Share a post from its "more actions" menu: on phones it opens the system share sheet, elsewhere it copies the link (thanks @ivanminutillo)
+
+### Changed
+- 🔒 Other servers' ActivityPub requests must now be signed by default, except to look up public profiles, so servers that don't sign them, such as Lemmy, can still find people here; an ActivityPub request to the home page leads to the instance's actor. Signed requests for pages of a collection (eg a group's topics or an outbox) and for a link that redirects (eg a post's `/post/<id>` address) are now accepted (thanks @mayel)
+- 💅 Mobile app (PWA): menus open as bottom sheets, the status bar takes the theme's colour, feed tabs stay pinned and hide as you scroll, the instance icon fits Android home screens, and replies in the composer show the post they answer, with close and minimise buttons (thanks @ivanminutillo)
+- 💅 Composer: with the phone keyboard open, the header shrinks to one line, leaving more room to type (thanks @ivanminutillo)
+- 💅 Mobile: side drawers have larger, evenly spaced rows, and less empty space above page headers (thanks @ivanminutillo)
+- 💅 Composer (Milkdown): better syncing, works better in the mobile app, and markdown fixes (thanks @ivanminutillo)
+- 💅 Better UI and UX for groups and topics: new group and topic headers and navigation, posting to a topic from the group composer, a group sidebar with follow and notification options, and a confirmation before leaving a group [#2351](https://github.com/bonfire-networks/bonfire-app/issues/2351) [#2389](https://github.com/bonfire-networks/bonfire-app/issues/2389) (thanks @sarahsquirrel and @ivanminutillo)
+- 💅 Redesigned guest homepage, about page and login [#2390](https://github.com/bonfire-networks/bonfire-app/issues/2390) (thanks @ivanminutillo)
+- 💅 Configure the dashboard widgets to display, including a feed [`b88f1fc`](https://github.com/bonfire-networks/bonfire_ui_me/commit/b88f1fcf8be850cc4496f5ce3b0040b8a208b563) (thanks @ivanminutillo)
+- 💅 Dashboard widgets redesigned, including a carousel for top discussions and a community rules widget [#2397](https://github.com/bonfire-networks/bonfire-app/issues/2397) (thanks @ivanminutillo)
+- 💅 Redesigned the dashboard's "Getting started" widget [`4da1c52`](https://github.com/bonfire-networks/bonfire_ui_common/commit/4da1c52201f1ca909b6ffdca62383eb08fbdf1a1) (thanks @ivanminutillo)
+- 💅 Reworked feed controls, with separate controls for what a feed includes and how it's ordered, and filtering by people, hashtags, instances and media from the feed filters editor; extensions can add their own filters [#2325](https://github.com/bonfire-networks/bonfire-app/issues/2325) [`bd8947c`](https://github.com/bonfire-networks/bonfire_ui_social/commit/bd8947c729de2cd1bae6176a07ddb7f566b7da6f) (thanks @ivanminutillo and @mayel)
+- 💅 All post actions now sit inline in the "more actions" menu, without an "advanced" button (thanks @ivanminutillo)
+- 💅 Poll UI improvements, and they load vote counts only when you press "See results", and closed polls' results are cached. Guests get a "Vote" button that leads to voting from their own fediverse account (thanks @ivanminutillo and @mayel)
+- 🔒 Follows and likes are now only sent to the person concerned, not to all your followers, and cancelling a pending follow request to someone on another instance now tells their server [`f26dde6`](https://github.com/bonfire-networks/bonfire_social_graph/commit/f26dde65101af4a8a1029049e58913a57fc3c732) (thanks @ivanminutillo)
+- 🚀 Improvements to search (thanks @mayel and @ivanminutillo):
+  - The **Posts** tab is now **Content** and shows more content types 
+  - Matching hashtags show at the top of results
+- 🚀 Media handling and optimisation improvements (thanks @mayel and @ivanminutillo)
+- 💅 The Stream look is now the default, and the typographic one stays available in settings (thanks @ivanminutillo)
+- 💅 Hovering a profile shows a preview card, and on a phone tapping opens it as a bottom sheet [#2455](https://github.com/bonfire-networks/bonfire-app/issues/2455) (thanks @ivanminutillo)
+- 💅 A "Show new activities" button loads posts that arrived since you opened a feed, and they load on their own when you're at the top (thanks @ivanminutillo)
+- 💅 With infinite scroll on hybrid, "Show older activities" waits for a click instead of loading on scroll, the same as "Load more"
+- 💅 Join requests: **Pending** lets you withdraw your request, and moderators get a compact row to approve or decline (thanks @ivanminutillo)
+- 💅 Group discovery: **Joined** lists the groups you're a member of, "Start a discussion in [group]" opens the composer with the group's audience, and the title field shows by default when posting in a group (thanks @ivanminutillo)
+- 🔒 Keyword filters match whole words of the text people see: `spam` no longer hides "spammer", a `*` catches longer words (`spam*`, `*spam*`), links and markup are ignored, and capital letters and look-alike characters (`C00L` for `cool`) count as the same. A match is handled wherever a post shows, including quotes, the post a reply answers, threads and posts arriving live, and it's not pushed or emailed to you. Posts from other servers with a word you hide completely don't reach you, and a local post with one of the instance's words to hide stays visible only to its author [#1001](https://github.com/bonfire-networks/bonfire-app/issues/1001) (thanks @mayel)
+- 🔒 In a group you join by request or invitation, only members see who else is in it, and others see a count; see the [Groups guide](user_guides/groups.md) (thanks @mayel)
+- 🔒 A post in a group can only use the audiences the group allows, and a reply can't widen its parent's (thanks @mayel)
+- 💅 "Make admin" and "Revoke admin" ask first, and "Make admin" can also declare the person a moderator; "Moderated by" lists the declared moderators, and reports reach everyone who can moderate the instance (thanks @mayel)
+- 🚀 Faster pagination, and faster loading of older activities in feeds [`adee413`](https://github.com/bonfire-networks/bonfire_ui_me/commit/adee4137fd477695e8ab9a029f4cdf701173ba16) [`fd6f8bf`](https://github.com/bonfire-networks/bonfire_ui_common/commit/fd6f8bfd963b7e1fd3d397eeb604087bd86635cd) [`af7113e`](https://github.com/bonfire-networks/bonfire_social/commit/af7113ee0937b170c092a788e908ea7f43fdd954) [`5d63a76`](https://github.com/bonfire-networks/bonfire_social/commit/5d63a76d8d5517550109b405b51708de2eb374e9) (thanks @mayel and @ivanminutillo)
+- 🚀 Followers and other collections are served to other servers in pages [`727161d`](https://github.com/bonfire-networks/bonfire_federate_activitypub/commit/727161d049b4d07b9274ad79196e48aa0322d7c4) [`f4e6937`](https://github.com/bonfire-networks/activity_pub/commit/f4e693728a3fa188b402d7cd09bbe9a9b680dda4) (thanks @ivanminutillo and @mayel)
+- 🚀 Deploys: more system tuning, and a database healthcheck (thanks @mayel)
+- 📝 Mastodon API improvements (thanks @ivanminutillo)
+- 🚀 Fetching a post again from its server now keeps the newer copy, and a post deleted on its server is deleted here too (thanks @mayel)
+- 📝 The [federation guide](../FEDERATION.md) documents how groups and topics federate, object integrity proofs and inbox forwarding, and lists the FEPs and other specifications Bonfire supports (thanks @mayel)
+- 👷 Better syntax highlighting in code blocks [#1205](https://github.com/bonfire-networks/bonfire-app/issues/1205) (thanks @mayel)
+- 📝 Deployment docs, including installing with Co-op Cloud [#1512](https://github.com/bonfire-networks/bonfire-app/issues/1512) [PR #2267](https://github.com/bonfire-networks/bonfire-app/pull/2267) [PR #2266](https://github.com/bonfire-networks/bonfire-app/pull/2266), and the dev setup guide no longer gives the wrong advice about yarn [#843](https://github.com/bonfire-networks/bonfire-app/issues/843) (thanks @mayel, @jeppebundsgaard and @lawik)
+- 📝 Updated the [Notifications guide](user_guides/notifications.md), and new guides for [Groups](user_guides/groups.md), including which fediverse apps work with Bonfire groups, and [Running a Group](user_guides/group-moderation.md) (thanks @mayel)
+- 📝 Revived the nix devShell [PR #2332](https://github.com/bonfire-networks/bonfire-app/pull/2332) (thanks @merutam)
+- 🌐 Improved localisation coverage throughout the app (thank you translators!)
+- ✨ Upload an instance icon, with a sharp version for high-resolution screens [`6a8db47`](https://github.com/bonfire-networks/bonfire_files/commit/6a8db47dac1040465f21d50ebb4db052ba8ece2d) [`bbe5e3f`](https://github.com/bonfire-networks/bonfire_ui_me/commit/bbe5e3ffb9d0cec77faa4db99be08193fc73f4e9) (thanks @ivanminutillo)
+- ✨ Distributions (flavours) can have their own name, version and maker [#2469](https://github.com/bonfire-networks/bonfire-app/issues/2469) (thanks @cranioisthinking and @mayel)
+- 💅 Guests can read deeply nested replies: "more replies" opens the reply's own page with its replies [#1281](https://github.com/bonfire-networks/bonfire-app/issues/1281) (thanks @mayel)
+- 💅 Dashboard poll widgets show no vote counts, and leave out ended polls and ones you voted on. Refreshing "Polls closing soon" explains that the list updates on reload [#2278](https://github.com/bonfire-networks/bonfire-app/issues/2278) [#2243](https://github.com/bonfire-networks/bonfire-app/issues/2243) (thanks @ccamara, @wakest and @mayel)
+- 💅 The Spotlight widget hides itself when nothing is pinned [#2059](https://github.com/bonfire-networks/bonfire-app/issues/2059) (thanks @ccamara and @mayel)
+- 💅 A scheduled post says "Scheduled for <date>" instead of linking to a page that doesn't exist yet, and doesn't reach feeds or notifications before its time [#2486](https://github.com/bonfire-networks/bonfire-app/issues/2486) (thanks @ccamara and @mayel)
+- 💅 Composer improvements: it opens ready to type, can be minimised, has a clearer audience picker, and works better in the mobile app (PWA), including offline (thanks @ivanminutillo)
+- 💅 Members see a compact group header, which expands to the full one (thanks @ivanminutillo)
+- 💅 Group creation redesigned: presets listed with full descriptions, advanced permissions in tabs with circle chips, and a "Modified" tag on a preset you fine-tuned (thanks @ivanminutillo)
+- 💅 A group's member list has one "Manage" menu per person, with Remove first (thanks @ivanminutillo)
+
+### Fixed
+- 🐛 Composer: typing after the @mention that a reply starts with, or after a restored draft, no longer loses the space before your text (thanks @mayel)
+- 🐛 Federation: hashtag and mention links in posts from other servers are recognised even with a trailing slash or tracking parameters (eg. `?utm_source=`), so they link to the hashtag or profile here (thanks @mayel)
+- 🐛 The dashboard opens on your default feed instead of always on Following (thanks @ivanminutillo)
+- 🐛 The "Install app" banner no longer blocks taps on the page around it (thanks @ivanminutillo)
+- 🐛 Links typed inside brackets, eg `[text](url)`, now become links (thanks @ivanminutillo)
+- 🐛 Topic feeds redirect correctly; topic placeholder fix (thanks @ivanminutillo)
+- 🐛 Fixed signing in to third-party apps: returning after giving consent, silent sign-in, and error redirects to apps whose callback address has parameters [`f6e8c77`](https://github.com/bonfire-networks/bonfire_open_id/commit/f6e8c77f256521fa5d96d592e5f5f59e0e89bdb5) (thanks @ivanminutillo)
+- 🐛 Alt texts federating again [#2241](https://github.com/bonfire-networks/bonfire-app/issues/2241) (thanks @ivanminutillo and @mayel)
+- 🐛 Fixed timelines loading forever after a websocket issue [#2435](https://github.com/bonfire-networks/bonfire-app/issues/2435) (thanks @DeadSuperHero)
+- 🐛 Fixed boost and like counters stopping at 2 in feeds [#2225](https://github.com/bonfire-networks/bonfire-app/issues/2225), and reply and boost counts missing when opening a post directly [#1584](https://github.com/bonfire-networks/bonfire-app/issues/1584) (thanks @daehee, @mayel and @ivanminutillo)
+- 🐛 Fixed the newest post not showing in the Local feed [#1892](https://github.com/bonfire-networks/bonfire-app/issues/1892) (thanks @jeppebundsgaard)
+- 🐛 Fixed avatars not loading in the thread participants list [#2250](https://github.com/bonfire-networks/bonfire-app/issues/2250) [#2279](https://github.com/bonfire-networks/bonfire-app/issues/2279) (thanks @ccamara, @lelehier and @ivanminutillo)
+- 🐛 Mastodon API: fixed blank avatars [#2391](https://github.com/bonfire-networks/bonfire-app/issues/2391) and markdown showing in notifications [#2392](https://github.com/bonfire-networks/bonfire-app/issues/2392) (thanks @DeadSuperHero, @ccamara, @lelehier and @ivanminutillo)
+- 🐛 Fixed the profile switcher showing an incorrect notification count [#2220](https://github.com/bonfire-networks/bonfire-app/issues/2220), and long usernames overflowing its menu [#2393](https://github.com/bonfire-networks/bonfire-app/issues/2393) (thanks @btfreeorg, @ccamara, @mayel and @ivanminutillo)
+- 🐛 Fixed a settings error when the connection came back on a notification [#2395](https://github.com/bonfire-networks/bonfire-app/issues/2395) (thanks @ivanminutillo)
+- 📱 Fixed the right sidebar not showing on narrow screens [#2388](https://github.com/bonfire-networks/bonfire-app/issues/2388), and thread controls overflowing on mobile [#2251](https://github.com/bonfire-networks/bonfire-app/issues/2251) (thanks @ccamara, @lelehier and @ivanminutillo)
+- 🐛 Fixed quotes in code blocks getting mangled [#2370](https://github.com/bonfire-networks/bonfire-app/issues/2370) (thanks @mayel)
+- 🐛 Fixed "Sorry, a function didn't receive the data it expected" errors [#2158](https://github.com/bonfire-networks/bonfire-app/issues/2158) (thanks @btfreeorg and @mayel)
+- 🐛 Fixed topic posts in groups missing where they were published and orphaned replies in threads (thanks @ivanminutillo)
+- 🐛 Fixed typos [PR #2308](https://github.com/bonfire-networks/bonfire-app/pull/2308) (thanks @btfreeorg)
+- 🐛 Activities from deactivated remote accounts are now refused cleanly, instead of failing with an error (thanks @mayel)
+- 🐛 Unblocking someone shows their content again straight away [`fe5f82a`](https://github.com/bonfire-networks/bonfire_ui_boundaries/commit/fe5f82aeee6fafed3432ee9909190d1b6d11eae6) (thanks @ivanminutillo)
+- 🐛 Fixed guest sign-in bouncing back to the same page, and signing in to an account with no profile chosen (eg after a password reset) now leads to picking one [`782ebf0`](https://github.com/bonfire-networks/bonfire_ui_common/commit/782ebf0389a2410c89f5f61027012994805bb062) [`2468453`](https://github.com/bonfire-networks/bonfire_ui_me/commit/2468453e13ae0206d88bd925e0dfb994cccceac1) (thanks @ivanminutillo)
+- 🐛 Pinning a group to your sidebar no longer appears as an activity in feeds [`85be75c`](https://github.com/bonfire-networks/bonfire_social/commit/85be75c917cc36e17ef14e9e95b633e8a25a4b50) (thanks @ivanminutillo)
+- 🐛 Fixed YouTube link previews [`8b922d0`](https://github.com/bonfire-networks/bonfire_files/commit/8b922d0e85b0365a596e3c0e40462d8f0a91020d) (thanks @ivanminutillo)
+- 🐛 Read more comes back after expanding a collapsed reply branch (thanks @ivanminutillo)
+- 🐛 Database tuning is no longer overwritten when deploying [`3b1a009`](https://github.com/bonfire-networks/bonfire-app/commit/3b1a00992a80ba61f28f4423c0cc9911f21f364c) (thanks @mayel)
+- 🐛 Groups mirrored from other instances before late August show as groups again, not as topics or missing pages; deleting a group now archives it; and auto-join no longer adds people from other instances (thanks @mayel)
+- 🐛 Tapping a notification about a reply opens the whole discussion, with the reply shown once, instead of the reply twice without the post it answers [#2258](https://github.com/bonfire-networks/bonfire-app/issues/2258) (thanks @mayel and @ivanminutillo)
+- 🐛 The notifications page no longer times out for people in many circles (thanks @mayel)
+- 🐛 Videos, images and documents from other servers keep the date they were published, not the date they reached you [#2457](https://github.com/bonfire-networks/bonfire-app/issues/2457) (thanks @mayel)
+- 🐛 Federation: relative links in a post's content (eg. to a hashtag) now lead to the same place on every instance, for posts sent and received; before, they pointed to a different page depending on where they were shown (thanks @ccamara and @mayel)
+- 🐛 PeerTube videos no longer pile up duplicate copies each time they get views [#2433](https://github.com/bonfire-networks/bonfire-app/issues/2433) (thanks @mayel)
+- 🐛 Federation now works with servers whose TLS 1.3 handshake was refused (eg those running h2o): the request is retried with a compatible handshake, and the server is remembered [`6d6fd75`](https://github.com/bonfire-networks/activity_pub/commit/6d6fd75f4706f273f13a330338373bbad1904ad9) [`b9c9924`](https://github.com/bonfire-networks/bonfire_federate_activitypub/commit/b9c9924079c20b7c7c283e6c154f104a23f66254) (thanks @mayel)
+- 🔒 Replies now carry their author's own boundaries, so people they ghosted or silenced don't see them, and their authors can edit them, including comments in groups from other servers (thanks @mayel)
+- 🐛 Followers-only posts from other servers now properly reach their author's followers here (thanks @mayel)
+- 🐛 Copy link now copies the canonical ActivityPub URL of a post, profile or group, so it can be looked up from other fediverse apps (thanks @mayel)
+- 🐛 The "System" theme works without choosing both a light and a dark theme first (thanks @mayel and @xplosionmind)
+- 🐛 Translating a post hidden by your keyword filters no longer shows its original text (thanks @mayel)
+- 🐛 Posts keep their formatting: Enter starts a paragraph and Shift+Enter a line break, and pasted line breaks, lists, code blocks and quotes come out as written; titles and content warnings are now sanitised too [#2348](https://github.com/bonfire-networks/bonfire-app/issues/2348) [`acafd88`](https://github.com/bonfire-networks/bonfire_social/commit/acafd88f5a150cef7767a6b65839b7bcb2d40ecf) [`be137e7`](https://github.com/bonfire-networks/bonfire_editor_milkdown/commit/be137e7b42a6122bf5d440b6481a5a2d6abc235a) (thanks @ivanminutillo)
+- 🔒 With federation turned off for the instance, or by a person for themselves, their inboxes refuse incoming activities instead of quietly processing them [#754](https://github.com/bonfire-networks/bonfire-app/issues/754) (thanks @mayel)
+- 🔒 People who are undiscoverable are not listed to guests on a shared circle's page or embed [#1088](https://github.com/bonfire-networks/bonfire-app/issues/1088) (thanks @mayel)
+- 🔒 A quoted post only shows in the quote to people who can read it, and you can't ask to quote a post you can't read (thanks Mentaal and @mayel)
+- 🐛 Tuning values saved in the admin settings no longer revert, and are applied again after a restart [#2256](https://github.com/bonfire-networks/bonfire-app/issues/2256) (thanks @btfreeorg and @mayel)
+- 🐛 Accounts suspended on Mastodon are hidden here, and come back if the suspension is lifted [#837](https://github.com/bonfire-networks/bonfire-app/issues/837) (thanks @mayel)
+- 🐛 Accepting a quote from someone on Mastodon now shows it as accepted there, and declining one sends a refusal Mastodon understands; tested with mastodon.social [#1803](https://github.com/bonfire-networks/bonfire-app/issues/1803) (thanks @btfreeorg, Mentaal and @mayel)
+- 🐛 Signing up: the page that asks people signing in with ORCID for their email no longer crashes, login and confirmation links are no longer used up by email scanners (eg in Outlook) and a failed link says why, invites for "2 weeks" last 14 days, and the About page explains how to join this instance and links to its sign-up page [#2415](https://github.com/bonfire-networks/bonfire-app/issues/2415) [#2408](https://github.com/bonfire-networks/bonfire-app/issues/2408) [#2477](https://github.com/bonfire-networks/bonfire-app/issues/2477) (thanks @ccamara, Jacobin and @mayel)
+- 🐛 Flags reach moderators even on an instance with no admin [#1176](https://github.com/bonfire-networks/bonfire-app/issues/1176) (thanks @mayel)
+- 🐛 Deleting a post no longer removes the link preview from other posts that link to the same page [#831](https://github.com/bonfire-networks/bonfire-app/issues/831) (thanks @mayel)
+- 🐛 "Quiet public" posts from other servers stay out of the instance-wide feeds [#1557](https://github.com/bonfire-networks/bonfire-app/issues/1557) (thanks @mayel)
+- 🐛 Notifications show when the like, boost or reply happened, not the age of the post it's about [#2219](https://github.com/bonfire-networks/bonfire-app/issues/2219) (thanks @btfreeorg and @mayel)
+- 🐛 A push notification about a new follower opens the follower's profile [#2260](https://github.com/bonfire-networks/bonfire-app/issues/2260) (thanks @ivanminutillo and @mayel)
+- 🐛 Likes of posts and comments from Lemmy now reach Lemmy [#2503](https://github.com/bonfire-networks/bonfire-app/issues/2503) (thanks @sleeping-miyagi and @mayel)
+- 🐛 Following accounts on Owncast, Gancio, PeerTube or Pixelfed no longer stays stuck at "Requesting" when their server's acceptance doesn't match the follow request exactly [#1732](https://github.com/bonfire-networks/bonfire-app/issues/1732) (thanks @ivanminutillo and @mayel)
+- 🐛 Background jobs no longer pile up retrying activities that were already received, such as PeerTube's view-count updates [#2257](https://github.com/bonfire-networks/bonfire-app/issues/2257) [#2490](https://github.com/bonfire-networks/bonfire-app/issues/2490) (thanks @btfreeorg, @MarekBenjamin and @mayel)
+- 🔒 Deleting a profile reaches the servers of the people they followed as well as their followers [#1429](https://github.com/bonfire-networks/bonfire-app/issues/1429) (thanks @mayel)
+- 🔒 With allowlist-only federation, a remote account from a server that isn't on the list can no longer be added to a circle [#2242](https://github.com/bonfire-networks/bonfire-app/issues/2242) (thanks @wakest and @mayel)
+- 🐛 Avatars: SVG images are refused for avatars and banners, as Mastodon can't show them [#2475](https://github.com/bonfire-networks/bonfire-app/issues/2475); bot accounts from Lemmy keep their icons [#2489](https://github.com/bonfire-networks/bonfire-app/issues/2489); and profile updates from accounts with no display name are no longer lost [#1546](https://github.com/bonfire-networks/bonfire-app/issues/1546) (thanks @xplosionmind, @sleeping-miyagi, @ivanminutillo and @mayel)
+- 🐛 Interacting from your own fediverse account (remote follow, reply or like) works with Mastodon again using Telling comment embeds, and an unknown address shows an error on the form instead of offering to download a page on phones [#2273](https://github.com/bonfire-networks/bonfire-app/issues/2273) [#2259](https://github.com/bonfire-networks/bonfire-app/issues/2259) (thanks @wakest, @ccamara and @mayel)
+- 🐛 Fixed scheduling posts [#2470](https://github.com/bonfire-networks/bonfire-app/issues/2470) (thanks @ccamara and @mayel)
+- 🐛 Fixed exporting an account to migrate it [#2463](https://github.com/bonfire-networks/bonfire-app/issues/2463), and the export page no longer fails to open for accounts with two or more aliases (thanks @btfreeorg and @mayel)
+- 🐛 Private posts from other servers that are addressed only to people this instance doesn't know are no longer dropped (thanks @mayel)
+- 🌐 More of the interface can be translated, including the logged-out start page and login errors (thanks Mentaal and @mayel)
+- 🐛 Following a PeerTube account shows its videos [#1715](https://github.com/bonfire-networks/bonfire-app/issues/1715) [#2070](https://github.com/bonfire-networks/bonfire-app/issues/2070) (thanks @ozonedGH, @btfreeorg, @ivanminutillo and @mayel)
+- 🐛 Adding a Pixelfed (or any) external account no longer crashes on a pasted link, and a handle that can't be found says "Couldn't find a remote profile with that name". Linked accounts such as ORCID link to their own page, not to Bonfire [#2244](https://github.com/bonfire-networks/bonfire-app/issues/2244) [#2079](https://github.com/bonfire-networks/bonfire-app/issues/2079) (thanks @wakest and @mayel)
+- 🐛 Interacting from your own fediverse account: the field is labelled "Your fediverse username" and asks for the server too [#2274](https://github.com/bonfire-networks/bonfire-app/issues/2274) [#2300](https://github.com/bonfire-networks/bonfire-app/issues/2300) (thanks @wakest, @ccamara and @mayel)
+- 🐛 On a flagged person who's already blocked, "Take action" offers "Block or unblock <name>" [#1627](https://github.com/bonfire-networks/bonfire-app/issues/1627) (thanks @jonpincus and @mayel)
+- 🐛 Dashboard and homepage widgets hide posts and people you've blocked or silenced (thanks damon_ and @mayel)
+- 🐛 Composer: A reply now sends the reset only once (thanks @ivanminutillo)
+- 🐛 After a lost connection, the feed comes back at the post you were reading, instead of empty or at the top (thanks @ivanminutillo)
+- 🐛 The mobile app no longer freezes for 5–10 seconds and reloads when the connection drops quietly; it reconnects on its own and shows Offline meanwhile (thanks @ivanminutillo)
+- 🐛 You can't send a post while offline (thanks @ivanminutillo)
+- 🐛 Posts in the dashboard feed load fully when they load together with a widget's posts (such as trending), instead of erroring on their "Copy link" menu (thanks @mayel)
+- 🔒 Deleting a profile disconnects it from every device using it at once. Deleting an account logs it out on every device (thanks @mayel)
+
 ## Bonfire [1.0.7 (2026-08-30)]
 
 ### Added

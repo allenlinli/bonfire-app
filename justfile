@@ -10,6 +10,11 @@ set export
 
 # what flavour do we want?
 FLAVOUR := env_var_or_default('FLAVOUR', "ember")
+# the flavour CI tests when no other is picked, and whose build makes the docs and the localisation annotations (read by .github/workflows and `flavours-affected`)
+CI_FLAVOUR := env_var_or_default('CI_FLAVOUR', "community")
+# the Erlang/OTP and Elixir versions in .tool-versions (Elixir without its `-otp-NN` suffix), which CI installs too
+ERLANG_TOOL_VERSION := `awk '$1 == "erlang" {print $2}' .tool-versions`
+ELIXIR_TOOL_VERSION := `awk '$1 == "elixir" {sub(/-otp-.*/, "", $2); print $2}' .tool-versions`
 # FLAVOUR_PATH := env_var_or_default('FLAVOUR_PATH', "flavours/" + FLAVOUR)
 
 # do we want to use Docker? set as env var:
@@ -17,6 +22,11 @@ FLAVOUR := env_var_or_default('FLAVOUR', "ember")
 # - WITH_DOCKER=easy : use docker for services like the DB & compiled utilities 
 # - WITH_DOCKER=no : please no
 WITH_DOCKER := env_var_or_default('WITH_DOCKER', "total")
+
+# with WITH_DOCKER=no, where do the services come from? set as env var:
+# - WITH_NIX=flake : postgres and meilisearch from the nix devShell
+# - unset : they run bare-metal or on another host, and are not managed here
+WITH_NIX := env_var_or_default('WITH_NIX', "")
 
 MIX_ENV := env_var_or_default('MIX_ENV', "dev")
 CI := env_var_or_default('CI', "false")
@@ -28,12 +38,15 @@ APP_DOCKER_REPO_ALT := "ghcr.io/bonfire-networks/bonfire-app"
 
 ARCH_JUST := arch()
 NUM_CPU := num_cpus()
-ARCH := if ARCH_JUST == "x86_64" { "amd64" } else { ARCH_JUST }
+ARCH := env_var_or_default('ARCH', if ARCH_JUST == "x86_64" { "amd64" } else { ARCH_JUST })
 BORE_SERVER := env_var_or_default('BORE_SERVER', "dev.bonfire.cafe")
 APP_DOCKER_IMAGE := env_var_or_default('APP_DOCKER_IMAGE', APP_DOCKER_REPO + ":latest-" + FLAVOUR + "-" + ARCH)
 DB_DOCKER_VERSION := env_var_or_default('DB_DOCKER_VERSION', "17-3.5") 
-# NOTE: we currently only use features available in Postgres 12+, though a more recent version is recommended if possible
+# NOTE: we currently only use features available in Postgres 12+, though a more recent version is recommended if possible (before 17, a new database needs DB_INITDB_ARGS=--encoding=UTF8)
+# WARNING: don't switch an existing database between a Debian image and an Alpine one: they sort text differently, which can break its text indexes. Databases created with the builtin locale (the default for new ones on Postgres 17+) are safe to switch
 DB_DOCKER_IMAGE := env_var_or_default('DB_DOCKER_IMAGE', if ARCH == "aarch64" { "ghcr.io/baosystems/postgis:"+DB_DOCKER_VERSION } else { "postgis/postgis:"+DB_DOCKER_VERSION+"-alpine" })
+# postgres or yugabyte
+DB_ADAPTER := env_var_or_default('DB_ADAPTER', "postgres")
 
 # DB_DOCKER_IMAGE := env_var_or_default('DB_DOCKER_IMAGE', "supabase/postgres")
 # ELIXIR_DOCKER_IMAGE := env_var_or_default('ELIXIR_DOCKER_IMAGE', env_var_or_default('ELIXIR_VERSION', "1.17") +"-erlang-"+env_var_or_default('ERLANG_VERSION', "27")+"-alpine-"+env_var_or_default('ALPINE_VERSION', "3.20")) # NOTE: done in `docker-cmd` command instead
@@ -43,6 +56,7 @@ DB_DOCKER_IMAGE := env_var_or_default('DB_DOCKER_IMAGE', if ARCH == "aarch64" { 
 ## Other configs - edit these here if necessary
 CLONES_EXTENSIONS_PATH := "extensions/"
 CLONES_EXTRA_PATH := "forks/"
+CLONES_PATHS := CLONES_EXTENSIONS_PATH + " " + CLONES_EXTRA_PATH
 APP_VSN_EXTRA := "beta"
 APP_REL_DOCKERFILE :="Dockerfile.release"
 APP_REL_DOCKERCOMPOSE :="docker-compose.release.yml"
@@ -57,6 +71,12 @@ PUBLIC_PORT := env_var_or_default('PUBLIC_PORT', '4000')
 DOCKER_EXT_NETWORK := env_var_or_default('DOCKER_EXT_NETWORK', 'bonfire_default')
 DOCKER_EXT_NETWORK_BOOL := if DOCKER_EXT_NETWORK == "bonfire_default" { "false" } else { "true" }
 TUNNEL_SUBDOMAIN := env_var_or_default('TUNNEL_SUBDOMAIN', 'bonfire-test')
+# The local reference RMS provider (rms_fasp, run from a clone next to this app), for `test-fasp-live` and `dev-fasp`: its URL, its clone, and the command prefix that runs a Ruby snippet in it. What is specific to rms_fasp (its environment, starting it, the Ruby that removes its servers) lives in the clone, as the untracked `bin/local` (`bin/local server`, `bin/local run '<ruby>'`, `bin/local remove-servers <base_url>`, ...): the recipes below call that
+export RMS_FASP_DIR := env_var_or_default('RMS_FASP_DIR', justfile_directory() + '/../rms_fasp')
+# Folder of the clone of the ActivityPub Fuzzer, for `dev-fuzz-federate-tunnel`
+export AP_FUZZER_DIR := env_var_or_default('AP_FUZZER_DIR', justfile_directory() + '/../activitypub-fuzzer')
+export FASP_LIVE_URL := env_var_or_default('FASP_LIVE_URL', 'http://localhost:3000')
+export FASP_LIVE_RUNNER := env_var_or_default('FASP_LIVE_RUNNER', RMS_FASP_DIR + '/bin/local run')
 
 PROXY_CADDYFILE_PATH := if PUBLIC_PORT == "443" { "./config/deploy/Caddyfile2-https" } else { "./config/deploy/Caddyfile2" }
 
@@ -128,6 +148,10 @@ setup:
 @_flavour_install select_flavour *args='':
 	{{ if path_exists("extensions/"+select_flavour)=="true" { "chmod +x extensions/"+select_flavour+"/install.sh && ./extensions/"+select_flavour+"/install.sh "+args } else {"chmod +x deps/"+select_flavour+"/install.sh && ./deps/"+select_flavour+"/install.sh "+args } }}
 	just prepare-flavour-theme {{select_flavour}}
+
+# Copy flavours' lib templates into lib/ (default: the current flavour): only the "Processing templates for lib/" step of a flavour install, for when just the templates changed. The flavours a flavour installs first (`run_installers` in its install.sh) go before it, as in the install. Prompts with a diff for each file that differs; `AUTO_YES=true just update-flavour-templates` overwrites without asking. Writes the generated files in lib/bonfire/ (gitignored), not config, migrations or dependencies.
+update-flavour-templates *flavours=FLAVOUR:
+	bash -c 'source extensions/ember/functions.sh; copied=" "; templates() { local f d; for f in "$@"; do case "$copied" in *" $f "*) continue;; esac; copied="$copied$f "; d=extensions/$f; [ -d "$d" ] || d=deps/$f; [ -f "$d/install.sh" ] && templates $(sed -n "s/^run_installers \(.*\) || exit 1/\1/p" "$d/install.sh"); copy_dir_with_prompt "$d/priv/templates/lib/" lib/; done; }; templates {{flavours}}'
 
 # Copy only the active flavour's adapted DaisyUI theme definitions into the build.
 # Flavours without their own theme intentionally produce an empty file and use Bonfire's light/dark themes.
@@ -220,6 +244,29 @@ cp_symlinks dir:
 # -cp -rf $FLAVOUR_PATH/repo/* ./priv/repo/
 # ulimit -n 524288
 
+# Install the system packages from deps-debian.sh, plus any `extra` ones. With a `cache_dir`, the downloaded .deb files are copied in from it first and back to it after, so a cache of that dir (eg. in CI) saves downloading them again from a slow mirror: apt only fetches the packages whose version changed.
+deps-system cache_dir='' *extra:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	SUDO=$([ "$(id -u)" != "0" ] && command -v sudo >/dev/null 2>&1 && echo sudo || true)
+	archives=/var/cache/apt/archives
+	if [ -n "{{cache_dir}}" ]; then
+		mkdir -p "{{cache_dir}}"
+		echo 'APT::Keep-Downloaded-Packages "true"; Binary::apt::APT::Keep-Downloaded-Packages "true";' | $SUDO tee /etc/apt/apt.conf.d/99keep-debs > /dev/null
+		$SUDO rm -f /etc/apt/apt.conf.d/docker-clean
+		$SUDO find "{{cache_dir}}" -maxdepth 1 -name '*.deb' -exec cp -t "$archives" {} +
+		echo "Restored $(find "{{cache_dir}}" -maxdepth 1 -name '*.deb' | wc -l) cached .deb files"
+	fi
+	sh ./deps-debian.sh
+	if [ -n "{{extra}}" ]; then $SUDO apt-get install -q -y {{extra}}; fi
+	if [ -n "{{cache_dir}}" ]; then
+		# drop the .deb files the mirror no longer has (superseded versions), so the cache doesn't grow with every update
+		$SUDO apt-get autoclean -q
+		rm -f "{{cache_dir}}"/*.deb
+		find "$archives" -maxdepth 1 -name '*.deb' -exec cp -t "{{cache_dir}}" {} +
+		echo "Saved $(find "{{cache_dir}}" -maxdepth 1 -name '*.deb' | wc -l) .deb files to {{cache_dir}}"
+	fi
+
 pre-setup-dev:
 	just build
 	just deps-clean-data
@@ -234,15 +281,89 @@ setup-dev: pre-setup-dev
 	just _flavour_install {{FLAVOUR}}
 	just _deps-post-get
 
-extension-post-install:  
+extension-post-install:
+	just localise-sync
 	just _ext-migrations-copy
 
 _clone_flavour_apps:
 	just _clone_extension ember
 	just _clone_extension {{FLAVOUR}}
 
+# the clone (new or existing) is checked out at the commit mix.lock pins for it, when it pins one, so the config/ and migrations taken from it match the dep that gets compiled, rather than whatever its default branch holds. A checkout that git refuses (eg. conflicting local changes) only warns, and nothing local is discarded
 _clone_extension name:
 	test -d extensions/{{name}} || (mkdir -p extensions && git clone https://github.com/bonfire-networks/{{name}} extensions/{{name}} || echo "Could not clone the {{name}} extension")
+	ref=$(grep -o '"{{name}}": {:git, "[^"]*", "[0-9a-f]\{40\}"' mix.lock | grep -o '[0-9a-f]\{40\}'); [ -z "$ref" ] || [ ! -d extensions/{{name}} ] || ( (git -C extensions/{{name}} cat-file -e "$ref^{commit}" 2>/dev/null || git -C extensions/{{name}} fetch -q origin) && git -C extensions/{{name}} checkout -q "$ref" ) || echo "Could not check out extensions/{{name}} at the mix.lock commit $ref, so it stays as it is"
+
+# Prints `file` from the flavour repo `name`, as of the bonfire-app commit `head`: at the commit that commit's mix.lock pins for it, or at the repo's default branch when it pins none. Clones the repo into extensions/ when it is missing; an existing clone is only fetched from, and its checkout stays as it is. Fails when the file is not there.
+_flavour-file name file head='HEAD':
+	#!/usr/bin/env bash
+	set -eo pipefail
+	dir=extensions/{{name}}
+	[ -d "$dir" ] || just _clone_extension {{name}} >&2
+	ref=$(git show "{{head}}:mix.lock" | grep -o '"{{name}}": {:git, "[^"]*", "[0-9a-f]\{40\}"' | grep -o '[0-9a-f]\{40\}' || true)
+	[ -n "$ref" ] || ref=$(git -C "$dir" ls-remote origin HEAD | cut -f1)
+	git -C "$dir" cat-file -e "$ref^{commit}" 2>/dev/null || git -C "$dir" fetch -q origin "$ref" >&2
+	git -C "$dir" show "$ref:{{file}}"
+
+# Prints which of `flavours` a mix.lock change between the bonfire-app commits `base` and `head` can affect, separated by spaces (CI passes the release list from .github/workflows/flavours.yaml). A flavour is picked when any of these is true:
+# - its own pin in mix.lock changed
+# - the pin of one of its parents changed: a flavour named in its deps.git, or a parent of that one. Ember is left out, as every flavour has it.
+# - a dep that its deps.git or deps.hex lists, and the CI_FLAVOUR's don't, changed
+# - mix.lock pins no commit for it (eg. open_science and bovenjan), and its repo's default branch got commits between the commit dates of `base` and `head`. This is a date window: an unrelated push can pick the flavour up, and a push made long after its commit misses it.
+# When no flavour is picked, prints CI_FLAVOUR. A change to ember or to a dep that all flavours share is left to that run.
+# The reasons go to stderr. Example: `just flavours-affected HEAD^ HEAD social community coordination`
+flavours-affected base head='HEAD' *flavours:
+	#!/usr/bin/env bash
+	set -eo pipefail
+	flavours=({{flavours}})
+	known=" {{CI_FLAVOUR}} ${flavours[*]} "
+	tmp=$(mktemp -d)
+	trap 'rm -rf "$tmp"' EXIT
+	changed=" $(git diff "{{base}}" "{{head}}" -- mix.lock | sed -n 's/^[-+]  "\([a-z0-9_]*\)":.*/\1/p' | sort -u | tr '\n' ' ') "
+	echo "Changed in mix.lock:$changed" >&2
+	lock=$(git show "{{head}}:mix.lock")
+	since=$(git log -1 --format=%cI "{{base}}")
+	until=$(git log -1 --format=%cI "{{head}}")
+	dep_names() {
+		[ -f "$tmp/$1" ] || { just _flavour-file "$1" deps.git "{{head}}"; just _flavour-file "$1" deps.hex "{{head}}" 2>/dev/null || true; } | sed -n 's/^\([a-z0-9_]*\) *=.*/\1/p' | sort -u > "$tmp/$1"
+		cat "$tmp/$1"
+	}
+	parents() {
+		local p
+		for p in $(dep_names "$1"); do
+			case "$known" in *" $p "*) ;; *) continue ;; esac
+			case " $seen " in *" $p "*) continue ;; esac
+			seen="$seen $p"
+			echo "$p"
+			parents "$p"
+		done
+	}
+	default_deps=" $(dep_names {{CI_FLAVOUR}} | tr '\n' ' ') "
+	picked=()
+	for f in "${flavours[@]}"; do
+		reasons=""
+		case "$changed" in *" $f "*) reasons="$reasons own pin;" ;; esac
+		seen="$f"
+		for p in $(parents "$f"); do
+			case "$changed" in *" $p "*) reasons="$reasons parent $p;" ;; esac
+		done
+		for d in $(dep_names "$f"); do
+			case "$default_deps" in *" $d "*) continue ;; esac
+			case "$known" in *" $d "*) continue ;; esac
+			case "$changed" in *" $d "*) reasons="$reasons dep $d;" ;; esac
+		done
+		if ! grep -q "^  \"$f\": {:git" <<< "$lock"; then
+			head_ref=$(git -C "extensions/$f" ls-remote origin HEAD | cut -f1)
+			git -C "extensions/$f" cat-file -e "$head_ref^{commit}" 2>/dev/null || git -C "extensions/$f" fetch -q origin "$head_ref" >&2
+			[ -z "$(git -C "extensions/$f" log -1 --format=%h --since="$since" --until="$until" "$head_ref")" ] || reasons="$reasons repo commits since {{base}};"
+		fi
+		if [ -n "$reasons" ]; then
+			picked+=("$f")
+			echo "$f:$reasons" >&2
+		fi
+	done
+	[ ${#picked[@]} -gt 0 ] || { picked=({{CI_FLAVOUR}}); echo "{{CI_FLAVOUR}}: fallback, no flavour picked" >&2; }
+	echo "${picked[*]}"
 
 _ext-migrations-copy:
 	MIX_OS_DEPS_COMPILE_PARTITION_COUNT=1 just compile
@@ -276,6 +397,44 @@ prepare:
 
 _dev *args='':
 	MIX_ENV=dev just dev-run "db search" {{args}}
+
+# `host:port` of the local reference RMS provider (rms_fasp, `FASP_LIVE_URL`): the SSRF check refuses a private or loopback address unless it is allowed
+FASP_LIVE_HOSTPORT := replace_regex(replace_regex(env_var_or_default('FASP_LIVE_URL', 'http://localhost:3000'), '^[a-z]+://', ''), '/.*$', '')
+
+# Runs `cmd` (a shell command line, run with `eval`, not `exec`, so what follows it still runs) with the local reference RMS provider (rms_fasp) ready, for the instance whose client base URL is `base_url` (what it registers at the provider: the instance's own base URL, then `/fasp/client`). Only when `FASP_LIVE_RUNNER` is the default one, the clone's `bin/local run`; with another runner (debug_fasp's tests) it just runs `cmd`. Steps: if the provider does not answer `/up`, `bin/local start` brings up garage, imgproxy and the server and waits for `/up` (it fails with a message after `RMS_LOCAL_UP_TIMEOUT` seconds, 120 by default); then the provider's row of `base_url` (with its storage requests) is removed, as it refuses a second registration of one (422). Only that row: other instances registered at the provider keep theirs. A peer of this instance that is still registered here then fails with "does not recognise this instance": remove it in the FASP admin page and register again. When this recipe started the provider, an EXIT trap runs `bin/local stop` when `cmd` ends (after an interactive iex exits too, and when `cmd` fails), which stops only what `start` recorded. A provider that was already running is left alone. The caller puts the environment of the instance (`SSRF_ALLOW_HOSTS`, `SERVER_IP`) in `cmd`.
+_with-fasp-provider base_url cmd:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	if [ "$FASP_LIVE_RUNNER" = "$RMS_FASP_DIR/bin/local run" ]; then
+		# asked locally (`bin/local up`), not through `FASP_LIVE_URL`: for the tunnel recipe that is the tunnel's URL, which is not open yet
+		if ! "$RMS_FASP_DIR/bin/local" up; then
+			echo "rms_fasp does not answer on localhost:3000: starting it (bin/local start)"
+			trap '"$RMS_FASP_DIR/bin/local" stop' EXIT
+			"$RMS_FASP_DIR/bin/local" start
+		else
+			# one that is running for another domain (`RMS_LOCAL_DOMAIN`, `RMS_LOCAL_SCHEME`) is not reused: the message names its base URL, and the recipe stops
+			"$RMS_FASP_DIR/bin/local" check-domain
+		fi
+		"$RMS_FASP_DIR/bin/local" remove-servers "{{base_url}}" > /dev/null
+	fi
+	eval '{{cmd}}'
+
+# Run the app in development against the local reference RMS provider (rms_fasp, `FASP_LIVE_URL`, in the clone `RMS_FASP_DIR`, started by `bin/local start` when it is not running, and stopped again then), as `just dev` does (`http://localhost:$SERVER_PORT`, so the provider can only fetch from this machine): see `_with-fasp-provider` for what it starts, checks and removes. Allows the provider's address through the SSRF check, and listens on IPv6 too (a Ruby provider resolves `localhost` to ::1 first). In the iex that opens, register and enable `rms`: `Bonfire.Fasp.Client.add_provider_with_capability(System.get_env("FASP_LIVE_URL"), "rms", skip_boundary_check: true)`
+dev-fasp *args='':
+	just _with-fasp-provider "http://localhost:${SERVER_PORT:-4000}/fasp/client" 'SSRF_ALLOW_HOSTS="{{FASP_LIVE_HOSTPORT}}" SERVER_IP=:: just dev {{args}}'
+
+# `dev-fasp`, as a federated instance behind a bore tunnel (`dev-federate-tunnel`), with rms_fasp behind a second one, so a remote server in secure mode (eg. scholar.social, which answers an unsigned fetch with 401) can fetch the key that rms_fasp's signed fetch names. Bonfire's base URL is the tunnel's, `https://<bore_port>.<BORE_SERVER>`, the one `_with-bore-tunnel` sets as HOSTNAME with PUBLIC_PORT=443. rms_fasp's is `https://<fasp_bore_port>.<BORE_SERVER>` (`fasp_bore_port` defaults to `bore_port` + 1): it runs with `RMS_LOCAL_DOMAIN` set to that host (`bin/local start` in the clone, which refuses to reuse a running rms_fasp of another domain and says so), and `FASP_LIVE_URL` is that URL, so registering from the iex of `dev-fasp` goes through the tunnel. Both hosts are public (the SSRF check only refuses private and loopback addresses; `1.dev.bonfire.cafe` resolves to a public one), so the tunnel URL needs no `SSRF_ALLOW_HOSTS`; `localhost:3000` is allowed too, so the provider can also be added as `http://localhost:3000` (its host-meta still names the tunnel's base URL, so later calls go through the tunnel). No `SERVER_IP`. Two bore tunnels to the public bore server (`BORE_SERVER`) are opened and expose the instance and rms_fasp to the internet while it runs; Mayel starts it. What else it starts (as `dev-federate-tunnel`): `services`, and the dev server with FEDERATE=yes, HOT_CODE_RELOAD=0 and PHX_SERVER=yes. It does not run `just dep-clean bonfire` (`dev-federate` does). The base URL changes with the tunnels, so an earlier registration under `localhost` is another row.
+dev-fasp-federate-tunnel bore_port="1" fasp_bore_port="":
+	#!/usr/bin/env bash
+	set -euo pipefail
+	fasp_port="{{fasp_bore_port}}"
+	[ -n "$fasp_port" ] || fasp_port=$(( {{bore_port}} + 1 ))
+	fasp_host="${fasp_port}.{{BORE_SERVER}}"
+	export RMS_LOCAL_DOMAIN="$fasp_host" RMS_LOCAL_SCHEME=https FASP_LIVE_URL="https://$fasp_host"
+	( trap '' INT; just tunnel-bore "$fasp_port" 3000 ) &
+	tunnel_pid=$!
+	trap 'kill $tunnel_pid 2>/dev/null' EXIT
+	just _with-fasp-provider "https://{{bore_port}}.{{BORE_SERVER}}/fasp/client" 'SSRF_ALLOW_HOSTS="localhost:3000" just dev-federate-tunnel {{bore_port}}'
 
 @dev-extra:
 	iex --sname extra --cookie $RELEASE_COOKIE --remsh localenv@127.0.0.1
@@ -311,24 +470,51 @@ dev-profile-iex profile:
 	just docker-compose --profile $profile exec web iex --sname extra --remsh localenv@127.0.0.1
 
 dev-federate:
+	just dep-clean bonfire
 	FEDERATE=yes HOT_CODE_RELOAD=0 HOSTNAME=`just local-tunnel-hostname` PUBLIC_PORT=443 just _dev
+
+# Run the app in development behind a bore tunnel (`dev-federate-tunnel`), with the ActivityPub Fuzzer (https://github.com/berkmancenter/activitypub-fuzzer, in the clone `AP_FUZZER_DIR`) behind a second one, aimed at the inbox of the local user `username`. The fuzzer sends `Create` activities in the shapes that real fediverse software was seen to use: open its address (printed at the start) to choose what it sends. `fuzz_bore_port` defaults to `bore_port` + 1. The clone needs `npm i`, and a snapshot from https://observatory.cyber.harvard.edu/snapshots/ saved as `observatory.db`. What Bonfire receives is recorded (`AP_CAPTURE_JSON`) in a new folder, printed too. Both hosts are public while it runs, and the fuzzer's page has no login. It writes to the dev database
+dev-fuzz-federate-tunnel username bore_port="1" fuzz_bore_port="":
+	#!/usr/bin/env bash
+	set -euo pipefail
+	fuzz_port="{{fuzz_bore_port}}"
+	[ -n "$fuzz_port" ] || fuzz_port=$(( {{bore_port}} + 1 ))
+	fuzz_host="${fuzz_port}.{{BORE_SERVER}}"
+	stop() { echo "$1" >&2; exit 1; }
+	[ -d "$AP_FUZZER_DIR" ] || stop "No folder $AP_FUZZER_DIR: clone https://github.com/berkmancenter/activitypub-fuzzer there, or set AP_FUZZER_DIR"
+	# the fuzzer itself doesn't check: SQLite would create an empty file, and every page would fail
+	[ -s "$AP_FUZZER_DIR/observatory.db" ] || stop "No snapshot: download one from https://observatory.cyber.harvard.edu/snapshots/ and save it as $AP_FUZZER_DIR/observatory.db"
+	[ -d "$AP_FUZZER_DIR/node_modules" ] || stop "Run 'npm i' in $AP_FUZZER_DIR first"
+	# the fuzzer keeps its actor, with its address, in fuzzer.db
+	if [ -s "$AP_FUZZER_DIR/fuzzer.db" ] && ! sqlite3 -readonly "$AP_FUZZER_DIR/fuzzer.db" 'select actor from accounts' | grep -qF "https://$fuzz_host/"; then
+		stop "$AP_FUZZER_DIR/fuzzer.db was made for another host than $fuzz_host: delete it, or use the fuzz_bore_port it was made with"
+	fi
+	export AP_CAPTURE_JSON=$(mktemp -d /tmp/bonfire-fuzz-capture.XXXXXX)
+	pids=""
+	trap 'kill $pids 2>/dev/null || true' EXIT
+	( trap '' INT; exec just tunnel-bore "$fuzz_port" 3000 ) &
+	pids="$pids $!"
+	( trap '' INT; cd "$AP_FUZZER_DIR"; DOMAIN="$fuzz_host" PORT=3000 ACCOUNT=fuzz DEFAULT_TARGET_ENDPOINT="https://{{bore_port}}.{{BORE_SERVER}}${AP_BASE_PATH:-/pub}/actors/{{username}}/inbox" exec node server.js ) &
+	pids="$pids $!"
+	echo "Fuzzer: https://$fuzz_host (public, no login). Received documents are recorded in $AP_CAPTURE_JSON"
+	just dev-federate-tunnel {{bore_port}}
 
 # Run two federated dev instances (for testing federation locally without tunnels)
 dev-federate-dance: services
 	TEST_INSTANCE=yes just dev-federate
 
 # Run a federated dev instance with a bore tunnel
-dev-federate-tunnel bore_port="1": (_dev-federate-tunneled bore_port)
+dev-federate-tunnel bore_port="1": (_with-federate-tunneled bore_port)
 
 # Run two federated dev instances with bore tunnels
-dev-federate-tunnel-dance bore_port1="1" bore_port2="2": (_dev-federate-tunneled bore_port1 bore_port2 "dance")
+dev-federate-tunnel-dance bore_port1="1" bore_port2="2": (_with-federate-tunneled bore_port1 bore_port2 "dance")
 
 dev-federate-dance-tunnel bore_port1="1" bore_port2="2": (dev-federate-tunnel-dance bore_port1 bore_port2)
 
 # Obtain an OAuth token for E2E tests and print shell export lines.
 # Usage: eval $(just oauth-token) — requires E2E_LOGIN, E2E_PASSWORD in env.
 # If E2E_CLIENT_ID and E2E_CLIENT_SECRET are already set, registration is skipped (client reuse).
-@oauth-token client_jsonld_file="extensions/bonfire_ui_common/assets/static/tauri/client.jsonld":
+oauth-token client_jsonld_file="extensions/bonfire_ui_common/assets/static/tauri/client.jsonld":
 	#!/usr/bin/env bash
 	set -e
 	E2E_APP_URL="${E2E_APP_URL:-http://${HOSTNAME:-localhost}:${PUBLIC_PORT:-4000}}"
@@ -471,7 +657,7 @@ test-tauri-e2e-federated-co-device grep="@federated-co-device(?!-)" exclude_grep
 # with_s1_alice2=true  → s1_alice_d2 (same actor as alice, socket 2)
 # with_s2_charlie=true → s2_charlie_d1 (server 2, socket 3)
 # with_s1_bob=true     → s1_bob_d1 (2nd actor on server 1, socket 4)
-@_test-tauri-e2e grep="@single-device(?!-)" with_s1_alice2="false" with_s2_charlie="false" with_s1_bob="false" pw_flags="" exclude_grep="'@proposal'":
+_test-tauri-e2e grep="@single-device(?!-)" with_s1_alice2="false" with_s2_charlie="false" with_s1_bob="false" pw_flags="" exclude_grep="'@proposal'":
 	#!/usr/bin/env bash
 	set -e
 	cleanup() {
@@ -725,14 +911,15 @@ dev-dance-db-down:
 	TEST_INSTANCE=yes just mix ecto.drop --force -r Bonfire.Common.TestInstanceRepo
 
 # Internal: spawn a bore tunnel on bore_port, set HOSTNAME, then run TUNNELED_CMD
-@_with-bore-tunnel bore_port="1": services
+_with-bore-tunnel bore_port="1": services
 	#!/usr/bin/env bash
 	( trap '' INT; just tunnel-bore {{bore_port}} ) &
 	tunnel_pid=$!
 	trap "kill $tunnel_pid 2>/dev/null" EXIT
-	HOSTNAME="{{bore_port}}.{{BORE_SERVER}}" PUBLIC_PORT=443 FEDERATE=yes HOT_CODE_RELOAD=0 PHX_SERVER=yes eval "$TUNNELED_CMD"
+	HOSTNAME="{{bore_port}}.{{BORE_SERVER}}" PUBLIC_PORT=443 FEDERATE=yes HOT_CODE_RELOAD=0 PHX_SERVER=yes TUNNELED=yes eval "$TUNNELED_CMD"
 
-@_dev-federate-tunneled bore_port1="1" bore_port2="2" mode='':
+# runs `cmd` (the dev server by default) tunnelled, and in "dance" mode the test instance tunnelled too
+_with-federate-tunneled bore_port1="1" bore_port2="2" mode='' cmd="just _dev":
 	#!/usr/bin/env bash
 	if [ "{{mode}}" = "dance" ]; then
 		( trap '' INT; just tunnel-bore {{bore_port2}} ${TEST_INSTANCE_SERVER_PORT:-4002} ) &
@@ -741,7 +928,7 @@ dev-dance-db-down:
 		export TEST_INSTANCE=yes
 		export TEST_INSTANCE_HOSTNAME="{{bore_port2}}.{{BORE_SERVER}}"
 	fi
-	TUNNELED_CMD="just _dev" just _with-bore-tunnel {{bore_port1}}
+	TUNNELED_CMD="{{cmd}}" just _with-bore-tunnel {{bore_port1}}
 
 dev-docker *args='': docker-stop-web
 	just docker-compose {{args}} run -e HOT_CODE_RELOAD=0 --name $WEB_CONTAINER --service-ports web
@@ -831,6 +1018,12 @@ db-rollback: services
 db-rollback-all: services
 	just mix "ecto.rollback --all"
 
+# Checks that every migration rolls back: creates the database, migrates it up, then rolls everything back. Always the test database (MIX_ENV=test), as the rollback drops every table. Create and migrate come first because the test database is normally created when the app boots during `mix test`, and without it `ecto.rollback` finds no database
+db-check-down-migrations:
+	MIX_ENV=test just db-create
+	MIX_ENV=test just db-migrate
+	MIX_ENV=test just db-rollback-all
+
 #### UPDATE COMMANDS ####
 
 # Update the dev app and all dependencies/extensions/forks, and run migrations
@@ -899,7 +1092,7 @@ update-dep deps message='': _pre-update-deps
 update-dep-simple deps message='':
 	#!/usr/bin/env bash
 	set -e # a clone that didn't publish must not get locked in below
-	for dep in {{deps}}; do just update-clone "$dep" pull "" 0 0 "{{message}}"; done
+	for dep in {{deps}}; do just update-clone "$dep" pull "" 0 0 "{{message}}" || echo "skipped"; done
 	COMPILE_DISABLED_EXTENSIONS=all WITH_ALL_FLAVOUR_DEPS=1 just mix-remote "deps.update {{deps}}"
 
 # Fetch every clone up front with Jungle so each can rebase directly, falling back to pulling them one by one.
@@ -907,7 +1100,7 @@ update-dep-simple deps message='':
 update-clones extra='' message='':
 	#!/usr/bin/env bash
 	if just git-fetch-all; then cmd=rebase; else echo "Fetching all clones with Jungle didn't work, will fetch one by one instead."; cmd=pull; fi
-	just update-clone-path "$CLONES_EXTENSIONS_PATH $CLONES_EXTRA_PATH" "$cmd" 1 1 "{{extra}}" "{{message}}"
+	just update-clone-path "$CLONES_PATHS" "$cmd" 1 1 "{{extra}}" "{{message}}"
 
 # Pull the latest commits from one clone (in whichever of extensions/ or forks/ it lives)
 update-clone dep cmd='pull' extra='' mindepth='0' maxdepth='0' message='':
@@ -973,6 +1166,14 @@ deps-clean *args='':
 @deps-clean-api:
 	just mix bonfire.deps.clean.api
 
+# Drop the builds of every dep whose schemas take fields or assocs from config (`Exto.flex_schema`, which every Needle schema calls), so they compile again with the config as it is now: Mix does not recompile a dep for a config change. Run after changing stitching locally; CI runs it when its build cache only partially matched. The apps are read from the config rather than listed, so a newly stitched schema is covered: every app `config/bonfire_data.exs` configures, plus every app configured for `Bonfire.Social.FeedFilters`. Needs no Mix, so it can run before hex is installed.
+deps-clean-stitched:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	apps=$( (grep -hoE '^config :[a-z0-9_]+, [A-Z][A-Za-z0-9.]+' config/bonfire_data.exs; grep -hoE '^config :[a-z0-9_]+, Bonfire\.Social\.FeedFilters' config/*.exs) | awk '{print $2}' | tr -d ':,' | sort -u)
+	echo "Rebuilding stitched schemas in: $apps"
+	for app in $apps; do rm -rf _build/*/lib/$app; done
+
 @deps-clean-web:
 	just deps-clean plug
 	just deps-clean phoenix_html
@@ -983,9 +1184,17 @@ deps-clean *args='':
 
 js-deps-fetch: js-ext-deps _assets-ln
 
-# Build each extension's own JS bundles. Extensions that ship a `build` script in their
-# assets/package.json own their bundle entirely (deps, loaders, output path), rather than
-# bonfire_ui_common's build chain needing an entry per extension.
+# Rebuild the main stylesheet (`priv/static/assets/bonfire_basic.css`) once, with Tailwind, as `watch.css` does on every change in dev: for when no watcher is running, eg. before browser tests that depend on new CSS
+[working-directory: 'extensions/bonfire_ui_common/assets']
+assets-build-css:
+	yarn build.css
+
+# Rebuild all of bonfire_ui_common's assets once: static files, CSS and the JS bundles
+[working-directory: 'extensions/bonfire_ui_common/assets']
+assets-build:
+	yarn build
+
+# Build each extension's own JS bundles. Extensions that ship a `build` script in their assets/package.json own their bundle entirely (deps, loaders, output path), rather than bonfire_ui_common's build chain needing an entry per extension.
 js-ext-build: (js-ext-deps "build.ext")
 
 # Watch each extension's own JS bundles (runs them in parallel and blocks, for `watchers:` in dev)
@@ -1014,6 +1223,9 @@ deps-unlock-unused:
 dep-clean dep:
 	@just mix "deps.clean $dep --build"
 # @just mix "deps.clean bonfire --build"
+
+dep-clone dep:
+	just dep-clone-local {{dep}} https://github.com/bonfire-networks/{{dep}}
 
 # Clone a git dep and use the local version, eg: `just dep-clone-local bonfire_me https://github.com/bonfire-networks/bonfire_me`
 dep-clone-local dep repo:
@@ -1075,10 +1287,16 @@ _pre-push-hooks: _pre-contrib-hooks
 # just mix format.all  # FIXME
 # just mix changelog
 
+# Writes docs/CHANGELOG-autogenerated.md (`mix changelog`, which fetches from GitHub) and fails when it has no entries, which means that fetch failed. FEDERATE=yes, as the test env mocks HTTP (Tesla.Mock in config/test.exs) unless federating, and the fetch then fails quietly
+changelog:
+	FEDERATE=yes just mix changelog
+	grep -q '^- ' docs/CHANGELOG-autogenerated.md || { echo "The changelog has no entries, so the GitHub fetch probably failed: see the log above" >&2; exit 1; }
+
 _pre-contrib-hooks: config_follow_symlinks
 	-ex +%s,/extensions/,/deps/,e -scwq config/deps.hooks.js
 	rm -rf forks/*/data/uploads/favicons/
 	rm -rf extensions/*/data/uploads/favicons/
+	rm -rf extensions/bonfire_*/config/current_flavour/assets
 # -sed -i '' 's,/extensions/,/deps/,' config/deps.hooks.js
 
 icons-uniq:
@@ -1123,19 +1341,19 @@ git-fetch-all:
 
 # Run the git add command on each clone
 git-clones-add: deps-git-fix
-	find $CLONES_EXTENSIONS_PATH -mindepth 1 -maxdepth 1 -type d -exec echo add {} \; -exec git -C '{}' add --all . \;
+	find $CLONES_PATHS -mindepth 1 -maxdepth 1 -type d -exec echo add {} \; -exec git -C '{}' add --all . \;
 
 # Run a git status on each clone
 git-clones-status:
-	@jungle git status || find $CLONES_EXTENSIONS_PATH -mindepth 1 -maxdepth 1 -type d -exec echo {} \; -exec git -C '{}' status \;
+	@jungle git status || find $CLONES_PATHS -mindepth 1 -maxdepth 1 -type d -exec echo {} \; -exec git -C '{}' status \;
 
 # Run a git command on each clone (eg. `just git-clones pull` pulls the latest version of all local deps from its git remote
 git-clones command:
-	@find $CLONES_EXTENSIONS_PATH -mindepth 1 -maxdepth 1 -type d -exec echo $command {} \; -exec git -C '{}' $command \;
+	@find $CLONES_PATHS -mindepth 1 -maxdepth 1 -type d -exec echo $command {} \; -exec git -C '{}' $command \;
 
 # List all diffs in clones
 git-diff:
-	@find $CLONES_EXTENSIONS_PATH -mindepth 1 -maxdepth 1 -type d -exec echo {} \; -exec git -C '{}' --no-pager diff --color --exit-code \;
+	@find $CLONES_PATHS -mindepth 1 -maxdepth 1 -type d -exec echo {} \; -exec git -C '{}' --no-pager diff --color --exit-code \;
 
 # Run a git command on each dep, to ignore chmod changes
 deps-git-fix:
@@ -1148,7 +1366,7 @@ deps-git-fix:
 
 # Find any git conflicts in clones
 @git-conflicts:
-	find $CLONES_EXTENSIONS_PATH -mindepth 1 -maxdepth 1 -type d -exec echo add {} \; -exec git -C '{}' diff --name-only --diff-filter=U \;
+	find $CLONES_PATHS -mindepth 1 -maxdepth 1 -type d -exec echo add {} \; -exec git -C '{}' diff --name-only --diff-filter=U \;
 
 @git-publish dir='.' cmd='pull' extra='' message='':
 	chmod +x git-publish.sh
@@ -1160,9 +1378,61 @@ deps-git-fix:
 test path *args='': services
 	just test_run `just test_convert_path "{{path}}"` {{args}}
 
+# Runs `cmd` holding the lock `name`, so runs that would collide take turns: a second one waits for the first, eg. `just with-lock test-run mix test`. Taken in the shell before the command starts, so nothing about it reaches the BEAM (a test node name did, and broke partitioned compiles). The lock is a kernel `flock(2)` lock on `/tmp/bonfire-<name>.flock`, taken with `/usr/bin/lockf -k` on macOS (its man page guarantees waiters get the lock in the order they asked) or util-linux `flock` on Linux. The kernel frees the lock when its holder dies, so a dead run can't leave it behind and nothing needs clearing. When neither tool is installed (eg. a CI image without util-linux), the command runs without the lock, with a note on stderr. A waiter first tries without waiting, and if the lock is held it prints "Waiting for …, held by <pid>" once and then blocks. The holder writes its pid and start time to `/tmp/bonfire-<name>.flock.holder`, which only feeds that message and the nested-call check. A nested call, where the holder is one of this run's own parent processes (eg. `with-lock test-run just test …`, as `just test` takes the lock itself), would wait for itself forever: it prints a warning and runs the command without waiting instead. The command's exit status passes through.
+with-lock name +cmd:
+	#!/usr/bin/env bash
+	set -e
+	name="$1"
+	shift
+	lock="/tmp/bonfire-$name.flock"
+	holder_file="$lock.holder"
+	started() { ps -p "$1" -o lstart= 2>/dev/null; }
+	ancestor() { p=$$; while [ -n "$p" ] && [ "$p" -gt 1 ]; do [ "$p" = "$1" ] && return 0; p=$(ps -o ppid= -p "$p" 2>/dev/null | tr -d ' '); done; return 1; }
+	# A pid is alive if it exists and, when its start time was recorded, still started at that time (else the pid was reused)
+	alive() { [ -n "$1" ] && kill -0 "$1" 2>/dev/null && { [ -z "$2" ] || [ "$(started "$1")" = "$2" ]; }; }
+	if [ -n "${_BONFIRE_WITH_LOCK_HELD:-}" ]; then
+		# This copy of the script runs under the lock (started by lockf or flock below)
+		rm -f "$_BONFIRE_WITH_LOCK_HELD"
+		unset _BONFIRE_WITH_LOCK_HELD
+		# Diagnostic only, for the waiting message and the nested-call check: the lock itself is the kernel's
+		printf '%s\n%s\n' $$ "$(started $$)" > "$holder_file"
+		trap 'rm -f "$holder_file"' EXIT
+		status=0
+		"$@" || status=$?
+		exit "$status"
+	fi
+	# Runs this script again under the lock, with `$1` as the wait: `0` returns 75 at once when another run holds the lock, empty waits until it is free. lockf and `flock -o` don't pass the lock's file descriptor to the command, so anything the command leaves running (eg. epmd) doesn't keep the lock. lockf's command form keeps waiters in order, which its file descriptor form (`lockf 9`) doesn't
+	if [ -x /usr/bin/lockf ]; then
+		locked() { /usr/bin/lockf -k -s ${1:+-t "$1"} "$lock" "$BASH" "$0" "$name" "${@:2}"; }
+	elif command -v flock >/dev/null 2>&1; then
+		locked() { if [ -n "$1" ]; then flock -o -E 75 -w "$1" "$lock" "$BASH" "$0" "$name" "${@:2}"; else flock -o "$lock" "$BASH" "$0" "$name" "${@:2}"; fi; }
+	else
+		echo "with-lock: neither lockf nor flock is installed, so running without the lock $lock" >&2
+		exec "$@"
+	fi
+	# The run under the lock deletes this file first, so the file still being there means the command didn't start
+	export _BONFIRE_WITH_LOCK_HELD=$(mktemp /tmp/bonfire-with-lock.XXXXXX)
+	trap 'rm -f "$_BONFIRE_WITH_LOCK_HELD"' EXIT
+	status=0
+	locked 0 "$@" || status=$?
+	[ -e "$_BONFIRE_WITH_LOCK_HELD" ] || exit "$status"
+	[ "$status" = 75 ] || { echo "with-lock: could not take the lock $lock (exit $status)" >&2; exit "$status"; }
+	holder=$(sed -n 1p "$holder_file" 2>/dev/null || true)
+	if [ -n "$holder" ] && alive "$holder" "$(sed -n 2p "$holder_file" 2>/dev/null || true)" && ancestor "$holder"; then
+		echo "WARNING: nested 'with-lock $name': the lock $lock is already held by $holder, which started this run, so waiting for it would wait forever. Running without waiting. Don't wrap a recipe that already takes this lock (eg. 'just test', 'just test-federation-dance') in 'with-lock'." >&2
+		rm -f "$_BONFIRE_WITH_LOCK_HELD"
+		unset _BONFIRE_WITH_LOCK_HELD
+		exec "$@"
+	fi
+	echo "Waiting for $lock, held by ${holder:-a run that is starting}..."
+	status=0
+	locked "" "$@" || status=$?
+	exit "$status"
+
+# One run at a time: every session and agent shares the test database and `_build`, so a second run waits for the first (see `with-lock`)
 test_run *args='': services
 	@echo "Testing with {{args}}..."
-	@MIX_ENV=test TEST_UI_ASYNC=no just mix test `just test_minimum_excludes` {{args}} 
+	@just with-lock test-run env MIX_ENV=test TEST_UI_ASYNC=no just mix test `just test_minimum_excludes` $( [ "${TEST_PARTITIONS:-1}" -gt 1 ] && echo "--partitions $TEST_PARTITIONS" ) {{args}}
 
 test-backend path='' *args='': services
 	MIX_TEST_ONLY=backend just test_run `just test_convert_path {{path}}` --exclude ui --exclude federation --exclude ap_lib `just test_default_excludes` {{args}}
@@ -1173,28 +1443,58 @@ test-ui path='' *args='': services
 test-ui-browser path='' *args='': services
 	PHX_SERVER=yes MIX_TEST_ONLY=ui just test_run `just test_convert_path {{path}}` --exclude backend --exclude federation --exclude ap_lib `just test_default_excludes` --only browser {{args}}
 
+# Download the browser and driver that the Playwright browser tests use (once, and again when phoenix_test_playwright is updated)
+test-ui-browser-install *args='':
+	MIX_ENV=test just mix playwright.install chromium --no-shell {{args}}
+
 test-others path='' *args='': services
 	MIX_TEST_ONLY=backend just test_run `just test_convert_path {{path}}` {{others_excludes}} --exclude federation `just test_default_excludes` {{args}}
 
+# Run a fork's own test suite (forks/<fork>) against the services, eg: just test-fork paginator test/paginator/config_test.exs. Args go to `mix test`.
+test-fork fork *args='': services
+	#!/usr/bin/env bash
+	set -euo pipefail
+	# .env sets MIX_ENV=dev, which `mix test` would honour, leaving test/support off elixirc_paths
+	export MIX_ENV=test
+	# the services publish on loopback, so reach them there rather than via .env's in-network hosts
+	export POSTGRES_HOST=127.0.0.1
+	export SONIC_HOST=127.0.0.1
+	# the fork's checkout when cloned for development, else the pinned git dependency (as in CI)
+	dir=forks/{{fork}}
+	[ -d "$dir" ] || dir=deps/{{fork}}
+	[ -d "$dir" ] || { echo "No forks/{{fork}} or deps/{{fork}} to test"; exit 1; }
+	cd "$dir"
+	# a fork's own mix.lock can lag behind its deps' requirements: re-resolve it if so
+	mix deps.get || { mix deps.unlock --all; mix deps.get; }
+	exec mix test {{args}}
+
 # Run the sonix fork's own suite (Sonic client + connection handling). Needs the sonic service, and docker for the tests that spin up a throwaway Sonic.
-test-sonix *args='': services
+test-sonix *args='':
 	#!/usr/bin/env bash
 	set -euo pipefail
 	env_file=$(readlink .env 2>/dev/null || echo .env)
-	# .env sets MIX_ENV=dev, which `mix test` would honour, leaving test/support off elixirc_paths
-	export MIX_ENV=test
-	# the sonic service publishes on loopback, so reach it there rather than via .env's in-network SONIC_HOST
-	export SONIC_HOST=127.0.0.1
 	export SONIC_PORT="${SONIC_PORT:-1491}"
 	export SONIC_PASSWORD=$(grep -h '^SONIC_PASSWORD=' "$env_file" 2>/dev/null | head -1 | cut -d= -f2-)
-	cd forks/sonix
-	exec mix test {{args}}
+	exec just test-fork sonix {{args}}
+
+# Run the paginator fork's own suite (cursor pagination SQL and pages), in its own `paginator_test` database on the db service's Postgres.
+test-paginator *args='': (test-fork "paginator" args)
+
+# Generate the spec GraphQL from the vf-linkml clone (needs uvx; VF_LINKML_PATH overrides the clone path), then compare Bonfire and vf-graphql with it
+test-vf-alignment:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	vf_linkml="${VF_LINKML_PATH:-../../vf-linkml}"
+	mkdir -p _build/vf-alignment
+	uvx --from linkml gen-graphql "$vf_linkml/schema/valueflows.yaml" > _build/vf-alignment/valueflows.graphql
+	export VF_SPEC_GRAPHQL_PATH="$PWD/_build/vf-alignment/valueflows.graphql"
+	just test extensions/bonfire_valueflows/test/vf_graphql_schema_alignment_test.exs
 
 test_default_excludes:
-	@echo "--exclude live_federation --exclude test_instance --exclude masto_api --exclude masto_api_coverage --exclude integration `just test_minimum_excludes`"
+	@echo "--exclude live_federation --exclude live_fasp --exclude test_instance --exclude masto_api --exclude masto_api_coverage --exclude integration `just test_minimum_excludes`"
 
 test_minimum_excludes:
-	@echo "--exclude todo --exclude skip --exclude fixme --exclude benchmark"
+	@echo "--exclude todo --exclude skip --exclude fixme --exclude benchmark --exclude explain"
 
 # Run only stale tests
 test-stale path='' *args='': services
@@ -1267,7 +1567,7 @@ _test-federation_script TEST_CMD="test_run": services
     just _test-dance-positions
     just _test-db-dance-reset
     
-    TEST_INSTANCE=yes HOSTNAME=localhost PUBLIC_PORT=4000 just $TEST_CMD "--exclude rate_limit --only test_instance" {{ ap_ext }}
+    ENABLE_RATE_LIMIT=no TEST_INSTANCE=yes HOSTNAME=localhost PUBLIC_PORT=4000 just $TEST_CMD "--exclude rate_limit --only test_instance" {{ ap_ext }}
     EXIT_CODE_SUM=$((EXIT_CODE_SUM+$?))
     
     # Output a summary - simple pass/fail
@@ -1286,26 +1586,38 @@ test_run_continue *args='':
     just test {{args}}
     exit $?
 
+# Feed a folder of generated ActivityStreams documents through our incoming federation code, and report which crash or lose data (see the moduledoc of the test). Only on demand: an ordinary run of the test takes just the documents that once exposed a bug. `per_type` is how many files of each type to take, or `all`, eg: just test-fuzz-incoming all. `dir` defaults to a clone, beside this folder, of https://github.com/social-web-foundation/activitypub-fuzz-data
+test-fuzz-incoming per_type="4" dir=(justfile_directory() + "/../activitypub-fuzz-data"):
+	#!/usr/bin/env bash
+	set -euo pipefail
+	[ -d "{{dir}}" ] || { echo "No folder {{dir}}: clone https://github.com/social-web-foundation/activitypub-fuzz-data there, or pass another folder as the second argument" >&2; exit 1; }
+	AP_FUZZ_DIR="{{dir}}" AP_FUZZ_PER_TYPE="{{per_type}}" just test forks/activity_pub/test/activity_pub/fuzz/incoming_fuzz_test.exs
+
 test-federation-lib *args=ap_lib: services _test-dance-positions
 	just test_run {{args}}
 
-test-federation-integration *args=ap_integration: services _test-dance-positions
+test-federation-integration-only *args=ap_integration: services _test-dance-positions
 	just test_run {{args}}
 
 test-federation-boundaries *args=ap_boundaries: services _test-dance-positions
 	just test_run {{args}}
 
-test-federation-general *args=federation_others_excludes: services _test-dance-positions
+test-federation-integration *args=federation_others_excludes: services _test-dance-positions
 	just test_run {{args}}
 
 # dance DB reset is now periodic, not per-run (per-test `clean_slate` + `reset_caches` handle intra-run isolation); run `just test-federation-dance-reset` (or `just _test-db-dance-reset`) periodically / after an interrupted run
 test-federation-dance *args=ap_ext: services _test-dance-positions
-	TEST_INSTANCE=yes HOSTNAME=localhost PUBLIC_PORT=4000 just test_run {{args}} --only test_instance
+	ENABLE_RATE_LIMIT=no TEST_INSTANCE=yes HOSTNAME=localhost PUBLIC_PORT=4000 just test_run {{args}} --only test_instance --exclude rate_limit
+	just _test-dance-positions
+
+# The dance with the second instance on an internationalized domain (bücher.localhost, as its A-label), to check federation with IDN hosts. Needs this line in /etc/hosts once: 127.0.0.1 xn--bcher-kva.localhost
+test-federation-dance-idn *args=ap_ext: services _test-dance-positions
+	ENABLE_RATE_LIMIT=no TEST_INSTANCE=yes HOSTNAME=localhost PUBLIC_PORT=4000 TEST_INSTANCE_HOSTNAME=xn--bcher-kva.localhost TEST_INSTANCE_URL_PORT=4002 just test_run {{args}} --only test_instance
 	just _test-dance-positions
 
 # note: also includes oauth
 test-federation-dance-unsigned *args='': services _test-dance-positions
-	ACCEPT_UNSIGNED_ACTIVITIES=1 TEST_INSTANCE=yes UNTANGLE_TO_IO=1 HOSTNAME=localhost PUBLIC_PORT=4000 just test_run {{args}} --only test_instance
+	ENABLE_RATE_LIMIT=no ACCEPT_UNSIGNED_ACTIVITIES=1 TEST_INSTANCE=yes UNTANGLE_TO_IO=1 HOSTNAME=localhost PUBLIC_PORT=4000 just test_run {{args}} --only test_instance
 	just _test-dance-positions
 
 # The whole bonfire_open_id suite bar the dance tests (those are `test-openid-dance`). It needs its own runner because its `ConnCase` tags every web test `:ui`: `test-backend` drops those with `--exclude ui` and `test-ui` never loads the extension, so neither suite covers them. The Mastodon API tests live here too and are excluded by default everywhere else, so they are re-included.
@@ -1334,7 +1646,7 @@ test-openid-all:
     fi
 
 test-openid-dance *args=open_id_ext: services _test-dance-positions
-	TEST_INSTANCE=yes UNTANGLE_TO_IO=1 HOSTNAME=localhost PUBLIC_PORT=4000 just test_run {{args}} --only test_instance
+	ENABLE_RATE_LIMIT=no TEST_INSTANCE=yes UNTANGLE_TO_IO=1 HOSTNAME=localhost PUBLIC_PORT=4000 just test_run {{args}} --only test_instance
 	just _test-dance-positions
 
 # reset the dance DBs for the federation dance suite (use periodically / after interrupted runs)
@@ -1344,23 +1656,83 @@ test-federation-dance-db-reset: _test-db-dance-reset
 # 	TEST_INSTANCE=yes HOSTNAME=localhost PUBLIC_PORT=4000 just test_run --only live_federation {{args}} 
 # 	just _test-dance-positions
 
+# Clears the compiled `bonfire` app from the test build, so the next run recompiles it with its own `:sql_sandbox` (see config/test.exs). It holds the `test-run` lock, so it waits for any running test run instead of deleting the build under it. Call it only outside a `test_run` (as a dependency, or after one), never from inside the lock.
 _test-dance-positions:
-	TEST_INSTANCE=yes MIX_ENV=test just mix deps.clean bonfire --build
+	# TEST_INSTANCE=yes MIX_ENV=test just mix deps.clean bonfire --build
+	# replaced: it ran outside the `test-run` lock, so it could wipe `_build/test/lib/bonfire/` while another run compiled or tested (the "router_reverse.ex missing" compile flake)
+	just with-lock test-run env TEST_INSTANCE=yes MIX_ENV=test just mix deps.clean bonfire --build
+
+# Live interop of bonfire_fasp (client role) with fasp_ruby's debug_fasp, which has to be running already with RAILS_ENV=test. Needs FASP_LIVE_URL (eg. http://localhost:3100) and FASP_LIVE_RUNNER (a command prefix that runs a Ruby snippet in debug_fasp, see the moduledoc of extensions/bonfire_fasp/test/live/debug_fasp_test.exs). FEDERATE=yes makes the test env use the real HTTP adapter instead of Tesla.Mock, and the test server is on at `localhost:4000` (no SQL sandbox, so what a test creates stays in the test database: the tests clean up after themselves).
+test-fasp-live *args='extensions/bonfire_fasp/test/live': services
+	#!/usr/bin/env bash
+	set -euo pipefail
+	# FASP_LIVE_URL and FASP_LIVE_RUNNER default to the local rms_fasp (see the top of this file); for debug_fasp's tests set them to its URL and runner, see extensions/bonfire_fasp/test/live/debug_fasp_test.exs
+	: "${FASP_LIVE_URL:?}" "${FASP_LIVE_RUNNER:?}"
+	# the server is on (PHX_SERVER, as for test-rate-limit), so a provider can fetch an object and a file of this instance on localhost:4000
+	# the port has to be free before anything is started or removed at the provider: a `just dev` on it would make the run fail with `:eaddrinuse`, after the provider's row of this base URL (the dev instance's registration) had been removed
+	port="${SERVER_PORT:-4000}"
+	if holder=$(lsof -nP -iTCP:"$port" -sTCP:LISTEN 2> /dev/null | awk 'NR>1 {print "pid " $2 " (" $1 ")"; exit}') && [ -n "$holder" ]; then
+		echo "port $port is held by $holder: stop it (eg. a running 'just dev') before 'just test-fasp-live'. Nothing was started or removed."
+		exit 1
+	fi
+	# the build is compiled with `:sql_sandbox` off here, and on for the other tests: the whole sequence (clear, run, clear again) holds the `test-run` lock, so no other run sees the other mode
+	just _with-fasp-provider "http://localhost:4000/fasp/client" 'just with-lock test-run just _test-fasp-live-locked {{args}}'
+
+# The body of `test-fasp-live`, always called under the `test-run` lock (nested `with-lock` calls of its children pass). The second clear is an EXIT trap, so it runs when the tests fail too, and the exit status is the tests'.
+_test-fasp-live-locked *args='':
+	#!/usr/bin/env bash
+	set -euo pipefail
+	trap 'just _test-dance-positions' EXIT
+	just _test-dance-positions
+	# SERVER_IP=:: listens on IPv6 too (and IPv4): a Ruby provider resolves `localhost` to ::1 first and does not fall back to 127.0.0.1
+	# the provider's `host:port` is allowed for the server's own requests too (the provider's signing key is fetched by a server process, which the tests' per-process allowlist doesn't reach)
+	FEDERATE=yes PHX_SERVER=yes TEST_INSTANCE=yes HOSTNAME=localhost PUBLIC_PORT=4000 SERVER_IP=:: SSRF_ALLOW_HOSTS="{{FASP_LIVE_HOSTPORT}}" just test_run {{args}} --only live_fasp
 
 # Run rate limit tests (requires a running server on port 4000)
 test-rate-limit *args='': services 
 	ENABLE_RATE_LIMIT=yes TEST_INSTANCE=yes PHX_SERVER=yes HOSTNAME=localhost PUBLIC_PORT=4000 just test_run --only rate_limit {{args}} 
 
+# Run the tests tagged `:without_postgis` (skipped in other runs) in a throwaway Postgres without PostGIS, where the app's user isn't a superuser, as on most managed hosts. Needs docker, and mix running on the host. Any path can be given, but only tests with that tag run.
+test-without-postgis *args='extensions/bonfire_geolocate/test/without_postgis_test.exs':
+	#!/usr/bin/env bash
+	set -euo pipefail
+	container="bonfire-test-without-postgis-$$"
+	# the database is kept in memory, on a free port, so it can't touch the dev and test databases
+	docker run --rm -d --name "$container" --tmpfs /var/lib/postgresql/data -e POSTGRES_PASSWORD=postgres -p 127.0.0.1::5432 "${PLAIN_POSTGRES_IMAGE:-postgres:17-alpine}" -c fsync=off > /dev/null
+	trap 'docker stop "$container" > /dev/null' EXIT
+	# over TCP, because the image first runs a temporary server that only listens on a socket
+	for _ in $(seq 1 60); do
+		docker exec "$container" pg_isready -q -h 127.0.0.1 && break
+		sleep 0.5
+	done
+	docker exec "$container" psql -q -U postgres -v ON_ERROR_STOP=1 -c "CREATE ROLE bonfire LOGIN PASSWORD 'bonfire'" -c "CREATE DATABASE bonfire_without_postgis OWNER bonfire"
+	address=$(docker port "$container" 5432/tcp | head -n 1)
+	export DATABASE_URL="ecto://bonfire:bonfire@$address/bonfire_without_postgis"
+	TEST_WITHOUT_POSTGIS=yes just test_run {{args}} --only without_postgis
+
 # NOTE: OBAN_TESTING=inline so ingest finishes before the inbox answers: without it the endpoint stores the activity, queues the local creation, and a test asserting right then sees an AP object with no pointer and reports a bug that is not there
 test-federation-live-DRAGONS *args='':
-	just mix deps.clean bonfire --build
+	# just mix deps.clean bonfire --build
+	# replaced: it ran outside the `test-run` lock, and in the default MIX_ENV (dev, from .env), so it wiped the dev build (under a running `just dev`) and never the test build that the run below compiles with `PHX_SERVER=yes` (`:sql_sandbox` false)
+	just _test-dance-positions
 	TUNNELED_CMD="OBAN_TESTING=inline just test_run --only live_federation {{args}}" just _with-bore-tunnel "${BORE_PORT:-1}"
-	just mix deps.clean bonfire --build
+	# just mix deps.clean bonfire --build
+	# replaced, for the same reason as the first one
+	just _test-dance-positions
+
+# The dance with both instances tunnelled (`TUNNELED=yes`), for a dance test with a third party that has to reach them over the internet but needs no account of anyone's, eg. the Fedify CLI's ephemeral inbox (such a test skips itself without the tunnels). The bore ports are `BORE_PORT` (default 1) and `BORE_PORT2` (default 2).
+test-federation-dance-tunneled *args=ap_ext: services _test-dance-positions
+	just _with-federate-tunneled "${BORE_PORT:-1}" "${BORE_PORT2:-2}" dance "OBAN_TESTING=inline just test_run {{args}} --only test_instance"
+	just _test-dance-positions
+
+# Live federation tests with the dance's two instances, both tunnelled so real remotes can reach either: for a test with three parties (a dance test tagged `:live_federation`, eg. a reply from the second instance forwarded to a real server). The bore ports are `BORE_PORT` (default 1) and `BORE_PORT2` (default 2).
+test-federation-live-dance-DRAGONS *args='': services _test-dance-positions
+	just _with-federate-tunneled "${BORE_PORT:-1}" "${BORE_PORT2:-2}" dance "OBAN_TESTING=inline just test_run --only live_federation {{args}}"
+	just _test-dance-positions
 
 # Run live email sending tests. Set LIVE_TEST_SEND_EMAILS=true LIVE_TEST_EMAIL_ENCRYPTED=enc@proton.me LIVE_TEST_EMAIL_PLAIN=plain@gmail.com
 test-live-DRAGONS *args='extensions/bonfire_mailer/test/pgp/pgp_live_test.exs':
 	LIVE_TEST_SEND_EMAILS=true just test_run --only live_federation {{args}}
-
 
 load_testing: services
 	TEST_INSTANCE=yes just mix bonfire.load_testing
@@ -1460,28 +1832,32 @@ rel-rebuild:
 	just rel-build {{CLONES_EXTENSIONS_PATH}} --no-cache
 
 # Build the Docker image (NOT including changes to local clones)
-rel-build ARGS="":
+rel-build *ARGS="":
 	@echo "Please note that the build will not include any changes in clones that haven't been committed and pushed, you may want to run just contrib-release first."
 	@just rel-build-with-opts remote {{ ARGS }}
 
-rel-build-with-clones ARGS="":
+# Packs the release that `rel-build` made into `_build/prod/rel/bonfire-<FLAVOUR>-<ARCH>-<distro>-<distro_version>.tar.gz`, the file a GitHub Release gets (eg. `just rel-tarball debian bookworm`)
+rel-tarball distro distro_version:
+	cd _build/prod/rel && tar -czvf bonfire-{{FLAVOUR}}-{{ARCH}}-{{distro}}-{{distro_version}}.tar.gz bonfire
+
+rel-build-with-clones *ARGS="":
 	@echo "Please note that the build will include changes in clones that haven't been committed and pushed."
 	@just rel-build-with-opts local {{ ARGS }}
 
 # Build the release
-rel-build-with-opts USE_EXT ARGS="":
+rel-build-with-opts USE_EXT *ARGS="":
 	@just {{ if WITH_DOCKER != "no" {"rel-build-docker"} else {"rel-build-OTP"} }} {{ USE_EXT }} {{ ARGS }}
 
 # Build the OTP release
-rel-build-OTP USE_EXT="local" ARGS="": _rel_init _rel-prepare
+rel-build-OTP USE_EXT="local" *ARGS="": _rel_init _rel-prepare
 	WITH_DOCKER=no just _rel-build-OTP {{ USE_EXT }} {{ ARGS }}
 
-_rel-build-OTP USE_EXT="local" ARGS="": 
+_rel-build-OTP USE_EXT="local" *ARGS="":
 	just _rel-compile-OTP {{ USE_EXT }} {{ ARGS }}
 	just _rel-compile-assets {{ USE_EXT }}
 	just _rel-release-OTP {{ USE_EXT }}
 
-_rel-compile-OTP USE_EXT="local" ARGS="": 
+_rel-compile-OTP USE_EXT="local" *ARGS="":
 	just rel-mix {{ USE_EXT }} "compile --return-errors {{ ARGS }}"
 
 #git checkout HEAD -- "config/current_flavour/assets/hooks/*"
@@ -1504,10 +1880,10 @@ rel-mix USE_EXT="local" ARGS="":
 	@MIX_ENV=prod CI=true just {{ if USE_EXT=="remote" {"mix-remote"} else {"mix"} }} {{ ARGS }}
 
 # Build the Docker image
-@rel-build-docker USE_EXT="local" ARGS="": _rel_init _rel-prepare assets-prepare
+@rel-build-docker USE_EXT="local" *ARGS="": _rel_init _rel-prepare assets-prepare
 	just docker-cmd just rel-build-path {{ if USE_EXT=="remote" {"data/null"} else {CLONES_EXTENSIONS_PATH} }} {{ ARGS }} 
 
-rel-build-path CLONES_PATH_TO_COPY ARGS="":
+rel-build-path CLONES_PATH_TO_COPY *ARGS="":
 	@echo "Building $APP_NAME with flavour $FLAVOUR for arch {{ARCH}} with image $ELIXIR_DOCKER_IMAGE."
 	@MIX_ENV=prod docker build {{ ARGS }} --progress=plain \
 		--build-arg FLAVOUR=$FLAVOUR \
@@ -1610,6 +1986,16 @@ rel-db-restore: _rel_init
 	just rel-services db
 	cat $file | docker exec -i bonfire_release_db_1 /bin/bash -c "PGPASSWORD=$POSTGRES_PASSWORD psql -U $POSTGRES_USER $POSTGRES_DB"
 
+# Asks before going on, for use in other recipes: `just _confirm` after printing what is about to happen. Anything but yes stops the calling recipe
+[confirm("Go ahead? [y/N]")]
+_confirm:
+
+# Shows a SQL file, then on confirmation runs it over ssh in the database of an instance deployed with abra, saving the output as `<file>.out`. Eg. `just remote-db-sql file.sql`, or `just remote-db-sql file.sql root@example.com my_stack`
+remote-db-sql file ssh_host stack:
+	@cat "$file"
+	@echo "^ Will run the above on $ssh_host ($stack) and log output to $file.out" && just _confirm
+	ssh $ssh_host "docker exec -i \$(docker ps -qf 'name=^{{stack}}_db\.') psql -U postgres -d bonfire_db -v ON_ERROR_STOP=1" < "$file" 2>&1 | tee "$file.out"
+
 rel-services services="db search":
 	{{ if WITH_DOCKER != "no" { "echo Starting docker services to run in the background: $services && just _start-services rel-docker-compose \"$services\"" } else {""} }}
 
@@ -1623,43 +2009,50 @@ rel-docker-compose *args:
 	{{ if MIX_ENV == "prod" { "just rel-services \"$services\"" } else { "just dev-services \"$services\"" } }}
 
 @dev-services services="db search":
-	{{ if WITH_DOCKER != "no" { "(echo Starting docker services to run in the background: $services && just _start-services docker-compose \"$services\") || echo \"WARNING: You may want to make sure the docker daemon is started or run 'colima start' first.\"" } else { "echo Skipping docker services"} }}
+	{{ if WITH_DOCKER != "no" { "(echo Starting docker services to run in the background: $services && just _start-services docker-compose \"$services\") || echo \"WARNING: You may want to make sure the docker daemon is started or run 'colima start' first.\"" } else { "just nix-services \"$services\"" } }}
 
-# Start docker services via the given compose recipe (docker-compose or rel-docker-compose), using SEARCH_ADAPTER env to choose between meili and sonic when "search" is in the list
-@_start-services compose="docker-compose" services="db search":
+# Start docker services via the given compose recipe (docker-compose or rel-docker-compose), using SEARCH_ADAPTER env to choose between meili and sonic when "search" is in the list, and DB_ADAPTER env to choose between postgres and yugabyte when "db" is in the list
+_start-services compose="docker-compose" services="db search":
 	#!/usr/bin/env bash
 	set -euo pipefail
 	other=""
 	search_profile=""
 	for svc in {{services}}; do
-	  if [ "$svc" = "search" ]; then
+	  if [ "$svc" = "db" ] && [ "{{ DB_ADAPTER }}" = "yugabyte" ]; then
+	    # the yugabyte service is aliased as db, so it replaces postgres
+	    # on Linux, docker would create a missing bind-mount dir as root, which the image's yugabyte user can't write to
+	    mkdir -p data/yugabyte/dev && chmod 777 data/yugabyte/dev
+	    just {{compose}} --profile yugabyte up -d --wait yugabyte || { just {{compose}} --profile yugabyte logs --tail 50 yugabyte; exit 1; }
+	  elif [ "$svc" = "search" ]; then
 	    adapter="${SEARCH_ADAPTER:-sonic}"
 	    if [ "$adapter" = "meili" ] || [ "$adapter" = "sonic" ]; then
 	      search_profile="$adapter"
 	    fi
 	  else
+	    # the proxy bind-mounts a Caddyfile from config/deploy/, which must exist or Docker creates an empty directory at the mount path
+	    if [ "$svc" = "proxy" ]; then
+	      just _deploy-config Caddyfile2
+	      just _deploy-config Caddyfile2-https
+	    fi
+	    # the postgres entrypoint renders config/deploy/postgres.conf.tmpl, and fails if it's missing
+	    if [ "$svc" = "db" ]; then
+	      just _deploy-config postgres.conf.tmpl
+	    fi
 	    other="$other $svc"
 	  fi
 	done
 	if [ -n "$search_profile" ]; then
-	  # sonic bind-mounts config/deploy/sonic.cfg; ensure it exists (from template) so Docker
-	  # doesn't create an empty directory at the mount path. The password comes from the
+	  # sonic bind-mounts config/deploy/sonic.cfg, for the same reason as the proxy. The password comes from the
 	  # SONIC_CHANNEL__AUTH_PASSWORD env var, so the template intentionally omits auth_password.
 	  if [ "$search_profile" = "sonic" ]; then
-	    if [ -f config/deploy/sonic.cfg ]; then
-	      # the deploy copy is gitignored and never overwritten, so template changes (eg. the
-	      # [channel.search] -> [search] move in Sonic 1.8) would otherwise go unnoticed
-	      diff -q config/templates/sonic.cfg config/deploy/sonic.cfg >/dev/null 2>&1 || \
-	        echo "WARNING: config/deploy/sonic.cfg differs from config/templates/sonic.cfg — run: diff config/templates/sonic.cfg config/deploy/sonic.cfg"
-	    else
-	      cp config/templates/sonic.cfg config/deploy/sonic.cfg
-	    fi
+	    just _deploy-config sonic.cfg
 	  fi
 	  # Use --profile to enable the right search service, but name it explicitly so
 	  # docker-compose doesn't start unrelated services (e.g. web) that share the profile
 	  search_svc=$([ "$search_profile" = "sonic" ] && echo "sonic" || echo "search")
 	  just {{compose}} --profile "$search_profile" up -d $other $search_svc
-	else
+	elif [ -n "$other" ]; then
+	  # a bare `up -d` would start every service (incl. web)
 	  just {{compose}} up -d $other
 	fi
 
@@ -1701,19 +2094,119 @@ shell:
 @docker *args='':
 	just docker-cmd docker {{args}}
 
-@docker-cmd cmd="docker" *args='':
+docker-cmd cmd="docker" *args='':
 	#!/usr/bin/env bash
-	export $(./tool-versions-to-env.sh 3 | xargs)
-	ELIXIR_VERSION_CLEAN="${ELIXIR_VERSION%%-otp-*}"
-	if [ "$ARCH" = "arm32v7" ]; then
-		ERLANG_VERSION_MAJOR="${ERLANG_VERSION%%.*}"
-		export ELIXIR_DOCKER_IMAGE="arm32v7/elixir:${ELIXIR_VERSION_CLEAN}-otp-${ERLANG_VERSION_MAJOR}-alpine"
-		export RUSTLER_BUILD_ALL="true"
-	else
-		export ELIXIR_DOCKER_IMAGE="hexpm/elixir:${ELIXIR_VERSION_CLEAN}-erlang-${ERLANG_VERSION}-alpine-${ALPINE_VERSION}"
-	fi
+	export $(just docker-build-env | xargs)
 	echo $ELIXIR_DOCKER_IMAGE
 	{{cmd}} {{args}}
+
+# Prints the Docker build settings for `arch` (eg. `ARCH=arm32v7 just docker-cmd …`, or CI's `arch` input) as KEY=VALUE lines: every version in .tool-versions as <TOOL>_VERSION (ELIXIR_VERSION without its `-otp-NN` suffix), then ELIXIR_DOCKER_IMAGE (arm32v7 takes the arm32v7/elixir image, which tags only the OTP major; the others hexpm's, which tags the full Erlang and Alpine versions) and RUSTLER_BUILD_ALL (true on arm32v7, which gets no precompiled NIFs). `docker-cmd` exports them, CI appends them to $GITHUB_ENV
+docker-build-env arch=ARCH:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	tool_vars=$(./tool-versions-to-env.sh 3 | xargs)
+	export $tool_vars
+	ELIXIR_VERSION="${ELIXIR_VERSION%%-otp-*}"
+	RUSTLER_BUILD_ALL=""
+	if [ "{{arch}}" = "arm32v7" ]; then
+		ELIXIR_DOCKER_IMAGE="arm32v7/elixir:${ELIXIR_VERSION}-otp-${ERLANG_VERSION%%.*}-alpine"
+		RUSTLER_BUILD_ALL="true"
+	else
+		ELIXIR_DOCKER_IMAGE="hexpm/elixir:${ELIXIR_VERSION}-erlang-${ERLANG_VERSION}-alpine-${ALPINE_VERSION}"
+	fi
+	for name in $(printf '%s\n' $tool_vars | cut -d= -f1) ELIXIR_DOCKER_IMAGE RUSTLER_BUILD_ALL; do
+		echo "$name=${!name}"
+	done
+
+# Prints the version of the newest stable (not draft, not pre-release) GitHub Release of `repo` (`org/repo`), without the `v` of its tag, eg. `1.1.2`. Needs `gh`, with `GH_TOKEN` set in CI. Fails when gh fails or finds no stable release, so CI does not publish an empty version. CI publishes it as docs.bonfirenetworks.org/VERSION, which only instances older than `Bonfire.Common.ReleaseCheck` read; those can't filter by stage, so they are only told about stable releases. Example: `just latest-stable-version bonfire-networks/bonfire-app`
+latest-stable-version repo:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	version=$(gh release list --repo '{{repo}}' --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq '.[0].tagName // "" | ltrimstr("v")')
+	[ -n "$version" ] || { echo "No stable release found in {{repo}}" >&2; exit 1; }
+	echo "$version"
+
+# Prints the Docker tags of a release as KEY=VALUE lines (CI appends them to $GITHUB_OUTPUT):
+# - tag_suffixes: the latest-* suffixes up to the stage of `version` (alpha < beta < rc < stable, from `-alpha`, `-beta` or `-rc` in it), highest first, after a `latest-<extra>` for each of `extra_suffixes`
+# - tags_by_flavour: JSON of each flavour in `flavour_release_stage` (JSON of each flavour to its highest stage, see .github/workflows/flavours.yaml) to its tag prefixes: the suffixes up to the lower of the version's stage and the flavour's, then `version` itself
+# - prerelease: false only for a stable version
+# Fails on a stage it does not know. The reasons go to stderr. Example: `just release-tags 1.2.0-beta.1 '{"social": "stable", "coordination": "alpha"}' unstable`
+release-tags version flavour_release_stage='{}' extra_suffixes='':
+	#!/usr/bin/env bash
+	set -euo pipefail
+	stages=(alpha beta rc stable)
+	suffixes=(latest-alpha latest-beta latest-rc latest)
+	stage_index() {
+		local i
+		for i in "${!stages[@]}"; do
+			[ "${stages[$i]}" = "$1" ] && echo "$i" && return
+		done
+		echo "Unknown release stage '$1' (expected one of: ${stages[*]})" >&2
+		return 1
+	}
+	suffixes_up_to() {
+		local tags=() i extra
+		for extra in {{extra_suffixes}}; do tags+=("latest-$extra"); done
+		for ((i = $1; i >= 0; i--)); do tags+=("${suffixes[$i]}"); done
+		echo "${tags[*]}"
+	}
+	version='{{version}}'
+	case "$version" in
+		*-rc*) version_stage=rc ;;
+		*-beta*) version_stage=beta ;;
+		*-alpha*) version_stage=alpha ;;
+		*) version_stage=stable ;;
+	esac
+	version_index=$(stage_index "$version_stage")
+	[ "$version_stage" = stable ] && prerelease=false || prerelease=true
+	tag_suffixes=$(suffixes_up_to "$version_index")
+	tags_by_flavour='{}'
+	while IFS=$'\t' read -r flavour flavour_stage; do
+		flavour_index=$(stage_index "$flavour_stage")
+		index=$(( flavour_index < version_index ? flavour_index : version_index ))
+		flavour_tags="$(suffixes_up_to "$index") $version"
+		echo "Flavour '$flavour' (stage $flavour_stage) gets tags '$flavour_tags'" >&2
+		tags_by_flavour=$(jq -c --arg f "$flavour" --arg t "$flavour_tags" '. + {($f): $t}' <<< "$tags_by_flavour")
+	done < <(jq -r 'to_entries[] | "\(.key)\t\(.value)"' <<< '{{flavour_release_stage}}')
+	echo "Computed tag_suffixes='$tag_suffixes' prerelease='$prerelease' for version '$version' (stage $version_stage)" >&2
+	echo "tag_suffixes=$tag_suffixes"
+	echo "tags_by_flavour=$tags_by_flavour"
+	echo "prerelease=$prerelease"
+
+# Prints `true` when the version in mix.exs differs from the one at the commit `base`, or `base` has none (eg. it does not exist), else `false`
+version-changed base='HEAD^':
+	#!/usr/bin/env bash
+	set -euo pipefail
+	previous=$({ git show "{{base}}:mix.exs" 2>/dev/null || true; } | grep -m 1 'version:' | cut -d '"' -f2 || true)
+	echo "Version {{APP_VSN}}, was '$previous' at {{base}}" >&2
+	[ "$previous" = "{{APP_VSN}}" ] && echo false || echo true
+
+# Prints what a release promotion publishes, as KEY=VALUE lines (CI appends them to $GITHUB_OUTPUT): `version` (default: the one in mix.exs), its tag `v<version>`, the commit that tag points at (fetched from origin), the version it is published as (`new_version`, or the same) and that one's tag, and display_version, set only when the two versions differ. Fails when the tag is missing, ie. step 1 (release.yaml) was not run for that version. Example: `just release-resolve 1.1.0-beta.29 1.1.0-rc.1`
+release-resolve version='' new_version='':
+	#!/usr/bin/env bash
+	set -euo pipefail
+	source_version='{{ if version == "" { APP_VSN } else { version } }}'
+	target_version='{{new_version}}'
+	target_version="${target_version:-$source_version}"
+	tag="v$source_version"
+	# the tag marks the commit the version's images were built from, so everything promoted is built from that commit, wherever main has moved on to
+	git fetch -q --depth=1 origin "refs/tags/$tag:refs/tags/$tag" 2>/dev/null || git rev-parse -q --verify "refs/tags/$tag" > /dev/null || { echo "Tag $tag not found. Was step 1 (release.yaml) run for this version?" >&2; exit 1; }
+	commit=$(git rev-parse "refs/tags/$tag^{commit}")
+	echo "Promoting version '$source_version' (tag $tag, commit $commit) as '$target_version'" >&2
+	echo "version=$source_version"
+	echo "tag=$tag"
+	echo "commit=$commit"
+	echo "target_version=$target_version"
+	echo "target_tag=v$target_version"
+	echo "display_version=$([ "$target_version" != "$source_version" ] && echo "$target_version" || true)"
+
+# Prints the Docker image name for each of the space-separated tag `prefixes` (eg. `latest-beta 1.2.0`) and `flavour`, one per line: `APP_DOCKER_REPO:<prefix>-<flavour>`, with `-<arch>` after it when `arch` is given (the per-arch images a multi-arch manifest combines)
+docker-image-names prefixes flavour arch='':
+	#!/usr/bin/env bash
+	set -euo pipefail
+	for prefix in {{prefixes}}; do
+		echo "{{APP_DOCKER_REPO}}:$prefix-{{flavour}}{{ if arch == "" { "" } else { "-" + arch } }}"
+	done
 
 @docker-compose *args='':
 	just docker compose {{args}}
@@ -1774,51 +2267,95 @@ deps-licenses:
 	@mkdir -p docs/DEPENDENCIES/
 	just mix-remote licenses && mv DEPENDENCIES.md docs/DEPENDENCIES/$FLAVOUR.md
 
-audit:
-	AS_UMBRELLA=1 just mix sobelow
+# Runs the Sobelow security checks over every extension (or one, eg. `just audit extensions/bonfire_files`), listing findings of medium confidence and up: pass `low` as second argument for all of them. Uses the escript, which doesn't boot our Mix project for each extension.
+audit path='' threshold='medium':
+	#!/usr/bin/env bash
+	set -euo pipefail
+	version=0.20.0
+	export SOBELOW="$(elixir -e 'Mix.start(); IO.write(Mix.path_for(:escripts))')/sobelow" THRESHOLD="{{threshold}}"
+	if ! "$SOBELOW" --version 2>/dev/null | grep -qF "$version"; then
+		(cd /tmp && mix escript.install hex sobelow "$version" --force)
+	fi
+	if [ -n "{{path}}" ]; then echo "{{path}}/lib"; else ls -d extensions/*/lib; fi |
+		xargs -P 4 -n 1 sh -c 'dir=$(dirname "$0"); out=$("$SOBELOW" --root "$dir" --no-router --private --threshold "$THRESHOLD" --format compact 2>&1); [ -z "$out" ] || printf "== %s\n%s\n" "$dir" "$out"'
+
+# Runs the Credo checks that find likely bugs (the `bugs` config in .credo.exs) over the app and the extensions, or one path, eg. `just lint-bugs extensions/bonfire_common`
+lint-bugs path='' *args='':
+	just mix credo {{path}} --config-name bugs {{args}}
+
+# Count CSS class patterns tracked by docs/topics/CSS_TOKENS_SIMPLIFICATION_PLAN.md (pass a pattern name to list matches)
+css-audit *args='':
+	./css-audit.sh {{args}}
 
 bill-of-materials:
 	just mix sbom.cyclonedx --only prod -f -o docs/bill-of-materials/{{FLAVOUR}}/server-deps.cdx.json
 	cd extensions/bonfire_ui_common/assets 2>/dev/null || cd deps/bonfire_ui_common/assets && yarn dlx -q @cyclonedx/yarn-plugin-cyclonedx --prod -o ../../../docs/bill-of-materials/{{FLAVOUR}}/browser-deps.cdx.json
 
-# Extract strings to-be-localised from the app and installed extensions
+# Extract strings to-be-localised from the app and the path deps (extensions and forks in deps.path), writing each domain back where it is kept: the app's committed `priv/localisation/<domain>.po`, else the extension's own `priv/localisation/<domain>.pot`
 localise-extract:
 	#!/usr/bin/env bash
 	set -euo pipefail
-	shopt -s nullglob
-	AS_UMBRELLA=1 just mix deps.get
-	dir="priv/localisation"
-	build="_build/${MIX_ENV:-dev}/lib"
-	backup=$(mktemp -d)
-	msgs() { grep -c '^msgid ' "$1" || true; }
-	# gettext empties any .pot it finds no messages for, so only hand over domains in this build, and restore anything emptied regardless (`_build` can hold stale dirs from a previously built flavour)
-	cp "$dir"/*.po "$backup/"
-	for f in "$dir"/*.po; do
-		if [ -d "$build/$(basename "$f" .po)" ]; then mv -- "$f" "${f%.po}.pot"; fi
-	done
-	AS_UMBRELLA=1 MIX_OS_DEPS_COMPILE_PARTITION_COUNT=1 just mix gettext.extract
-	for f in "$dir"/*.pot; do mv -- "$f" "${f%.pot}.po"; done
-	for f in "$dir"/*.po; do
-		b="$backup/$(basename "$f")"
-		if [ -f "$b" ] && [ "$(msgs "$f")" -le 1 ] && [ "$(msgs "$b")" -gt 1 ]; then
-			echo "Restoring $(basename "$f") (emptied: not in this flavour)"
-			cp "$b" "$f"
-		fi
-	done
-	rm -rf "$backup"
+	# the sync puts every source in priv/localisation as a <domain>.pot, for gettext to merge into
+	just localise-sync
+	MIX_OS_DEPS_COMPILE_PARTITION_COUNT=1 just mix bonfire.localise.extract
 	rm -rf extensions/bonfire_*/config/current_flavour/assets
-# just mix "bonfire.localise.extract"
+
+# TODO: remove once `localise-extract` above has run for a while: the old umbrella-mode extract, which wrote every domain into the app's priv/localisation
+# localise-extract-umbrella:
+# 	#!/usr/bin/env bash
+# 	set -euo pipefail
+# 	shopt -s nullglob
+# 	AS_UMBRELLA=1 just mix deps.get
+# 	dir="priv/localisation"
+# 	build="_build/${MIX_ENV:-dev}/lib"
+# 	backup=$(mktemp -d)
+# 	msgs() { grep -c '^msgid ' "$1" || true; }
+# 	# gettext empties any .pot it finds no messages for, so only hand over domains in this build, and restore anything emptied regardless (`_build` can hold stale dirs from a previously built flavour)
+# 	cp "$dir"/*.po "$backup/"
+# 	for f in "$dir"/*.po; do
+# 		if [ -d "$build/$(basename "$f" .po)" ]; then mv -- "$f" "${f%.po}.pot"; fi
+# 	done
+# 	AS_UMBRELLA=1 MIX_OS_DEPS_COMPILE_PARTITION_COUNT=1 just mix gettext.extract
+# 	for f in "$dir"/*.pot; do mv -- "$f" "${f%.pot}.po"; done
+# 	# an umbrella root compiles no lib/ of its own, so the app's own strings need a second, non-umbrella pass, with only its own catalogue handed over
+# 	mv -- "$dir/bonfire.po" "$dir/bonfire.pot"
+# 	just mix bonfire.localise.extract_app
+# 	mv -- "$dir/bonfire.pot" "$dir/bonfire.po"
+# 	for f in "$dir"/*.po; do
+# 		b="$backup/$(basename "$f")"
+# 		if [ -f "$b" ] && [ "$(msgs "$f")" -le 1 ] && [ "$(msgs "$b")" -gt 1 ]; then
+# 			echo "Restoring $(basename "$f") (emptied: not in this flavour)"
+# 			cp "$b" "$f"
+# 		fi
+# 	done
+# 	rm -rf "$backup"
+# 	rm -rf extensions/bonfire_*/config/current_flavour/assets
 
 # Ensure transifex client is setup and configured, also updates the config with any new extensions
 @localise-tx-setup:
 	pip uninstall transifex-client || echo "skip cleanup"
 	which tx || brew install transifex-cli || exit "You need to install transifex cli, you can for example use `mise install` or `brew install transifex-cli`"
-	for po_file in priv/localisation/*.po; do resource=$(basename "$po_file" .po); tx add --organization bonfire --project bonfire --resource "$resource" --file-filter "priv/localisation/<lang>/LC_MESSAGES/$resource.po" --type PO "$po_file" || true; done
+	# TODO: remove, extension sources are now only in the app as the `.pot` the sync gathers, see the loop below
+	# for po_file in priv/localisation/*.po; do resource=$(basename "$po_file" .po); tx add --organization bonfire --project bonfire --resource "$resource" --file-filter "priv/localisation/<lang>/LC_MESSAGES/$resource.po" --type PO "$po_file" || true; done
+	just localise-sync
+	# a resource for each domain with strings that has none yet: an existing section is never touched, as another header for the same domain would be a duplicate resource on Transifex
+	for pot_file in priv/localisation/*.pot; do resource=$(basename "$pot_file" .pot); grep -q "^\[o:bonfire:p:bonfire:r:$resource\]" .tx/config && continue; grep -q '^msgid "[^"]' "$pot_file" || continue; tx add --organization bonfire --project bonfire --resource "$resource" --file-filter "priv/localisation/<lang>/LC_MESSAGES/$resource.po" --type PO "$pot_file" || true; done
+	# point the resources of extension domains at the extensions, so a pull writes into each one's own repo
+	just mix bonfire.localise.tx_config
 
+# Pull translations from Transifex into the repo that keeps each domain: the app's own into `priv/localisation`, each path dep's into its own `priv/localisation` (as `.tx/config` says, see `mix bonfire.localise.tx_config`)
 @localise-tx-pull lang='-a':
 	tx pull --minimum-perc 5 -f {{lang}}
-	just localise-prune
+	# TODO: remove, as `localise-sync` now skips blocked locales and those with no translation
+	# just localise-prune
+	just localise-sync
+	# after the sync, so the shares cover what the backend compiles
+	just escript_common localise_coverage
 	just mix deps.compile bonfire_common --force
+
+# Gather the translations that extensions ship (in their `priv/localisation`) into the app's `priv/localisation`, where the Gettext backend compiles them, beside the app's own. Run it after a `.po` changes in an extension (eg. after a `git pull` there), as nothing else notices
+localise-sync:
+	LOCALISE_BLOCKED_LOCALES="{{localise_blocked_locales}}" just mix bonfire.localise.sync
 
 # Locales that ex_cldr/CLDR cannot compile even when translated (no CLDR definition, or known ex_cldr bugs). Keep this list SMALL: only for locales that DO have translations but still break the build. Empty/untranslated locales are handled automatically below and do NOT need to be listed here. TODO: re-enable once fixed in ex_cldr or workaround found: (KeyError) Key :tg not found
 localise_blocked_locales := "co kha kmr la lmo mi nv oc qu sm tg he"
@@ -1856,14 +2393,41 @@ localise-prune:
 		fi
 	done
 
+	# after the pruning, so the shares only cover the locales that stay. Not in CI: the escript needs bonfire_common's mix tasks, and the pull job has no Elixir or deps.
+	if [ -z "${CI:-}" ]; then
+		just escript_common localise_coverage
+	else
+		echo "Skipping localise_coverage in CI"
+	fi
+
 @localise-tx-push:
 	tx push
+
+# Pushes to Transifex the source strings of each resource in .tx/config whose source file is here, and skips the others: a domain kept by an extension the current flavour doesn't have is never gathered by `localise-sync`. Writes to the shared Transifex project
+localise-tx-push-sources:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	resources=""
+	while read -r header source; do
+		id=$(echo "$header" | sed -E 's/^\[o:([^:]+):p:([^:]+):r:([^]]+)\]$/\2.\3/')
+		if [ -f "$source" ]; then resources="$resources $id"; else echo "Skipping $id: $source is not in this flavour"; fi
+	done < <(awk '/^\[o:/ {header=$1} /^source_file/ {print header, $3}' .tx/config)
+	[ -n "$resources" ] || { echo "No resource in .tx/config has its source here" >&2; exit 1; }
+	tx push $resources
+
+# Fails when no `.pot` in priv/localisation has a `#. URLs:` comment, ie. the ui tests ran without the annotator (BONFIRE_POT_URL_BASE set) or it annotated nothing. Run it after the ui suite
+localise-check-annotated:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	annotated=$({ grep -l '^#\. URLs:' priv/localisation/*.pot 2>/dev/null || true; } | wc -l | tr -d ' ')
+	echo "$annotated sources have page URLs"
+	[ "$annotated" -gt 0 ] || { echo "No string was annotated with the pages it rendered on, see the POAnnotator notes in the ui test log" >&2; exit 1; }
 
 # Push translations for a specific language to Transifex, to be used only if editing the .po files locally or using a different tool (pass --replace-edited-strings to override reviewed strings)
 @localise-tx-push-lang-files lang *args='':
 	tx push -t -l {{lang}} -f {{args}}
 
-# @localise-extract-push: localise-extract localise-tx-push
+# @localise-extract-push: localise-extract localise-tx-push
 
 @assets-prepare:
 	-mkdir -p priv/static
@@ -1880,19 +2444,50 @@ localise-prune:
 	-touch forks/*/lib/migrations.ex
 	-touch priv/repo/*
 
-# Generate secrets and append them to .env; copy sonic.cfg template to config/deploy/ if missing
+# Generate secrets and append them to .env; copy the config templates to config/deploy/ if missing
 secrets:
 	#!/usr/bin/env bash
 	set -euo pipefail
 	env_file=$(readlink .env 2>/dev/null || echo .env)
 	just rands >> "$env_file"
-	if [ -f config/deploy/sonic.cfg ]; then
-	  diff -q config/templates/sonic.cfg config/deploy/sonic.cfg >/dev/null 2>&1 || \
-	    echo "WARNING: config/deploy/sonic.cfg differs from config/templates/sonic.cfg — run: diff config/templates/sonic.cfg config/deploy/sonic.cfg"
-	else
-	  cp config/templates/sonic.cfg config/deploy/sonic.cfg
-	fi
+	just _deploy-config sonic.cfg
+	just _deploy-config Caddyfile2
+	just _deploy-config Caddyfile2-https
+	just _deploy-config postgres.conf.tmpl
 	echo "Secrets appended to .env"
+
+# Copy a config template to config/deploy/ if missing. The copy is gitignored and never overwritten without asking: when the template changed since the last check (eg. the [channel.search] -> [search] move in Sonic 1.8), show the changes and ask whether to keep or replace the copy. `.FILE.base` holds the template version of the last check.
+_deploy-config file:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	template="config/templates/{{file}}" copy="config/deploy/{{file}}" base="config/deploy/.{{file}}.base"
+	if [ ! -f "$copy" ]; then
+	  cp "$template" "$copy"
+	  cp "$template" "$base"
+	elif cmp -s "$template" "$copy"; then
+	  cp "$template" "$base"
+	elif [ ! -f "$base" ] || ! cmp -s "$template" "$base"; then
+	  if [ -f "$base" ]; then
+	    echo "$template changed since $copy was last checked:"
+	    diff -u "$base" "$template" || true
+	  else
+	    echo "$copy differs from $template (- your copy, + template):"
+	    diff -u "$copy" "$template" || true
+	  fi
+	  if { exec 3</dev/tty; } 2>/dev/null && read -r -u 3 -p "Keep your copy [k] or replace it with the template, saving yours as $copy.bak [r]? " answer; then
+	    exec 3<&-
+	    if [ "$answer" = r ]; then
+	      cp "$copy" "$copy.bak"
+	      cp "$template" "$copy"
+	      echo "Replaced $copy, yours is in $copy.bak"
+	    else
+	      echo "Kept $copy"
+	    fi
+	    cp "$template" "$base"
+	  else
+	    echo "WARNING: kept $copy unchanged. Run this again in a terminal to choose."
+	  fi
+	fi
 #{{ if MIX_ENV == "prod" { "just rands" } else if WITH_DOCKER=="total" { "just rands" } else { "just mix-secrets" } }}
 
 @rands:
@@ -1920,8 +2515,9 @@ secrets:
 	just dep-check {{name}}
 	{{ if path_exists("forks/"+name)=="true" { "just escript forks/ $name $args" } else {"just escript deps/$name $name $args"} }}
 
+# Rebuilds when the binary is missing or anything under the project's lib/ or its mix.exs is newer. The deps and build go under _build/escripts/, never into the escript's own folder, because bonfire_common compiles every .ex under its lib/ and would pick up the deps' sources (the binary itself lands next to its mix.exs, which is git-ignored).
 @escript path name *args='':
-	cd {{path}}/{{name}}/ && (stat {{name}} || mix escript.build) 
+	cd {{path}}/{{name}}/ && if [ ! -x {{name}} ] || [ -n "$(find lib mix.exs -newer {{name}})" ]; then export MIX_DEPS_PATH={{justfile_directory()}}/_build/escripts/{{name}}/deps MIX_BUILD_PATH={{justfile_directory()}}/_build/escripts/{{name}}/_build; mix deps.get && mix escript.build; fi
 	{{path}}/{{name}}/{{name}} {{args}}
 
 @dep-check name:
@@ -1942,6 +2538,32 @@ secrets:
 nix-db-init: (nix-db "start")
   createdb ${PGDATABASE}
   createuser -dlsw ${PGUSERNAME}
+
+# Bring up the services the nix devShell provides, when WITH_NIX=flake
+nix-services services="db search":
+	@[ "${WITH_NIX:-}" = "flake" ] \
+	  || { echo "WITH_NIX is not 'flake': assuming postgres and meilisearch run elsewhere"; exit 0; }; \
+	  [ -n "${PGDATA:-}" ] && command -v pg_ctl >/dev/null 2>&1 \
+	  || { echo "WITH_NIX=flake but not inside the devShell: run 'nix develop' (or 'direnv allow') first"; exit 0; }; \
+	  for svc in {{services}}; do case "$svc" in db) just _nix-db-up ;; search) just _nix-search-up ;; *) echo "No devShell service for '$svc', skipping" ;; esac; done
+
+_nix-db-up:
+	@pg_ctl -D "$PGDATA" status >/dev/null 2>&1 || just nix-db start
+
+# Start meilisearch in the background, unless something already answers on its port.
+# NOTE: the log goes next to --db-path, not inside it: meilisearch refuses to start on a
+# non-empty data dir that has no VERSION file of its own.
+_nix-search-up:
+	@command -v meilisearch >/dev/null 2>&1 || { echo "No meilisearch in PATH, skipping"; exit 0; }; \
+	  [ "${SEARCH_ADAPTER:-meili}" = "meili" ] || { echo "SEARCH_ADAPTER=${SEARCH_ADAPTER:-} has no devShell service, skipping"; exit 0; }; \
+	  url="${SEARCH_MEILI_INSTANCE:-http://localhost:7700}"; \
+	  curl -fsS -o /dev/null "$url/health" 2>/dev/null && exit 0; \
+	  mkdir -p data/search/dev; \
+	  (nohup meilisearch --db-path data/search/dev --http-addr "${url#http://}" --master-key "$MEILI_MASTER_KEY" --env development >> data/search/meilisearch.log 2>&1 &); \
+	  echo "Started meilisearch on $url (log: data/search/meilisearch.log)"
+
+@nix-search-stop:
+	-pkill -f "meilisearch --db-path data/search/dev"
 
 # to test federation locally you can use `just dev-federate` or `just test-federation-live-DRAGONS`
 # and run this in seperate terminal to start the above tunnel: `just tunnel`

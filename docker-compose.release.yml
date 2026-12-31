@@ -1,24 +1,25 @@
 # A Dockerfile for production/release
 services:
   web:
-    # You can build your own image from the source running: `just rel-build && just rel-tag-latest`
+    # You can build your own image from the source running: `just rel-build && just rel-tag`
     image: ${APP_DOCKER_IMAGE}
     container_name: "bonfire_web"
     restart: always
+    # give the app time to shut down cleanly: on SIGTERM Oban stops fetching jobs and waits up to its `shutdown_grace_period` (default 15s) for running ones to finish, then the endpoint drains LiveView sockets and waits up to Thousand Island's `shutdown_timeout` (default 15s) for HTTP requests. These run one after the other, but the Docker default (10s) force-kills the app first. Keep this above their sum.
+    stop_grace_period: 42s
     logging:
       driver: "json-file"
       options:
         max-size: "10m"
         max-file: "10"
     ports:
-      - "4000:4000" # make sure this is commented in production
+      - "127.0.0.1:4000:4000" # only reachable from this machine; comment it out in production if you do not need it
     env_file:
       - config/prod/.env
     environment:
       - POSTGRES_HOST=db
       - SEARCH_MEILI_INSTANCE=http://search:7700
       - SONIC_HOST=search
-      - SONIC_HOST=${SONIC_HOST:-search}
       - SONIC_PORT=${SONIC_PORT:-1491}
     depends_on:
       - db
@@ -46,7 +47,7 @@ services:
         read_only: true
       - type: bind
         source: ./data/uploads
-        target: /frontend/uploads
+        target: /frontend/data/uploads
   db:
     image: ${DB_DOCKER_IMAGE}
     restart: always
@@ -68,6 +69,8 @@ services:
     environment:
       # System resources
       - NUM_CPU=${NUM_CPU:-}
+      # only used when creating a new database: Postgres's own locale sorts text the same on every image, while the system's differs between Debian and Alpine. Needs Postgres 17+, for an older one set DB_INITDB_ARGS=--encoding=UTF8
+      - POSTGRES_INITDB_ARGS=${DB_INITDB_ARGS:---locale-provider=builtin --builtin-locale=C.UTF-8 --encoding=UTF8}
   search:
     profiles:
       - meili
@@ -85,6 +88,8 @@ services:
       - search
     hostname: search # using same as meili as a sanity to avoid ever running both
     image: valeriansaliou/sonic:v1.8.1
+    env_file:
+      - config/prod/.env
     environment:
       - SONIC_CHANNEL__AUTH_PASSWORD=${SONIC_PASSWORD}
     # ports:

@@ -18,6 +18,21 @@ on:
         description: 'JSON array of flavours to build (e.g. ["social","community"])'
         required: true
         type: string
+      tags_by_flavour:
+        description: 'JSON object of flavour to space-separated tag prefixes (see compute_release_tags.yaml); a flavour listed here uses its own prefixes instead of `tags`'
+        required: false
+        type: string
+        default: '{}'
+      ref:
+        description: 'Git ref or sha to build, e.g. the tag of the version being promoted. Empty builds the commit that triggered the workflow.'
+        required: false
+        type: string
+        default: ''
+      display_version:
+        description: 'Version to build the image under when it is released with a different name than the one in mix.exs (e.g. 1.1.0-rc.1 for a promoted beta). Empty keeps the version in mix.exs.'
+        required: false
+        type: string
+        default: ''
 
 jobs:
   docker:
@@ -31,11 +46,11 @@ jobs:
     permissions: write-all
     env:
       FLAVOUR: ${{ matrix.flavour }}
-      DOCKER_REPO: bonfire
+      # TODO: remove, unused since the tag names come from `just docker-image-names` (APP_DOCKER_REPO in the justfile)
+      # DOCKER_REPO: bonfire
       WITH_AI: "0"
       WITH_LV_NATIVE: "0"
-      WITH_IMAGE_VIX: "0"
-      # ^ TEMP workaround for evision_nif crash on app start
+      WITH_IMAGE_VIX: "1"
       WITH_API_GRAPHQL: "1"
       APPSIGNAL_PUSH_API_KEY: "1"
       MIX_ENV: prod
@@ -43,29 +58,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.ref }}
           fetch-depth: 2 # needed for action-detect-and-tag-new-version
-      - name: Load .tool-versions to env
-        run: |
-          ls -la && chmod +x tool-versions-to-env.sh
-          # Run the script to extract versions and save to output
-          ./tool-versions-to-env.sh 2
-      - name: Set computed env vars
-        run: |
-          # Strip any -otp suffix from ELIXIR_VERSION
-          if [[ "$ELIXIR_VERSION" == *-otp-* ]]; then
-            ELIXIR_VERSION="${ELIXIR_VERSION%%-otp-*}"
-            echo "ELIXIR_VERSION=$ELIXIR_VERSION" >> $GITHUB_ENV
-          fi
-
-          if [ "${{ inputs.arch }}" = "arm32v7" ]; then
-            ERLANG_VERSION_MAJOR="${ERLANG_VERSION%%.*}" # e.g. 27 from 27.3.4
-            export ELIXIR_DOCKER_IMAGE="arm32v7/elixir:${ELIXIR_VERSION}-otp-${ERLANG_VERSION_MAJOR}-alpine"
-            export RUSTLER_BUILD_ALL="true"
-          else
-            export ELIXIR_DOCKER_IMAGE="hexpm/elixir:${ELIXIR_VERSION}-erlang-${ERLANG_VERSION}-alpine-${ALPINE_VERSION}"
-          fi
-          echo "ELIXIR_DOCKER_IMAGE=$ELIXIR_DOCKER_IMAGE" >> $GITHUB_ENV
-          echo "RUSTLER_BUILD_ALL=$RUSTLER_BUILD_ALL" >> $GITHUB_ENV
+      # the commit actually built (not the one that triggered the run, which differs when `ref` is set), recorded on the image so a later promotion can check it is promoting the build it means to
+      - name: Read the built commit
+        id: built_commit
+        run: echo "sha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
+      # from GitHub releases rather than `cargo install`, which compiles just from source
+      - uses: extractions/setup-just@v4
+      # the .tool-versions versions and the image settings computed from them
+      - name: Set the build env
+        env:
+          BUILD_ARCH: ${{ inputs.arch }}
+        run: just docker-build-env "$BUILD_ARCH" >> $GITHUB_ENV
       -
         name: Set up QEMU
         uses: docker/setup-qemu-action@v4
@@ -79,9 +84,6 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       -
-        name: Install tools
-        run: sudo apt-get update -y && sudo apt-get install -y cargo && cargo install just && echo "/github/home/.cargo/bin" >> $GITHUB_PATH
-      -
         name: Configure Git authentication for GitHub
         run: |
           git config --global url."https://${{ secrets.GITHUB_TOKEN }}@github.com/".insteadOf "https://github.com/"
@@ -90,14 +92,16 @@ jobs:
         run: just _clone_flavour_apps && just _config_flavour ${{ env.FLAVOUR }} && just _flavour_install ${{ env.FLAVOUR }} --yes && just flavour_make_symlinks ${{ env.FLAVOUR }} && just _rel-prepare
       - name: Build docker tags list
         id: read_tags
+        env:
+          PREFIXES: ${{ fromJSON(inputs.tags_by_flavour)[matrix.flavour] || inputs.tags }}
+          BUILD_ARCH: ${{ inputs.arch }}
         run: |
-          : > docker_tags.txt
-          for PREFIX in ${{ inputs.tags }}; do
-            echo "bonfirenetworks/${{ env.DOCKER_REPO }}:${PREFIX}-${{ env.FLAVOUR }}-${{ inputs.arch }}" >> docker_tags.txt
-          done
-          TAGS=$(paste -sd, docker_tags.txt)
+          TAGS=$(just docker-image-names "$PREFIXES" "$FLAVOUR" "$BUILD_ARCH" | paste -sd, -)
           echo "DOCKER_TAGS=$TAGS" >> $GITHUB_ENV
           echo "Tags: $TAGS"
+          CACHE_REF=$(just docker-image-names buildcache "$FLAVOUR" "$BUILD_ARCH")
+          echo "DOCKER_CACHE_REF=$CACHE_REF" >> $GITHUB_ENV
+          echo "Cache: $CACHE_REF"
       -
         name: Build & push Docker image
         id: docker_build
@@ -107,8 +111,11 @@ jobs:
           file: Dockerfile.release
           platforms: ${{ inputs.platforms }}
           load: true
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          # TODO: removed, gha cache filled the 10 GB repo limit and evicted test caches
+          # cache-from: type=gha
+          # cache-to: type=gha,mode=max
+          cache-from: type=registry,ref=${{ env.DOCKER_CACHE_REF }}
+          cache-to: type=registry,ref=${{ env.DOCKER_CACHE_REF }},mode=max
           push: true
           build-args: |
             FLAVOUR=${{ env.FLAVOUR }}
@@ -119,6 +126,9 @@ jobs:
             ALPINE_VERSION=${{ env.ALPINE_VERSION }}
             ELIXIR_DOCKER_IMAGE=${{ env.ELIXIR_DOCKER_IMAGE }}
             RUSTLER_BUILD_ALL=${{ env.RUSTLER_BUILD_ALL }}
+            BONFIRE_DISPLAY_VERSION=${{ inputs.display_version }}
+          labels: |
+            org.opencontainers.image.revision=${{ steps.built_commit.outputs.sha }}
           tags: ${{ env.DOCKER_TAGS }}
       - name: Image digest
         run: echo ${{ steps.docker_build.outputs.digest }}

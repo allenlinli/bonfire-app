@@ -18,7 +18,29 @@ no? = ~w(false no none 0)
 # flavour = System.get_env("FLAVOUR", "classic")
 host = System.get_env("HOSTNAME", "localhost")
 server_port = String.to_integer(System.get_env("SERVER_PORT", "4000"))
+
+# the address the web server listens on, eg. 127.0.0.1 behind a reverse proxy, or :: on hosts with only IPv6. When unset, Bandit and Cowboy listen on all IPv4 addresses.
+server_ip =
+  case String.trim(System.get_env("SERVER_IP", "")) do
+    "" ->
+      nil
+
+    ip ->
+      case :inet.parse_address(String.to_charlist(ip)) do
+        {:ok, address} ->
+          address
+
+        {:error, _} ->
+          IO.warn("SERVER_IP=#{ip} is not an IP address, listening on all IPv4 addresses instead")
+          nil
+      end
+  end
+
+listen_ip_option = if server_ip, do: [ip: server_ip], else: []
+
 public_port = String.to_integer(System.get_env("PUBLIC_PORT", "4000"))
+# the scheme visitors use, so the session cookie is only sent over https when it is
+public_scheme = System.get_env("PUBLIC_SCHEME", if(public_port == 443, do: "https", else: "http"))
 test_instance? = System.get_env("TEST_INSTANCE") in yes?
 federate? = test_instance? or System.get_env("FEDERATE") in yes?
 
@@ -43,23 +65,30 @@ EnvSecrets.env_or_file("DATABASE_URL") || EnvSecrets.env_or_file("CLOUDRON_POSTG
 Bonfire.Common.Config.LoadExtensionsConfig.load_configs([Bonfire.RuntimeConfig])
 ##
 
+# in prod a missing secret always raises (builds only compile, which never evaluates this file); in dev and test a placeholder is accepted under CI or MIX_QUIET
+secret_fallback =
+  if config_env() == :prod, do: nil, else: System.get_env("MIX_QUIET") || System.get_env("CI")
+
+# EnvSecrets.env_or_file("SECRET_KEY_BASE") || System.get_env("MIX_QUIET") ||
+#   System.get_env("CI") ||
 secret_key_base =
-  EnvSecrets.env_or_file("SECRET_KEY_BASE") || System.get_env("MIX_QUIET") ||
-    System.get_env("CI") ||
+  EnvSecrets.env_or_file("SECRET_KEY_BASE") || secret_fallback ||
     raise """
     environment variable SECRET_KEY_BASE is missing.
     You can generate one by calling: mix phx.gen.secret
     """
 
+# EnvSecrets.env_or_file("SIGNING_SALT") || System.get_env("MIX_QUIET") || System.get_env("CI") ||
 signing_salt =
-  EnvSecrets.env_or_file("SIGNING_SALT") || System.get_env("MIX_QUIET") || System.get_env("CI") ||
+  EnvSecrets.env_or_file("SIGNING_SALT") || secret_fallback ||
     raise """
     environment variable SIGNING_SALT is missing.
     """
 
+# EnvSecrets.env_or_file("ENCRYPTION_SALT") || System.get_env("MIX_QUIET") ||
+#   System.get_env("CI") ||
 encryption_salt =
-  EnvSecrets.env_or_file("ENCRYPTION_SALT") || System.get_env("MIX_QUIET") ||
-    System.get_env("CI") ||
+  EnvSecrets.env_or_file("ENCRYPTION_SALT") || secret_fallback ||
     raise """
     environment variable ENCRYPTION_SALT is missing.
     """
@@ -73,6 +102,18 @@ config :bonfire,
   host: host,
   default_cache_hours: String.to_integer(System.get_env("BONFIRE_CACHE_HOURS", "3")),
   app_name: System.get_env("APP_NAME", "Bonfire"),
+  # set on an image that was only re-tagged to a new stage, which cannot be rebuilt with the version compiled in
+  app_version:
+    (case System.get_env("BONFIRE_DISPLAY_VERSION") do
+       version when version in [nil, ""] -> nil
+       version -> version
+     end),
+  # the image tag the operator follows (eg. `latest-beta`, as set in the Co-op Cloud recipe), for the update notice: see Bonfire.Common.ReleaseCheck.release_stage/0
+  release_tag:
+    (case System.get_env("APP_VERSION") do
+       tag when tag in [nil, ""] -> nil
+       tag -> tag
+     end),
   ap_base_path: System.get_env("AP_BASE_PATH", "/pub"),
   # github_app_client_id: System.get_env("GITHUB_APP_CLIENT_ID", "Iv1.8d612e6e5a2149c9"),
   github_token: EnvSecrets.env_or_file("GITHUB_TOKEN"),
@@ -91,8 +132,17 @@ end
 
 phx_server = System.get_env("PHX_SERVER")
 plug_server = System.get_env("PLUG_SERVER")
-use_cowboy? = plug_server == "cowboy"
-use_socket_file? = plug_server == "cowboy_socket"
+
+# Bandit is the default. Cowboy is only available when PLUG_SERVER was also cowboy or cowboy_socket at build time, which compiles it in and sets its options in config.exs. Any other value switches back to Bandit.
+want_cowboy? = plug_server in ["cowboy", "cowboy_socket"]
+cowboy_compiled? = Code.ensure_loaded?(Plug.Cowboy)
+
+if want_cowboy? and not cowboy_compiled?,
+  do: IO.warn("PLUG_SERVER=#{plug_server} but Cowboy wasn't compiled in, using Bandit instead")
+
+use_cowboy? = want_cowboy? and cowboy_compiled?
+
+use_socket_file? = use_cowboy? and plug_server == "cowboy_socket"
 socket_file_path = System.get_env("SOCKET_FILE_PATH", "/tmp/bonfire_socket")
 phx_compress? = System.get_env("PHX_COMPRESS_HTTP") not in no?
 
@@ -118,26 +168,33 @@ http_options =
       ]
 
     use_cowboy? ->
-      [
-        # only bind the app to localhost when serving behind a proxy
-        # ip: (if public_port != server_port, do: {127, 0, 0, 1}),
-        port: server_port,
-        compress: phx_compress?,
-        transport_options: [
-          max_connections: 16_384,
-          socket_opts: [:inet6]
+      listen_ip_option ++
+        [
+          port: server_port,
+          compress: phx_compress?
         ]
-      ]
 
     true ->
       # for bandit
-      [
-        port: server_port,
-        http_options: [
-          compress: phx_compress?
-        ]
-      ]
+      listen_ip_option ++
+        [
+          port: server_port,
+          http_options: [
+            compress: phx_compress?
+          ]
+        ] ++
+        if(config_env() == :dev,
+          do: [http_1_options: [max_requests: 1]],
+          else: []
+        )
   end
+
+# the Cowboy options from config.exs, which the endpoint config below deep-merges with http_options
+if use_cowboy?,
+  do:
+    config(:bonfire, Bonfire.Web.Endpoint,
+      http: Application.get_env(:bonfire, :cowboy_http_options, [])
+    )
 
 config :bonfire, Bonfire.Web.Endpoint,
   server:
@@ -145,7 +202,8 @@ config :bonfire, Bonfire.Web.Endpoint,
       (config_env() != :test or test_instance? or phx_server in yes?),
   url: [
     host: host,
-    port: public_port
+    port: public_port,
+    scheme: public_scheme
   ],
   check_origin: hosts,
   # check_origin: false,
@@ -164,26 +222,53 @@ config :bonfire, Bonfire.Web.Endpoint,
     hibernate_after: String.to_integer(System.get_env("LV_HIBERNATE_AFTER", "7000"))
   ]
 
-if test_instance? do
-  test_instance_hostname = System.get_env("TEST_INSTANCE_HOSTNAME", "localhost")
+test_instance_hosts =
+  if test_instance? do
+    test_instance_hostname = System.get_env("TEST_INSTANCE_HOSTNAME", "localhost")
 
-  test_instance_server_port =
-    String.to_integer(System.get_env("TEST_INSTANCE_SERVER_PORT", "4002"))
+    test_instance_server_port =
+      String.to_integer(System.get_env("TEST_INSTANCE_SERVER_PORT", "4002"))
 
-  config :bonfire, Bonfire.Web.FakeRemoteEndpoint,
-    url: [
-      host: test_instance_hostname,
-      port:
-        if(test_instance_hostname != "localhost",
-          do: public_port,
-          else: test_instance_server_port
-        )
-    ],
-    http: [
-      port: test_instance_server_port
-    ],
-    secret_key_base: secret_key_base
-end
+    # a hostname other than localhost is assumed to be behind a tunnel or proxy on PUBLIC_PORT, unless TEST_INSTANCE_URL_PORT says otherwise (e.g. for a hostsfile name pointing at this machine)
+    test_instance_url_port =
+      case System.get_env("TEST_INSTANCE_URL_PORT") do
+        port when is_binary(port) and port != "" ->
+          String.to_integer(port)
+
+        _ ->
+          if(test_instance_hostname != "localhost",
+            do: public_port,
+            else: test_instance_server_port
+          )
+      end
+
+    config :bonfire, Bonfire.Web.FakeRemoteEndpoint,
+      url: [
+        host: test_instance_hostname,
+        port: test_instance_url_port
+      ],
+      http: [
+        port: test_instance_server_port
+      ],
+      secret_key_base: secret_key_base
+
+    # the two local instances fetch from each other
+    ["#{host}:#{public_port}", "#{test_instance_hostname}:#{test_instance_url_port}"]
+  else
+    []
+  end
+
+# `host:port` entries that outgoing requests may reach even though they resolve to a private or loopback address (requests to those are otherwise refused, to prevent SSRF), e.g. other instances in a local multi-instance setup. Never a whole host, so allowing one local instance doesn't open every other service on that machine.
+ssrf_allow_hosts =
+  test_instance_hosts ++
+    (System.get_env("SSRF_ALLOW_HOSTS", "")
+     |> String.split(",", trim: true)
+     |> Enum.map(&String.trim/1))
+
+config :faviconic, ssrf_allow_hosts: ssrf_allow_hosts
+config :unfurl, ssrf_allow_hosts: ssrf_allow_hosts
+config :bonfire_common, ssrf_allow_hosts: ssrf_allow_hosts
+config :activity_pub, ssrf_allow_hosts: ssrf_allow_hosts
 
 # HTTP client(s) configuration
 
@@ -234,7 +319,19 @@ config :bonfire, :finch_pools, finch_pools
 
 if config_env() != :test or federate? do
   config :tesla, :adapter, {Tesla.Adapter.Finch, name: Bonfire.Finch, pools: finch_pools}
+
+  # link unfurling stops reading a page at its size limit (`config :unfurl, max_body_bytes`, 10 MB by default), which `Tesla.Adapter.Finch` cannot do
+  config :tesla, Unfurl.Fetcher,
+    adapter: {Bonfire.Common.HTTP.CappedFinch, name: Bonfire.Finch, pools: finch_pools}
 end
+
+# the most of a response body that our HTTP clients read before giving up (fetching remote posts, link previews, media by URL), in bytes
+http_max_body_bytes =
+  String.to_integer(System.get_env("HTTP_MAX_BODY_BYTES", "#{10 * 1024 * 1024}"))
+
+config :bonfire_common, :http, max_body_bytes: http_max_body_bytes
+config :activity_pub, :http, max_body_bytes: http_max_body_bytes
+config :unfurl, max_body_bytes: http_max_body_bytes
 
 oban_notifier =
   case System.get_env("OBAN_NOTIFIER", "postgres") do
@@ -253,6 +350,14 @@ oban_stage_interval = System.get_env("OBAN_STAGE_INTERVAL_MS", "30000") |> Strin
 # average ms a producer waits before fetching more jobs after a trigger; jitter applies (0-2x actual)
 oban_dispatch_cooldown = System.get_env("OBAN_DISPATCH_COOLDOWN_MS", "5") |> String.to_integer()
 
+# jobs still executing after this many minutes are rescued and may run twice, so set it above your longest job
+oban_rescue_after =
+  to_timeout(minute: String.to_integer(System.get_env("OBAN_RESCUE_AFTER_MINUTES", "60")))
+
+# finished jobs are kept this many hours, at least 72 (or 74 to be safe): a unique job only stays unique while its row exists, and payment gateways resend a notification for up to 3 days
+oban_prune_after =
+  to_timeout(hour: max(String.to_integer(System.get_env("OBAN_PRUNE_AFTER_HOURS", "74")), 74))
+
 # Set OBAN_TESTING=inline to run jobs synchronously on insert (useful for e2e tests — makes federation between servers effectively instant so tests don't need to poll and wait).
 # Set to "manual" to disable automatic job execution entirely (useful for unit tests).
 oban_testing =
@@ -261,6 +366,23 @@ oban_testing =
     "manual" -> [testing: :manual]
     _ -> []
   end
+
+# which queues each tab of the Federation Status page lists, and which the throughput settings group as federation: a new queue joins a group here, next to its own line below
+config :bonfire_common, Bonfire.Common.ObanPresets,
+  queue_type_groups: [
+    federation: [
+      :federator_incoming_mentions,
+      :federator_incoming,
+      :federator_incoming_follows,
+      :federator_incoming_unverified,
+      :federator_outgoing,
+      :remote_fetcher,
+      :remote_media,
+      # deleting one's profile, account or some of one's data, shown next to the deliveries it causes
+      :deletion
+    ],
+    import: [:import, :video_transcode, :fetch_open_science]
+  ]
 
 config :bonfire, Oban,
   notifier: oban_notifier,
@@ -286,16 +408,20 @@ config :bonfire, Oban,
     # boost_activities: 1,
     fetch_open_science: String.to_integer(System.get_env("QUEUE_SIZE_OPEN_SCIENCE_FETCH", "1")),
     ghost_webhooks: String.to_integer(System.get_env("QUEUE_SIZE_GHOST_WEBHOOKS", "2")),
+    # Stripe's events (Bonfire.Payments.Stripe.Workers.WebhookWorker)
+    payments_webhooks: String.to_integer(System.get_env("QUEUE_SIZE_PAYMENTS_WEBHOOKS", "2")),
     # batched Meilisearch indexing flush (Bonfire.Search.Workers.IndexWorker);
     search_index: String.to_integer(System.get_env("QUEUE_SIZE_SEARCH_INDEX", "1")),
     # generic one-off future tasks any extension can schedule
-    scheduled: String.to_integer(System.get_env("QUEUE_SIZE_SCHEDULED", "1"))
+    scheduled: String.to_integer(System.get_env("QUEUE_SIZE_SCHEDULED", "1")),
+    # stores the file of a remote attachment on its row (Bonfire.Files.RemoteMediaWorker)
+    remote_media: String.to_integer(System.get_env("QUEUE_SIZE_REMOTE_MEDIA", "1"))
   ],
   plugins: [
-    # delete job history after 6 hours
-    {Oban.Plugins.Pruner, max_age: 60 * 60 * 6},
+    # delete job history after `OBAN_PRUNE_AFTER_HOURS` (in seconds here)
+    {Oban.Plugins.Pruner, max_age: div(oban_prune_after, 1000)},
     # rescue orphaned jobs
-    {Oban.Plugins.Lifeline, rescue_after: :timer.minutes(60)},
+    {Oban.Plugins.Lifeline, rescue_after: oban_rescue_after},
     {Oban.Plugins.Cron,
      crontab:
        [
@@ -318,13 +444,29 @@ config :bonfire, Oban,
          else
            IO.puts("Open science extension is not enabled")
            []
+         end ++
+         if Bonfire.Common.Extend.extension_enabled?(:bonfire_gatherings) do
+           [
+             # events that ended long ago leave the search index
+             {"@daily", Bonfire.Gatherings.Workers.UnindexEnded, max_attempts: 1},
+             # and the day's ended events leave the upcoming events embed
+             {"@daily", Bonfire.Gatherings.Workers.BustUpcomingEmbed, max_attempts: 1}
+           ]
+         else
+           []
+         end ++
+         if Bonfire.Common.Extend.extension_enabled?(:bonfire_social) do
+           # restarts the wake-up of the links kept in sync (`Bonfire.Social.Import.SubscriptionsTick`) if its chain was lost
+           [{"@daily", Bonfire.Social.Import.SubscriptionsTick, max_attempts: 1}]
+         else
+           []
+         end ++
+         if Bonfire.Common.Extend.extension_enabled?(:bonfire_wordpress) do
+           # posts gone from an imported WordPress site are hidden, checked as often as `[:bonfire_wordpress, :removal_check_every]` says (a day by default)
+           [{"@hourly", Bonfire.WordPress.RemovalCheck, max_attempts: 1}]
+         else
+           []
          end}
-    # ++
-    # if Bonfire.Common.Extend.module_enabled?(Bonfire.Social.TrendingLinksCacheWorker) do
-    #   [{"@hourly", Bonfire.Social.TrendingLinksCacheWorker, max_attempts: 1}]
-    # else
-    #   []
-    # end
   ]
 
 config :activity_pub, :oban_queues,
@@ -352,31 +494,32 @@ config :activity_pub, ActivityPub.Federator.HTTP.RateLimit,
   scale_ms: String.to_integer(System.get_env("AP_RATELIMIT_PER_MS", "10000")),
   limit: String.to_integer(System.get_env("AP_RATELIMIT_NUM", "20"))
 
-case System.get_env("GRAPH_DB_URL") do
-  nil ->
-    nil
-
-  url ->
-    pool_size =
-      case System.get_env("POOL_SIZE") do
-        pool when is_binary(pool) and pool not in ["", "0"] ->
-          String.to_integer(pool)
-
-        # default to twice the number of CPU cores
-        _ ->
-          System.schedulers_online() * 2
-      end
-
-    # config :bolt_sips, Bolt,
-    #   url: url,
-    #   basic_auth: [username: "memgraph", password: "memgraph"],
-    #   pool_size: pool_size
-
-    config :boltx, Bolt,
-      uri: url,
-      auth: [username: "memgraph", password: "memgraph"],
-      pool_size: pool_size
-end
+# TODO: delete, nothing reads `config :boltx, Bolt`: bonfire_social_graph configures the graph DB pool itself under `:boltx, Boltx` in its `runtime_config.exs`
+# case System.get_env("GRAPH_DB_URL") do
+#   nil ->
+#     nil
+#
+#   url ->
+#     pool_size =
+#       case System.get_env("POOL_SIZE") do
+#         pool when is_binary(pool) and pool not in ["", "0"] ->
+#           String.to_integer(pool)
+#
+#         # default to twice the number of CPU cores
+#         _ ->
+#           System.schedulers_online() * 2
+#       end
+#
+#     # config :bolt_sips, Bolt,
+#     #   url: url,
+#     #   basic_auth: [username: "memgraph", password: "memgraph"],
+#     #   pool_size: pool_size
+#
+#     config :boltx, Bolt,
+#       uri: url,
+#       auth: [username: "memgraph", password: "memgraph"],
+#       pool_size: pool_size
+# end
 
 if (config_env() == :prod or System.get_env("OTEL_ENABLED") in yes?) and
      (System.get_env("OTEL_EXPORTER_OTLP_ENDPOINT") ||
@@ -453,50 +596,59 @@ end
 
 # Error reporting
 
-case System.get_env("SENTRY_DSN", "") do
-  "" ->
-    config :sentry, modularity: :disabled
+# the `sentry` dep is only included in dev and prod
+if config_env() != :test do
+  case System.get_env("SENTRY_DSN", "") do
+    "" ->
+      config :sentry, modularity: :disabled
 
-  dsn ->
-    IO.puts("NOTE: errors will be reported to Sentry.")
+    dsn ->
+      IO.puts("NOTE: errors will be reported to Sentry.")
 
-    config :sentry,
-      dsn: dsn,
-      integrations: [
-        oban: [
-          capture_errors: true,
-          cron: [enabled: true]
+      config :sentry,
+        dsn: dsn,
+        integrations: [
+          oban: [
+            capture_errors: true,
+            should_report_error_callback: &Bonfire.Common.Errors.sentry_report_oban_error?/2,
+            cron: [enabled: true]
+          ],
+          # a telemetry handler that raises is detached until a restart, and its failure log reaches Sentry without the handler's id or stacktrace: this reports it with both
+          telemetry: [report_handler_failures: true]
         ]
-      ]
 
-    if System.get_env("SENTRY_NAME") do
-      config :sentry, server_name: System.get_env("SENTRY_NAME")
-    end
+      if System.get_env("SENTRY_NAME") do
+        config :sentry, server_name: System.get_env("SENTRY_NAME")
+      end
+  end
+
+  config :sentry,
+    source_code_exclude_patterns: [
+      ~r/\/flavours\//,
+      ~r/\/extensions\//,
+      ~r/\/deps\//,
+      ~r/\/_build\//,
+      ~r/\/priv\//,
+      ~r/\/test\//
+    ]
 end
 
-config :sentry,
-  source_code_exclude_patterns: [
-    ~r/\/flavours\//,
-    ~r/\/extensions\//,
-    ~r/\/deps\//,
-    ~r/\/_build\//,
-    ~r/\/priv\//,
-    ~r/\/test\//
-  ]
+# the `appsignal` dep is only included when an API key is set at build time
+if :code.lib_dir(:appsignal) != {:error, :bad_name} do
+  case EnvSecrets.env_or_file("APPSIGNAL_PUSH_API_KEY", "") do
+    "" ->
+      config :appsignal, :config, active: false
 
-case EnvSecrets.env_or_file("APPSIGNAL_PUSH_API_KEY", "") do
-  "" ->
-    config :appsignal, :config, active: false
+    api_key ->
+      IO.puts("NOTE: errors and performance metrics will be reported to AppSignal.")
 
-  api_key ->
-    IO.puts("NOTE: errors and performance metrics will be reported to AppSignal.")
-
-    config :appsignal, :config,
-      otp_app: :bonfire,
-      name: System.get_env("APPSIGNAL_APP_NAME", "bonfire"),
-      push_api_key: api_key,
-      env: config_env(),
-      active: true
+      config :appsignal, :config,
+        otp_app: :bonfire,
+        name: System.get_env("APPSIGNAL_APP_NAME", "bonfire"),
+        push_api_key: api_key,
+        env: config_env(),
+        active: true
+  end
 end
 
 config :untangle,

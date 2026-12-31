@@ -19,8 +19,31 @@ locales =
 
 config :bonfire_common,
   otp_app: :bonfire,
-  localisation_path: "priv/localisation",
+  app_module: Bonfire.Application,
+  # absolute, as the Gettext backend compiles from bonfire_common's own dir, which holds bonfire_common's own catalogues
+  localisation_path: Path.expand("../priv/localisation", __DIR__),
   ecto_repos: [Bonfire.Common.Repo]
+
+# Sizing of the Cachex stores from the RAM of the instance (see `Bonfire.Common.Cache.caps_for_ram/2`, which states how rough this is).
+# `ram_share`: the part of the RAM the caches may use.
+# `caps`: the entry cap of each store at the reference size, which is also the cap when the RAM is not known.
+# `entry_bytes`: the average size of an entry of each store (`:erlang.external_size/1`, first 200 entries, measured once on one instance); re-measure on your own instance if its content differs a lot.
+config :bonfire_common, Bonfire.Common.Cache,
+  ram_share: 0.05,
+  caps: %{
+    bonfire_cache: 2_500,
+    ap_actor_cache: 20_000,
+    ap_object_cache: 2_500,
+    ap_host_cache: 2_500,
+    ap_context_cache: 2_500
+  },
+  entry_bytes: %{
+    bonfire_cache: 200,
+    ap_actor_cache: 4_500,
+    ap_object_cache: 3_000,
+    ap_host_cache: 80,
+    ap_context_cache: 250
+  }
 
 # internationalisation
 config :bonfire_common, Bonfire.Common.Localise.Cldr,
@@ -47,6 +70,33 @@ config :bonfire_common, Bonfire.Common.Localise.Cldr,
   force_locale_download: Mix.env() == :prod,
   generate_docs: true
 
+# structs that hold one value, which `Bonfire.Common.Enums.nested_structs_to_maps/1` keeps as they are (read at compile time); geometries keep their own JSON encoder, which writes GeoJSON
+config :bonfire_common, Bonfire.Common.Enums,
+  value_structs: [
+    DateTime,
+    NaiveDateTime,
+    Date,
+    Time,
+    Decimal,
+    Geo.Point,
+    Geo.PointZ,
+    Geo.PointM,
+    Geo.PointZM,
+    Geo.LineString,
+    Geo.LineStringM,
+    Geo.LineStringZ,
+    Geo.LineStringZM,
+    Geo.Polygon,
+    Geo.PolygonZ,
+    Geo.MultiPoint,
+    Geo.MultiPointZ,
+    Geo.MultiLineString,
+    Geo.MultiLineStringZ,
+    Geo.MultiPolygon,
+    Geo.MultiPolygonZ,
+    Geo.GeometryCollection
+  ]
+
 config :ex_cldr_units,
   default_backend: Bonfire.Common.Localise.Cldr
 
@@ -72,17 +122,32 @@ config :bonfire_common, Bonfire.Common.Repo,
   log: false,
   stacktrace: true
 
-config :sql,
-  pools: [
-    default: %{
-      username: pg_username,
-      password: pg_pw,
-      hostname: pg_host,
-      database: database,
-      adapter: SQL.Adapters.Postgres,
-      repo: Bonfire.Common.Repo,
-      ssl: false
-    }
-  ]
+if Map.has_key?(Mix.Project.deps_paths(), :sql) do
+  config :sql,
+    pools: [
+      default: %{
+        username: pg_username,
+        password: pg_pw,
+        hostname: pg_host,
+        database: database,
+        adapter: SQL.Adapters.Postgres,
+        repo: Bonfire.Common.Repo,
+        ssl: false
+      }
+    ]
+end
 
 config :rustler_precompiled, force_build_all: System.get_env("RUSTLER_BUILD_ALL") in ["true", "1"]
+
+# `os_mon` raises the OTP alarms that `Bonfire.Common.Telemetry.SystemMonitor` logs and emails: a disk at 85% or more (checked every 60 minutes), the memory used high (every 15 minutes). The CPU check is off, since `Bonfire.Common.Overload` watches the run queue instead
+config :os_mon,
+  disk_space_check_interval: 60,
+  memory_check_interval: 15,
+  disk_almost_full_threshold: 0.85,
+  start_cpu_sup: false
+
+# a watched disk sets a `disk_low` alarm (logged and emailed by `Bonfire.Common.Telemetry.SystemMonitor`) when its free space is under the smaller of `min_free_gb` and `min_free_percent` of its size; the disks watched are the ones holding `paths`
+config :bonfire_common, Bonfire.Common.Telemetry.DiskSpace,
+  min_free_gb: 10,
+  min_free_percent: 10,
+  paths: ["data/uploads", "/"]

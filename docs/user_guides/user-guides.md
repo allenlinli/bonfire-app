@@ -21,6 +21,7 @@ Welcome to the Bonfire user documentation! These guides are designed to help you
 - [Custom Feeds & Filters](./custom-feeds.md)
 - [Circles as Shared Lists](./shared-circles.md)
 - [Messaging](./messages.md)
+- [Events](./events.md)
 - [Search](./searching.md)
 - [Notifications](./notifications.md)
 - [Settings & Customizing your Experience](./settings-customisation.md)
@@ -39,10 +40,13 @@ Welcome to the Bonfire user documentation! These guides are designed to help you
 ## Advanced
 
 - [Remote Interactions and the Fediverse](./remote-interactions.md)
+- [Comments on your website (the Telling)](./embedded-comments.md)
+- [Widgets on your website](./embedded-widgets.md)
 - [Bonfire Extensions/Plugins](./extensions.md)
-- [Running Your Own Instance](./running-your-own.md)
+- [Running Your Own Instance](https://bonfirenetworks.org/self-hosting/)
 - [Moderator Tools](./moderator-tools.md)
 - [Admin Tools](./admin-tools.md)
+- [Code of Conduct, Privacy Policy & Community Rules](./instance-policies.md)
 
 ---
 

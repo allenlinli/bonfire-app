@@ -11,10 +11,18 @@ on:
         required: false
         type: string
         default: ''
+      flavour_release_stage:
+        description: 'JSON object of each flavour to the highest release stage (alpha, beta, rc or stable) whose latest-* tags it gets (see flavours.yaml)'
+        required: false
+        type: string
+        default: '{}'
     outputs:
       tag_suffixes:
         description: 'Space-separated list of latest-* tag suffixes applicable to this version'
         value: ${{ jobs.compute.outputs.tag_suffixes }}
+      tags_by_flavour:
+        description: 'JSON object of each flavour to its space-separated tag prefixes: the latest-* suffixes up to the lower of the version stage and the flavour stage, plus the version itself'
+        value: ${{ jobs.compute.outputs.tags_by_flavour }}
       prerelease:
         description: 'Whether this version is a prerelease (true unless it is a stable version)'
         value: ${{ jobs.compute.outputs.prerelease }}
@@ -23,30 +31,16 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       tag_suffixes: ${{ steps.compute.outputs.tag_suffixes }}
+      tags_by_flavour: ${{ steps.compute.outputs.tags_by_flavour }}
       prerelease: ${{ steps.compute.outputs.prerelease }}
     steps:
+      - uses: actions/checkout@v7
+      - uses: extractions/setup-just@v4
+      # the logic is in `just release-tags`, so it can be checked locally
       - name: Compute tag suffixes and prerelease flag
         id: compute
-        run: |
-          VERSION="${{ inputs.version }}"
-          TAGS=()
-          if [[ "$VERSION" =~ -rc ]]; then
-            TAGS+=(latest-rc latest-beta latest-alpha)
-            PRERELEASE=true
-          elif [[ "$VERSION" =~ -beta ]]; then
-            TAGS+=(latest-beta latest-alpha)
-            PRERELEASE=true
-          elif [[ "$VERSION" =~ -alpha ]]; then
-            TAGS+=(latest-alpha)
-            PRERELEASE=true
-          else
-            TAGS+=(latest latest-rc latest-beta latest-alpha)
-            PRERELEASE=false
-          fi
-          # Prepend any always-on extra suffixes (e.g. "unstable" -> "latest-unstable")
-          for EXTRA in ${{ inputs.extra_suffixes }}; do
-            TAGS=("latest-${EXTRA}" "${TAGS[@]}")
-          done
-          echo "tag_suffixes=${TAGS[*]}" >> $GITHUB_OUTPUT
-          echo "prerelease=${PRERELEASE}" >> $GITHUB_OUTPUT
-          echo "Computed tag_suffixes='${TAGS[*]}' prerelease='${PRERELEASE}' for version '$VERSION'"
+        env:
+          VERSION: ${{ inputs.version }}
+          FLAVOUR_RELEASE_STAGE: ${{ inputs.flavour_release_stage }}
+          EXTRA_SUFFIXES: ${{ inputs.extra_suffixes }}
+        run: just release-tags "$VERSION" "$FLAVOUR_RELEASE_STAGE" "$EXTRA_SUFFIXES" >> $GITHUB_OUTPUT

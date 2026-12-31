@@ -15,13 +15,22 @@ ARG WITH_IMAGE_VIX
 ARG WITH_API_GRAPHQL
 ARG RUSTLER_BUILD_ALL
 
-# necessary utils + dependencies 
+# where deps-alpine-build.sh installs Rust via rustup (outside $HOME, which changes below)
+ENV CARGO_HOME=/usr/local/cargo RUSTUP_HOME=/usr/local/rustup PATH=/usr/local/cargo/bin:$PATH
+
+# necessary utils + dependencies
 COPY --link deps-alpine.sh ./
 COPY --link deps-alpine-build.sh ./
 RUN chmod +x ./*.sh
 RUN sh deps-alpine-build.sh
 
-# RUN apk --update add tar curl git rust cargo npm yarn bash make gcc libc-dev openssl-dev 
+# svg_sanitizer only ships precompiled NIFs for glibc, so build it from source on Alpine (musl)
+ENV SVG_SANITIZER_BUILD=1
+# Rust musl targets default to static CRT, which can't produce the cdylib a NIF needs (rust-lang/rust#59302). decent sets this in its own .cargo/config.toml, svg_sanitizer's hex package doesn't ship one.
+ENV CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_RUSTFLAGS="-C target-feature=-crt-static" \
+    CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_RUSTFLAGS="-C target-feature=-crt-static"
+
+# RUN apk --update add tar curl git rust cargo npm yarn bash make gcc libc-dev openssl-dev
 
 ENV HOME=/opt/app/ TERM=xterm MIX_ENV=prod FLAVOUR_PATH=./ WITH_AI=$WITH_AI WITH_IMAGE_VIX=$WITH_IMAGE_VIX WITH_API_GRAPHQL=$WITH_API_GRAPHQL RUSTLER_BUILD_ALL=$RUSTLER_BUILD_ALL
 # XLA_BUILD=true
@@ -148,6 +157,9 @@ RUN MIX_ENV=prod mix deps.compile --include-children needle_uid needle_ulid 
 
 COPY --parents --link priv/extras ./
 
+# gather the translations each extension ships (in its own `priv/localisation`) into the app's, which the Gettext backend compiles from
+RUN MIX_ENV=prod mix bonfire.localise.sync
+
 # compile app (needs to be before building assets so it includes Surface hooks & component CSS)
 RUN MIX_ENV=prod mix compile
 
@@ -186,11 +198,7 @@ RUN mkdir -p /opt/build/deps/bonfire_ui_common/assets/node_modules && \
 RUN cd /opt/build/deps/bonfire_ui_common/assets && yarn && yarn build
 
 # Then each extension builds its own bundles, the way `just _rel-compile-assets` does outside Docker.
-# Without this, anything with its own `build.ext` (the console terminal, milkdown, the emoji picker)
-# is simply never built here and 404s at runtime.
-# bash because each flavour's deps.js.sh declares `#!/usr/bin/env bash` and alpine ships only busybox. Their bodies happen to be POSIX today, but they live in several separate repos, so relying on that could break 
-# corepack because an extension may declare `packageManager: yarn@4.x` without vendoring a yarn
-# release (bonfire_editor_milkdown does), and the image's global yarn 1 refuses to run there at all
+# Without this, anything with its own `build.ext` (the console terminal, milkdown, the emoji picker) is simply never built here and 404s at runtime. bash because each flavour's deps.js.sh declares `#!/usr/bin/env bash` and alpine ships only busybox. Their bodies happen to be POSIX today, but they live in several separate repos, so relying on that could break corepack because an extension may declare `packageManager: yarn@4.x` without vendoring a yarn release (bonfire_editor_milkdown does), and the image's global yarn 1 refuses to run there at all
 RUN apk add --no-cache bash && corepack enable
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 COPY --from=builder /opt/app/js-deps-get.sh /opt/build/js-deps-get.sh
@@ -232,6 +240,9 @@ RUN ls -la priv/static/assets
 
 RUN tar --exclude=*.env --exclude=.git --exclude=node_modules --exclude=priv/static/source.tar.gz  --exclude=priv/static/data --exclude=*/*/assets/static/data --exclude=deps/*/cache -czvf priv/static/source.tar.gz lib deps apps extensions forks config docs priv/repo priv/static mix.exs mix.lock LICENSES || echo "Could not prepare code archive"
 
+# Set when a release is promoted under a new name (beta to rc, see release-promote.yaml): rel/env.sh.eex writes it into the release, and the app reports it instead of the version in mix.exs. Declared here, right before the only step that reads it, so the cached steps above stay valid.
+ARG BONFIRE_DISPLAY_VERSION
+
 # build final OTP release
 RUN MIX_ENV=prod CI=1 mix release
 
@@ -239,7 +250,7 @@ RUN MIX_ENV=prod CI=1 mix release
 # From this line onwards, we're in a new image, which will be the image used in production
 FROM alpine:${ALPINE_VERSION}
 
-ENV APP_REVISION=${APP_VSN}-${APP_BUILD} 
+ENV APP_REVISION=${APP_VSN}-${APP_BUILD}
 
 WORKDIR /opt/app
 

@@ -102,10 +102,17 @@ if not Code.ensure_loaded?(Mess) do
         [{:some_dep, "~> 1.0"}]
     """
     def deps_packages(packages, extra_deps, opts) do
-      (Enum.flat_map(packages, &dep_spec(&1, opts)) ++ extra_deps)
+      # path beats git beats hex whichever source file lists them, so that eg. a git dep in the base flavour overrides a hex version in the current flavour (stable sort, so among deps of the same kind the earlier source still wins)
+      ((packages
+        |> Enum.sort_by(&kind_rank(&1[:kind]))
+        |> Enum.flat_map(&dep_spec(&1, opts))) ++ extra_deps)
       |> deps_uniq(opts)
       |> maybe_filter_umbrella(opts)
     end
+
+    defp kind_rank(:path), do: 0
+    defp kind_rank(:git), do: 1
+    defp kind_rank(_), do: 2
 
     @doc """
     Filters out nil values and ensures unique dependencies.
@@ -229,7 +236,7 @@ if not Code.ensure_loaded?(Mess) do
     def read_umbrella(opts) do
       config_dir = opts[:config_dir] || "../../config/"
       path = "#{config_dir}deps.path"
-      ext_path = Bonfire.Mixer.forks_path()
+      # ext_path = Bonfire.Mixer.forks_path()
 
       opts =
         opts
@@ -248,7 +255,7 @@ if not Code.ensure_loaded?(Mess) do
           #    dep
           # end || []
         end)
-        |> IO.inspect(label: "dep_specs")
+        # |> IO.inspect(label: "dep_specs")
         |> maybe_filter_umbrella(opts)
 
         # |> Enum.reject(&is_nil/1)
@@ -266,7 +273,8 @@ if not Code.ensure_loaded?(Mess) do
          (read_umbrella(opts)
           |> Keyword.keys()))
       |> Enum.uniq()
-      |> IO.inspect(label: "umbrella apps for #{inspect(opts)}")
+
+      # |> IO.inspect(label: "umbrella apps for #{inspect(opts)}")
     end
 
     @doc """
