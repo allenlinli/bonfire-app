@@ -1,0 +1,14 @@
+--- a/src/activitypub/inbox.js
++++ b/src/activitypub/inbox.js
+@@ -1182,4 +1182,11 @@
+ 		case 'Like': {
++			// A federated post is stored by its AP id, as in inbox.like.
++			if (!localType && typeof subjectId === 'string' && /^https?:\/\//.test(subjectId) &&
++				URL.canParse(subjectId) &&
++				new URL(subjectId).host !== nconf.get('url_parsed').host) {
++				id = subjectId;
++				localType = 'post';
++			}
+ 			const exists = await posts.exists(id);
+ 			if (localType !== 'post' || !exists) {
+ 				// Not a valid pid, ignore.

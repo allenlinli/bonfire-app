@@ -1,0 +1,19 @@
+[
+  {
+    "id": "https://a41277521472be.app.lhr.life/pub/objects/cc941212-abbf-4d87-b5cd-8ac91c0e9024",
+    "type": "Like",
+    "actor": "https://a41277521472be.app.lhr.life/pub/person/01MB2EGM2DWHWY1ASJE42XV2T3",
+    "object": "https://a41277521472be.app.lhr.life/pub/objects/01MB2ENVP0E3GHX2D3C4EWACYX"
+  },
+  {
+    "id": "https://a41277521472be.app.lhr.life/pub/objects/94876ff2-2452-470c-837f-be9906634181",
+    "type": "Undo",
+    "actor": "https://a41277521472be.app.lhr.life/pub/person/01MB2EGM2DWHWY1ASJE42XV2T3",
+    "object": {
+      "id": "https://a41277521472be.app.lhr.life/pub/objects/cc941212-abbf-4d87-b5cd-8ac91c0e9024",
+      "type": "Like",
+      "actor": "https://a41277521472be.app.lhr.life/pub/person/01MB2EGM2DWHWY1ASJE42XV2T3",
+      "object": "https://a41277521472be.app.lhr.life/pub/objects/01MB2ENVP0E3GHX2D3C4EWACYX"
+    }
+  }
+]
