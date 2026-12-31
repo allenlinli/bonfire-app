@@ -1,0 +1,42 @@
+--- a/lib/components/login/login_view_live.sface
++++ b/lib/components/login/login_view_live.sface
+@@ -1,4 +1,18 @@
+ <div class="w-full">
++  {#if Bonfire.Common.Utils.maybe_apply(Bonfire.WhatsApp.Delivery, :configured?, [], fallback_return: false)}
++    <.simple_form
++      for={to_form(%{})}
++      action="/auth/whatsapp/start"
++      opts={[id: "wa-start"]}
++    >
++      <button type="submit" class="btn btn-success w-full">
++        {l("Continuar con WhatsApp")}
++      </button>
++      <p class="mt-2 mb-5 text-sm text-muted">
++        {l("Para crear una cuenta también necesitarás verificar tu correo.")}
++      </p>
++    </.simple_form>
++  {/if}
+   {!-- SSO providers show in both modes (passwordless and password), so they don't vanish when passwordless is on --}
+   <StatelessComponent
+     module={maybe_component(Bonfire.OpenID.Web.SignInWithExternalProvidersLive)}
+--- a/lib/components/signup/signup_form_live.sface
++++ b/lib/components/signup/signup_form_live.sface
+@@ -1,4 +1,18 @@
+ <div class="">
++  {#if Bonfire.Common.Utils.maybe_apply(Bonfire.WhatsApp.Delivery, :configured?, [], fallback_return: false)}
++    <.simple_form
++      for={to_form(%{})}
++      action="/auth/whatsapp/start"
++      opts={[id: "wa-start"]}
++    >
++      <button type="submit" class="btn btn-success w-full">
++        {l("Continuar con WhatsApp")}
++      </button>
++      <p class="mt-2 mb-5 text-sm text-muted">
++        {l("Para crear una cuenta también necesitarás verificar tu correo.")}
++      </p>
++    </.simple_form>
++  {/if}
+   <div class="mx-auto">
+     {#case prepare_error(@error || e(@form, :errors, :form, nil))}
+       {#match "invite_only"}
