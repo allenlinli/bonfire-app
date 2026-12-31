@@ -151,7 +151,7 @@ Replace the example values with the flavour's design tokens. This example uses B
 
 ### 2. Add the theme to the picker
 
-List only names that exist in the flavour's `themes/theme.css` or Bonfire's shared `light` and `dark` definitions.
+List only names that exist in the flavour's `themes/theme.css` or the shared themes (`light`, `dark`, `ocean` and `ocean-dark`).
 
 ```elixir
 # extensions/my_flavour/config/my_flavour.exs
@@ -180,7 +180,7 @@ cd extensions/bonfire_ui_common/assets
 yarn build.css
 ```
 
-Preparation copies the selected flavour's CSS into the ignored `assets/css/current_flavour_theme.css`. Edit the flavour source, not that generated file. Flavours without theme CSS produce an empty file and use the shared themes.
+Preparation writes the shared `config/themes/ocean.css` followed by the selected flavour's CSS into the ignored `assets/css/current_flavour_theme.css`. Edit the source files and rerun preparation before rebuilding assets. Flavours without their own CSS receive only the shared definitions. Flavours with their own picker lists can opt in by adding `ocean` under `themes_light` and `ocean-dark` under `themes_dark`. The Ocean layout rules apply to Stream, preserving the Typographic layout.
 
 The CSS build ends with a theme-contract message listing the shared themes and those in the prepared flavour CSS. For this example:
 
