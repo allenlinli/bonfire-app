@@ -10,12 +10,13 @@ class MainActivity : TauriActivity() {
     enableEdgeToEdge()
     super.onCreate(savedInstanceState)
 
-    // Apply native top padding for the status bar.
-    // env(safe-area-inset-top) returns 0 in Android WebView,
-    // so we handle it at the native level instead.
+    // WebView 124 reports zero CSS safe-area insets. Keep the app dock above
+    // Android navigation controls, including when they move to the side.
     ViewCompat.setOnApplyWindowInsetsListener(window.decorView) { view, insets ->
-      val statusBar = insets.getInsets(WindowInsetsCompat.Type.statusBars())
-      view.setPadding(0, statusBar.top, 0, 0)
+      val bars = insets.getInsets(
+        WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+      )
+      view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
       insets
     }
   }
